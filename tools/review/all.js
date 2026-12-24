@@ -3,10 +3,10 @@ const css=[['Frank Ruhl Libre','frank-ruhl-libre'],['Assistant','assistant'],['H
 
 const HOA=['alef','beis','gimel','dalet','hey','center','sheinfeld','nachala','kneh','other'],HO=process.argv[2]=='a'?HOA.slice(0,5):HOA.slice(5);
 (async()=>{const b=await chromium.launch();await Promise.all([[390,'en','light'],[340,'he','light'],[1280,'en','dark'],[390,'he','dark']].map(async([w,l,cs],i)=>{const c=await b.newContext({viewport:{width:w,height:844},colorScheme:cs}),p=await c.newPage();p.setDefaultTimeout(9000);
-p.on('pageerror',e=>console.log('ERR',w,l,cur,e.message.slice(0,160)));p.on('response',r=>{if(r.status()>399&&r.url().includes('8773'))console.log('404',r.url())});let cur='';
+p.on('pageerror',e=>console.log('ERR',w,l,cur,e.message.slice(0,160)));p.on('response',r=>{if(r.status()>399&&r.url().includes('8774'))console.log('404',r.url())});let cur='';
 const ev=(f,a)=>p.evaluate(([f,a])=>X('('+f+')')(a),[f.toString(),a]);
 await p.route(u=>!u.href.startsWith('http://127'),r=>r.request().url().includes('googleapis')?r.fulfill({contentType:'text/css',body:css}):r.abort());
-await p.route('**/index.html*',async r=>{let h=fs.readFileSync('../../site/index.html','utf8');h=h.replace('const PLACES=[','window.X=q=>eval(q);\nconst PLACES=[');await r.fulfill({contentType:'text/html; charset=utf-8',body:h})});await p.addInitScript(l=>localStorage.setItem('lang',l),l);await p.goto('http://127.0.0.1:8773/index.html');
+await p.route('**/index.html*',async r=>{let h=fs.readFileSync(__dirname+'/../../site/index.html','utf8');h=h.replace('const PLACES=[','window.X=q=>eval(q);\nconst PLACES=[');await r.fulfill({contentType:'text/html; charset=utf-8',body:h})});await p.addInitScript(l=>localStorage.setItem('lang',l),l);await p.goto('http://127.0.0.1:8774/index.html');
 for(const h of HO){cur=h;await ev(h=>plSet('beit-shemesh',h),h);await p.waitForFunction(()=>X('S.length')>0&&!document.body.classList.contains('nodata'));await p.waitForTimeout(250);
  for(const s of ['home','prices','map','street','rent','hood','about']){cur=h+'/'+s;await ev(s=>go(s),s);await p.waitForTimeout(90);
   const r=await ev(s=>{const v=document.querySelector(`[data-screen="${s}"]`),x=v.innerText;return {ov:document.documentElement.scrollWidth-innerWidth,bad:(x.match(/undefined|NaN|\[object|null/g)||[]).length,alef:plH!='alef'&&!['home','about','hood'].includes(s)?(x.match(/RBS Alef|רמת בית שמש א(?![א-ת'])/g)||[]).length:0}},s);

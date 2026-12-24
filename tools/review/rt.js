@@ -12,7 +12,7 @@ const open=async(uid,lv,o={})=>{const c=await b.newContext({viewport:{width:o.w|
   const sub=(path,f,e)=>{const run=async()=>{const r=await _get(path);if(r=='DENY')return e&&e();f(Array.isArray(r)?{docs:r.map(([i,d])=>S(d,i)),metadata:{fromCache:false}}:S(r))};L.push(run);run()};
   const col=c=>({orderBy(){return this},limit(){return this},onSnapshot(f,e){_get(c).then(()=>sub(c,f,e))}});
   window.claude={use:async n=>n=='user'?(uid?{id:async()=>uid,can:async()=>lv>=1,canEdit:async()=>lv>=3}:null):lv<0?null:{collection:col,doc:q=>({get:async()=>{const r=await _get(q);if(r=='DENY')throw 0;return S(r)},set:async d=>{if(await _set(q,d)=='DENY')throw 0},onSnapshot:(f,e)=>sub(q,f,e)})}}},[uid,lv,o.he]);
- pages.push(p);await p.goto('http://127.0.0.1:8773/index.html#rent');await p.waitForTimeout(1000);return p};
+ pages.push(p);await p.goto('http://127.0.0.1:8774/index.html#rent');await p.waitForTimeout(1000);return p};
 const send=async(p,rent,o={})=>{await p.selectOption('#rStreet','נחל דולב');await p.selectOption('#rRooms','4');await p.fill('#rRent',String(rent));await p.fill('#rSince',o.since||'2025-06');await p.check('#rSize input[value=l]');await p.check('#rExtra input[value=lift]');if(o.num)await p.fill('#rNum','58');await p.click('#reportForm .primary');await p.waitForTimeout(150);if(o.shot)await p.locator('.needAdd').screenshot({path:o.shot});await p.click('#rvSend');await p.waitForTimeout(250)};
 const [a,c,d,ow,pub]=await Promise.all([open('uA',1),open('uB',1),open('uC',1,{he:1}),open('uO',3),open('uV',0)]);
 console.log('public form visible:',await pub.locator('#reportForm').isVisible(),'| admin box public/contrib/owner:',await pub.locator('#admBox').isVisible(),await a.locator('#admBox').isVisible(),await ow.locator('#admBox').isVisible());

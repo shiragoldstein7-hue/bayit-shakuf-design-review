@@ -17,11 +17,12 @@ To look at the site locally, run `python3 -m http.server` inside `site/` and ope
     python3 build2.py    # out/sales-*.json
     python3 maps.py      # out/map-*.json, schools (needs pyproj and ../hey/sch.json)
 
-`tools/hey/sch.json` (Education Ministry list) is left out because many kindergarten names are a person's name. `tools/mm/` matches lots to official Mechir LaMishtaken projects; its map file is the Housing Ministry layer `gis_dira.zip` on data.gov.il. `tools/review/` holds the browser checks; they need a local server for `site/` on port 8773, and `FONT_DIR` set to a `node_modules` folder holding the `@fontsource-variable` fonts.
+`tools/hey/sch.json` (Education Ministry list) is left out because many kindergarten names are a person's name. `tools/mm/` matches lots to official Mechir LaMishtaken projects; its map file is the Housing Ministry layer `gis_dira.zip` on data.gov.il. `tools/review/` holds the browser checks; they need a local server for `site/` on port 8774, and `FONT_DIR` set to a `node_modules` folder holding the `@fontsource-variable` fonts.
 
 ## Sources
 
-- Sale records: Israel Tax Authority, through the open archive Girsaot LaAm (over.org.il), dataset `fd06f5ae-8a4f-4120-b275-8a514ad23499`, to early September 2026. Lots and addresses are from the same archive.
+- Sale records: Israel Tax Authority, through the open archive Girsaot LaAm (over.org.il), dataset `fd06f5ae-8a4f-4120-b275-8a514ad23499`, to September 2026. Lots and addresses are from the same archive.
+- Addresses, floors and about 2,600 more sales: the GovMap sales list, through the same archive, dataset `4174aac2-c8b2-443e-9425-3773ce47c8da`, copy of 4 December 2026. `tools/govmap/extract.py` cuts it down to Beit Shemesh and `tools/bs/link.py` matches it to the tax file.
 - Mechir LaMishtaken projects and prices: Ministry of Construction and Housing, data.gov.il.
 - Schools: Ministry of Education, data.gov.il. Rents: Central Bureau of Statistics; nadlan.gov.il for RBS Alef.
 - RBS Alef map, shuls and stops: © OpenStreetMap contributors (ODbL).
