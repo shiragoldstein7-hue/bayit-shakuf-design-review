@@ -52,3 +52,7 @@ To look at the site locally, run `python3 -m http.server` inside `site/` and ope
 ## Finding any address
 
 `tools/ad/build.py` makes `site/ad/` (7 MB): every town and street in Israel with other spellings, and 274,000 house numbers with their place. Its inputs are listed at the top of the file. `ds.py <resource id> <file>` downloads the data.gov.il lists: streets `9ad3862c-8391-4b2f-84a4-2d4c68625f4b`, other spellings `bf185c7f-1a4e-4662-88c5-fa118a244bda`, Beer Sheva house numbers `66755b06-bf71-4e4e-989b-e6ee98cffb68`. A number that is not listed is placed between its neighbors, usually within 6 metres and 9 times out of 10 within 28 (tested by hiding each known number).
+
+## Share page and WhatsApp cards
+
+`docs/` is the share page (GitHub Pages: branch `main`, folder `/docs`). Chat apps read its picture and text, and people who open it go straight to the site. English is `/`, Hebrew is `/he/`. `tools/card/share.js` makes the wide pictures (1200x630, save as JPG under 300 KB in `docs/`) and `tools/card/night.js` the tall ones to attach by hand. Both need `FONT_DIR` and the built `site/tl/`.
