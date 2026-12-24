@@ -2731,7 +2731,7 @@ const adW=x=>String(x||'').toLowerCase().replace(/['"\u05f3\u05f4\u2019`.]/g,'')
   AD_SK=new Set('st str street rehov rechov rekhov road rd ave avenue israel il רחוב רח ישראל moshav kibbutz kibutz yishuv city מושב קיבוץ יישוב no number'.split(' '));
 // an index: word -> where it stands
 function adIx(L){const m=new Map();L.forEach((ws,i)=>new Set(ws).forEach(w=>{let a=m.get(w);if(!a)m.set(w,a=[]);a.push(i)}));return m}
-function adLoad(){return AD=AD||adJ('names').then(d=>{const hs=[];PLACES.forEach(c=>c.hoods.length>1&&c.hoods.forEach(h=>{if(!h.nomap&&!h.whole)hs.push([c,h])}));const tw=d.t.map(x=>[...adW(x[1]),...adW(x[2]),...(x[0]=='5000'?['tlv','תא']:x[0]=='3000'?['ירושלם','jlem']:[])]);
+function adLoad(){return AD=AD||adJ('names').then(d=>{const hs=[];PLACES.forEach(c=>c.hoods.length>1&&c.hoods.forEach(h=>{if(!h.nomap&&!h.whole)hs.push([c,h])}));const tw=d.t.map(x=>[...adW(x[1]),...adW(x[2]),...(x[0]=='5000'?['tlv','תא']:x[0]=='3000'?['ירושלם','jlem']:x[0]=='1362'?['givat','givaot','gvaot','hills','גבעת']:[])]);
     const o={t:d.t,e:d.n.map((x,i)=>[i,x[2],'',x[3]]),n:d.n,w:d.n.map(x=>[...adW(x[0]),...adW(x[1])]),tw,hs,hw:hs.map(([c,h])=>[...adW(h.he),...adW(h.en),...(c.id=='beit-shemesh'?adW(PL_AL[h.id]):[])])};adReady(o);AD.v=o;return o}).catch(e=>{AD=null;throw e})}
 function adReady(o){[['i',adN],['k',adK]].forEach(([k,f])=>{o['w'+k]=adIx(o.w.map(a=>a.map(f)));o['t'+k]=adIx(o.tw.map(a=>a.map(f)));o['h'+k]=adIx(o.hw.map(a=>a.map(f)))})}
 function adAlt(o){return o.alt=o.alt||adJ('alt').then(a=>{a.forEach(([s,i,t])=>{{const x=o.n[i];o.e.push([i,t,s,t.map(q=>x[3][x[2].indexOf(q)]??-1)])}o.w.push(adW(s))});adReady(o);o.altOk=1}).catch(()=>{o.alt=null})}
