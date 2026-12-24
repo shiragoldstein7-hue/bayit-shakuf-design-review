@@ -16,3 +16,5 @@ tools/il/out/
 *.parquet
 tools/tax/
 site/bm/
+site/tl/
+site/ad/

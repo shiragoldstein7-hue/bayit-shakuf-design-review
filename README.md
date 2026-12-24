@@ -46,3 +46,9 @@ To look at the site locally, run `python3 -m http.server` inside `site/` and ope
 ## Streets and buildings behind the maps
 
 `site/bm/` (about 55 MB) is build output and is not kept here. It comes from [Overture Maps](https://docs.overturemaps.org/attribution/) (OpenStreetMap contributors and other open sources). In `tools/bm/`: `overture.py` downloads Israel (run once each for `transportation segment`, `buildings building`, `base land_use`, `base land`, `base water`; its last argument is the list of columns), `pack.py` cuts it to what is near the recorded sales, and `bundle.py` joins the result into `site/bm/`.
+
+`tiles.py` (needs `scipy`, `shapely`) makes `site/tl/` (25 MB): roads, streets, parks, sea and town shapes for the map of Israel at every zoom.
+
+## Finding any address
+
+`tools/ad/build.py` makes `site/ad/` (7 MB): every town and street in Israel with other spellings, and 274,000 house numbers with their place. Its inputs are listed at the top of the file. `ds.py <resource id> <file>` downloads the data.gov.il lists: streets `9ad3862c-8391-4b2f-84a4-2d4c68625f4b`, other spellings `bf185c7f-1a4e-4662-88c5-fa118a244bda`, Beer Sheva house numbers `66755b06-bf71-4e4e-989b-e6ee98cffb68`. A number that is not listed is placed between its neighbors, usually within 6 metres and 9 times out of 10 within 28 (tested by hiding each known number).
