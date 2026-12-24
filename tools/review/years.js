@@ -1,0 +1,28 @@
+const {chromium}=require('playwright'),fs=require('fs');const F=process.env.FONT_DIR+'/@fontsource-variable/';
+const css=[['Frank Ruhl Libre','frank-ruhl-libre'],['Assistant','assistant'],['Heebo','heebo'],['Noto Serif Hebrew','noto-serif-hebrew'],['Noto Sans Hebrew','noto-sans-hebrew']].flatMap(([n,f])=>[['hebrew','U+0590-05FF,U+20AA,U+200C-2010,U+25CC,U+FB1D-FB4F'],['latin','U+0000-00FF,U+2000-206F,U+2212']].map(([q,u])=>`@font-face{font-family:"${n}";font-weight:300 900;unicode-range:${u};src:url(data:font/woff2;base64,${fs.readFileSync(F+f+'/files/'+f+'-'+q+'-wght-normal.woff2').toString('base64')})}`)).join('');
+const store={},log=[];
+// same rules as the real declaration: level 0 view,1 interact,3 admin
+const allow=(p,uid,lv,w)=>{const [c,id]=p.split('/');if(c=='rents')return lv>=3||(id&&id==uid&&(!w||lv>=1));if(c=='rentreview'||c=='reports'||c=='addresses')return lv>=3;if(c=='rentstats')return w?lv>=3:true;return w?lv>=1:true};
+(async()=>{const b=await chromium.launch(),pages=[];
+const open=async(uid,lv,o={})=>{const c=await b.newContext({viewport:{width:o.w||390,height:844}}),p=await c.newPage();p.setDefaultTimeout(5000);p.on('pageerror',e=>console.log('ERR',uid,e.message));
+ await p.route(u=>!u.href.startsWith('http://127'),r=>r.request().url().includes('googleapis')?r.fulfill({contentType:'text/css',body:css}):r.abort());
+ await p.exposeFunction('_get',x=>{if(!allow(x,uid,lv))return 'DENY';if(x.split('/').length%2)return Object.entries(store).filter(([k])=>k.startsWith(x+'/')).map(([k,v])=>[k.split('/')[1],v]);return store[x]??null});
+ await p.exposeFunction('_set',async(x,d)=>{if(!allow(x,uid,lv,1)){log.push('DENIED '+uid+' '+x);return 'DENY'}store[x]=d;for(const q of pages)q.evaluate(()=>window._tick&&_tick()).catch(()=>{});return 1});
+ await p.addInitScript(([uid,lv,he])=>{if(he)localStorage.setItem('lang','he');const L=[];window._tick=()=>L.forEach(f=>f());const S=(d,id)=>({id,exists:d!=null,data:()=>d,metadata:{fromCache:false}});
+  const sub=(path,f,e)=>{const run=async()=>{const r=await _get(path);if(r=='DENY')return e&&e();f(Array.isArray(r)?{docs:r.map(([i,d])=>S(d,i)),metadata:{fromCache:false}}:S(r))};L.push(run);run()};
+  const col=c=>({orderBy(){return this},limit(){return this},onSnapshot(f,e){_get(c).then(()=>sub(c,f,e))}});
+  window.claude={use:async n=>n=='user'?(uid?{id:async()=>uid,can:async()=>lv>=1,canEdit:async()=>lv>=3}:null):lv<0?null:{collection:col,doc:q=>({get:async()=>{const r=await _get(q);if(r=='DENY')throw 0;return S(r)},set:async d=>{if(await _set(q,d)=='DENY')throw 0},onSnapshot:(f,e)=>sub(q,f,e)})}}},[uid,lv,o.he]);
+ pages.push(p);await p.goto('http://127.0.0.1:8774/index.html#rent');await p.waitForTimeout(1000);return p};
+const send=async(p,rent,o={})=>{await p.selectOption('#rStreet','נחל דולב');await p.selectOption('#rRooms','4');await p.fill('#rRent',String(rent));await p.fill('#rSince',o.since||'2025-06');await p.check('#rSize input[value=l]');await p.check('#rExtra input[value=lift]');if(o.num)await p.fill('#rNum','58');await p.click('#reportForm .primary');await p.waitForTimeout(150);if(o.shot)await p.locator('.needAdd').screenshot({path:o.shot});await p.click('#rvSend');await p.waitForTimeout(250)};
+const [a,ow,he]=await Promise.all([open('uA',1),open('uO',3),open('uH',1,{he:1,w:340})]);
+const fill=async(p,rows)=>{await p.selectOption('#rStreet','חגואל');await p.selectOption('#rRooms','4');await p.fill('#rRent','6000');await p.fill('#rSince','2024-08');for(const [y,v] of rows){await p.click('#rhAdd');const n=await p.locator('#rHist .hr').count()-1;if(y)await p.selectOption(`[data-hy="${n}"]`,String(y));await p.fill(`[data-hv="${n}"]`,String(v))}};
+console.log('groups',await a.locator('#rStreet optgroup').evaluateAll(x=>x.map(e=>e.label+':'+e.children.length)));
+await fill(a,[[null,5500],[null,5200],[2020,4800]]);console.log('years',await a.locator('[data-hy]').evaluateAll(x=>x.map(e=>e.value)));
+await a.selectOption('[data-hy="2"]','2023');await a.click('#reportForm .primary');console.log('dup:',await a.innerText('#formMsg'));await a.selectOption('[data-hy="2"]','2020');
+await a.locator('#reportForm').screenshot({path:'H-form.png'});await a.click('#reportForm .primary');await a.waitForTimeout(150);await a.locator('#rvBox').screenshot({path:'H-rev.png'});await a.click('#rvSend');await a.waitForTimeout(400);
+console.log(Object.entries(store['rents/uA'].items).map(([k,r])=>k+' '+r.rent+' '+r.street+' hist' in r));console.log(JSON.stringify(store['rents/uA'].items['2020-08']));await a.locator('#myReps').screenshot({path:'H-mine.png'});console.log('form cleared',await a.locator('#rHist .hr').count());
+await fill(he,[[null,5500],[2019,4500]]);await he.click('#reportForm .primary');await he.waitForTimeout(150);await he.locator('#rvBox').screenshot({path:'H-he.png'});console.log('he overflow',await he.evaluate(()=>document.documentElement.scrollWidth-innerWidth));
+for(const u of['uB','uC'])store['rents/'+u]={items:Object.fromEntries([['2024-01',5800],['2020-01',4600]].map(([k,r])=>[k,{street:'חגואל',rooms:'4',rent:r,since:k,size:'',floor:'',extras:[],num:'',created:1}]))};await ow.evaluate(()=>_tick());await ow.waitForTimeout(400);
+for(let i=0;i<9;i++){const b=ow.locator('[data-adm="1"]').first();if(!await b.count())break;await b.click();await ow.waitForTimeout(250)}
+const z=store['rentstats/now'];console.log('stats n',z.n,'street',JSON.stringify(z.st),'years',JSON.stringify(z.y.filter(g=>g.k=='3.5-4')));
+await a.locator('[data-del="2020-08"]').click();await a.locator('[data-del="2020-08"]').click();await a.waitForTimeout(300);console.log('after delete',Object.keys(store['rents/uA'].items));await b.close()})()

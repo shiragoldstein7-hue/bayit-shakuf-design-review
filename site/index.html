@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bayit Shakuf: Beit Shemesh open prices (preview)</title>
+<title>Bayit Shakuf: Israel open home prices (preview)</title>
 <meta name="claude:search" content="Bayit Shakuf: a housing-price transparency site in English and Hebrew. Visitors start from buying or renting, look up a street or building, see recorded sale prices, and check whether an asking price or a rent is in line with the area. It also has a map of sales, price and rent charts, a mortgage calculator, a floor plan guide and nearby schools, synagogues and buses. Similar to a home-price lookup site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;600;700&family=Assistant:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -80,7 +80,7 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 #streetDetail{margin-top:22px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
 form.report{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-form.report .full{grid-column:1/-1}
+form.report .full{grid-column:1/-1}.il #s-rent section:not(:has(#rentCheck)),.il #s-rent #rentCheck~*,.il #s-rent .intro,.il #jumpBar[data-k=rent]{display:none}.swp{padding-top:14px}.swp>.wrap{width:100%}.swp[hidden]{display:none}.swB{display:flex;background:light-dark(#e6e0d2,#232f45);padding:4px;gap:4px;border-radius:var(--r);max-width:460px}.swB a{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:4px 10px;border-radius:7px;color:var(--ink);text-decoration:none;font-weight:600;font-size:var(--t1);line-height:1.25}.swB a[aria-current]{background:var(--accbg);color:#fff}.swp .note{margin:8px 0 0}#rHist .hr{display:grid;grid-template-columns:7em minmax(0,1fr) 48px;gap:10px;align-items:end;margin:0 0 10px}#rHist .hr button{min-height:48px;padding:0}.hy{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.hy li{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:10px;align-items:center}.hy i{display:block;height:14px;border-radius:4px;background:var(--acc);width:var(--w)}.hy b{font-variant-numeric:tabular-nums}.hyD{margin-top:12px}
 .psG{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:8px 0 24px}.psG .chart{margin:0}.psG .kv{font-size:var(--t2);margin:12px 0}
 .optH{margin:14px 0 2px;font:700 var(--t3)/1.3 var(--fh)}
 .pick{border:0;padding:0;margin:0}.pick legend{padding:0;margin-bottom:6px}.pick>div{display:flex;flex-wrap:wrap;gap:8px}
@@ -317,9 +317,9 @@ details.fold>summary:focus-visible{outline:3px solid var(--acc);outline-offset:6
 .why{background:var(--deep);color:#fff;border-radius:var(--r);padding:20px 22px;margin:18px 0}.why p{margin:8px 0 14px;color:rgba(255,255,255,.88)}.why .primary{background:var(--sun);color:#142326}
 label.tick[hidden]{display:none}label.tick:not([hidden]){display:flex;flex-direction:row;align-items:flex-start;gap:10px;color:var(--ink);cursor:pointer}label.tick input{flex:none;width:22px;height:22px;min-height:0;margin:0;padding:0}
 [hidden].msg,form[hidden]{display:none!important}
-.plBar{border-bottom:1px solid var(--line);background:var(--panel)}.plBar[hidden]{display:none}
+.whr{background:var(--panel);border-bottom:1px solid var(--line);padding:18px 0 16px}.whr h2{font-size:var(--t3);margin:0 0 12px;line-height:1.3}#hmPick{font:inherit;display:flex;align-items:center;gap:10px;width:100%;max-width:520px;min-height:52px;padding:10px 14px;background:var(--bg);color:var(--mute);border:1.5px solid var(--acc);border-radius:var(--r);cursor:pointer;text-align:start}#hmPick svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--acc);stroke-width:2}.whN{margin:12px 0 0}.plBar small{color:var(--mute);font-size:inherit}.plBar{border-bottom:1px solid var(--line);background:var(--panel)}.plBar[hidden]{display:none}
 #plBtn{font:inherit;font-size:var(--t1);display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 0;background:none;border:0;color:var(--ink);cursor:pointer;text-align:start}
-#plBtn svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.8}#plBtn b{font-weight:600}#plBtn span{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+#plBtn svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.8}#plBtn b{font-weight:600}#plBtn span{color:var(--acc);font-weight:600;border:1px solid var(--line);background:var(--bg);border-radius:7px;padding:4px 10px;white-space:nowrap}
 dialog#plDlg{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--ink);padding:18px 20px 22px}dialog#plDlg::backdrop{background:rgba(10,12,24,.55)}
 .hoodHead{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:center;margin:0 0 12px}#hoodPanel{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}#hoodPanel[hidden]{display:none}
 .pk{margin:22px 0 0}.pk h3{font-size:var(--t2);margin:0 0 8px}
@@ -447,7 +447,7 @@ button.primary,button.ghost,.ghostA,.go{font-size:var(--t2);font-weight:600;min-
 .pxR{max-width:540px;margin:24px 0 0;position:relative;padding-bottom:58px}.pxR i{display:block;height:12px;border-radius:6px;background:light-dark(#dcd5c5,#2c3850);position:relative}.pxR i::before{content:"";position:absolute;inset-inline:22% 20%;inset-block:0;border-radius:6px;background:light-dark(#6f94c4,#5f8cc6)}.pxR i::after{content:"";position:absolute;inset-inline-start:var(--m);top:-5px;width:4px;height:22px;margin-inline-start:-2px;background:light-dark(#1b2f52,#fff)}
 .pxR b{position:absolute;top:18px;width:110px;margin-inline-start:-55px;text-align:center;font-weight:600}.pxR .lo{inset-inline-start:22%}.pxR .hi{inset-inline-start:80%}.pxR span{position:absolute;top:44px;inset-inline:0;padding-inline-end:0;text-align:center;font-size:var(--t1);color:var(--mute)}
 .src{color:var(--mute);font-size:var(--t1);margin:16px 0 0;max-width:60ch}.pxA{display:grid;gap:18px;justify-items:start}.pxA #hmSearch{margin:0;width:100%}#hmSearch .sbox label{color:var(--ink);font:700 var(--t3)/1.3 var(--fh)}#hmSearch .sbox input{border-color:light-dark(#b3ada0,#4b5a77)}
-.cover{color:var(--mute);margin:0}
+.cover{color:var(--mute);margin:0}.lk{font:inherit;background:none;border:0;padding:12px 0;margin:-12px 0;color:var(--acc);text-decoration:underline;text-underline-offset:3px;cursor:pointer}#plDlg input{width:100%}#plDlg .pk h3{margin-top:18px}.cmL li>span{min-width:0}body.il .needRep{display:none!important}body.il .noil{display:none!important}
 .lst{list-style:none;margin:0;padding:0}.lst li{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:2px 18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.lst b{font-size:var(--t3)}.lst .alink{min-height:44px;font-size:var(--t2)}.lst time{color:var(--mute);font-size:var(--t1)}
 .mb{background:var(--deep);color:#fff;padding:0}.mb .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:0 40px;align-items:center}.mb p{color:rgba(255,255,255,.86);margin:0 0 20px}.mb .go{background:#fff;color:#1b2436}.mbT{padding:44px 0}
 .mb svg{display:block;width:100%;height:420px;direction:ltr}.mb .rd{fill:none;stroke:#35507c;stroke-width:9}.mb .bl{fill:#5f7ba6}.mb .ht{fill:#ffc48c}.mbM{position:relative}.pxN.sm,.figs b.few{white-space:normal!important}#mkSeg{display:flex;flex-wrap:wrap;max-width:480px}#mkSeg button{flex:1 1 auto}
@@ -469,7 +469,6 @@ button.primary,button.ghost,.ghostA,.go{font-size:var(--t2);font-weight:600;min-
     <a href="#map" data-s="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span data-t="tabMap">Map</span></a>
     <a href="#street" data-s="street"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg><span data-t="tabStreet">My street</span></a>
     <a href="#rent" data-s="rent"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.7-8.7M16 7l2.5 2.5M18.3 4.7l2 2"/></svg><span data-t="tabRent">Rent</span></a>
-    <a href="#hood" data-s="hood"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-6.3 7-11.6a7 7 0 1 0-14 0c0 5.3 7 11.6 7 11.6z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-t="tabHood">Neighborhood</span></a>
   </nav>
   <div class="hdrEnd">
     <a class="aboutLink" href="#about" data-s="about" data-t="navAboutS">About</a>
@@ -480,10 +479,11 @@ button.primary,button.ghost,.ghostA,.go{font-size:var(--t2);font-weight:600;min-
   </div>
 </div></header>
 
-<div class="plBar" id="plBar" hidden><div class="wrap"><button type="button" id="plBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-6.3 7-11.6a7 7 0 1 0-14 0c0 5.3 7 11.6 7 11.6z"/><circle cx="12" cy="10" r="2.6"/></svg><b id="plName"></b><span data-t="plChange">Change</span></button></div></div>
+<div class="plBar" id="plBar" hidden><div class="wrap"><button type="button" id="plBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-6.3 7-11.6a7 7 0 1 0-14 0c0 5.3 7 11.6 7 11.6z"/><circle cx="12" cy="10" r="2.6"/></svg><small data-t="plNow"></small><b id="plName"></b><span data-t="plChange">Change</span></button></div></div>
 <dialog id="plDlg" aria-labelledby="plDlgT"><div class="hoodHead"><h2 id="plDlgT" data-t="plTitle" style="margin:0">Choose a place</h2><button type="button" class="x" id="plX">×</button></div>
-  <label><span data-t="plCity">City</span><select id="plCity"></select></label>
-  <div class="pk"><h3 data-t="plHood">Neighborhood</h3><div class="pkA" id="plHoods"></div></div></dialog>
+  <label><span data-t="plFindC">City or neighborhood</span><input id="plQ" type="search" autocomplete="off" spellcheck="false" data-tp="plPh"></label>
+  <div class="pk"><h3 id="plCityT"></h3><div class="pkA" id="plCities"></div></div>
+  <div class="pk" id="plHoodS"><h3 id="plHoodT"></h3><div class="pkA" id="plHoods"></div></div></dialog>
 
 <div class="search"><div class="wrap">
   <div class="sbox">
@@ -493,24 +493,27 @@ button.primary,button.ghost,.ghostA,.go{font-size:var(--t2);font-weight:600;min-
   </div>
 </div></div>
 
+<nav class="swp" id="swp" hidden><div class="wrap"><div class="swB" id="swB"></div><p class="note" id="swN"></p></div></nav>
 <nav class="jumpBar" id="jumpBar" hidden><div class="wrap jump" id="jump"></div></nav>
 
 <main id="screens">
 <section id="dataMsg" hidden><div class="wrap"><p id="dataTxt" role="status" style="font-size:var(--t2);font-weight:600;margin:0"></p><p id="dataSub" class="note" hidden></p><p><button type="button" class="primary" id="dataTry" data-t="dTry" hidden>Try again</button></p></div></section>
 <section id="plEmpty" hidden><div class="wrap"><h2 id="plEmptyT"></h2><p id="plEmptyP" style="max-width:60ch"></p><p style="display:flex;flex-wrap:wrap;gap:12px"><button type="button" class="primary" id="plGoData"></button><button type="button" class="ghost" id="plOther" data-t="plOther">Choose another place</button></p><p><a href="https://www.over.org.il/projects/deals" target="_blank" rel="noopener" data-t="pkSrc">Look it up on the official site, nadlan.gov.il</a></p></div></section>
 <div class="screen" id="s-home" data-screen="home">
+<section class="whr"><div class="wrap"><h2 data-t="whT"></h2><button type="button" id="hmPick" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span data-t="hmPick"></span></button><p class="whN"><span id="whK"></span> <b id="whP"></b></p></div></section>
 <section class="px"><div class="wrap">
   <div>
-    <div class="pxB"><div class="seg" role="group" id="pxM"></div><div class="seg" role="group" id="pxRm"></div></div>
+    <div class="pxB"><div class="seg noil" role="group" id="pxM"></div><div class="seg" role="group" id="pxRm"></div></div>
     <div aria-live="polite"><h1 id="pxT"></h1><p class="pxN" id="pxN"></p></div>
     <div class="pxR" id="pxR"><i></i><b class="lo"></b><b class="hi"></b><span data-t="pxHalf"></span></div>
     <p class="src" id="pxS"></p>
   </div>
-  <div class="pxA"><div id="hmSearch"></div><a class="go" id="pxGo" href="#prices" data-s="prices"></a><p class="cover" data-t="hmCover"></p></div>
+  <div class="pxA"><div id="hmSearch"></div><a class="go" id="pxGo" href="#prices" data-s="prices"></a><p class="cover"><span data-t="hmCover"></span></p></div>
 </div></section>
 <section class="mb" id="mb" hidden><div class="wrap"><div class="mbT"><h2 id="mbH"></h2><p data-t="mbP"></p><a class="go" href="#map" data-s="map" data-t="mbGo"></a></div>
   <div class="mbM"><svg id="mbS" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span class="cr" id="mbAt"></span></div></div></section>
 <section id="lsS" hidden><div class="wrap"><h2 data-t="lsH"></h2><ul class="lst" id="lsL"></ul><p style="margin:18px 0 0"><a href="#prices" data-s="prices" data-t="lsAll"></a></p></div></section>
+<section id="cmS" hidden><div class="wrap"><h2 id="cmT"></h2><p class="note" id="cmP" style="margin:0 0 12px;max-width:60ch"></p><ul class="lst cmL" id="cmL"></ul><p style="margin:14px 0 0"><button type="button" class="ghost" id="cmMore"></button></p></div></section>
 <section class="band"><div class="wrap">
   <h2 id="jhDo" data-t="hmMore"></h2>
   <div class="hcs">
@@ -647,6 +650,7 @@ button.primary,button.ghost,.ghostA,.go{font-size:var(--t2);font-weight:600;min-
       <form class="report" id="rcForm" novalidate>
         <label><span data-t="rRooms">Rooms</span><select id="rcRooms" required></select></label>
         <label><span data-t="rcRent">Monthly rent in ₪</span><input id="rcRent" inputmode="numeric" maxlength="6" required></label>
+        <label><span data-t="rcCity"></span><input id="rcCity" list="rcCiList" autocomplete="off" maxlength="40" data-tp="rcCiPh"><datalist id="rcCiList"></datalist></label>
         <label><span data-t="rcStreet">Street (optional)</span><input id="rcStreet" list="rcStList" autocomplete="off" maxlength="40" data-tp="rcStPh" placeholder="Type or pick a street"><datalist id="rcStList"></datalist></label>
         <label><span data-t="rcNow">Renewing? What you pay now (optional)</span><input id="rcNow" inputmode="numeric" maxlength="6"></label>
         
@@ -695,6 +699,7 @@ button.primary,button.ghost,.ghostA,.go{font-size:var(--t2);font-weight:600;min-
       <label><span data-t="rRooms">Rooms</span><select id="rRooms" required></select></label>
       <label><span data-t="rRent">Monthly rent in ₪</span><input id="rRent" inputmode="numeric" autocomplete="off" maxlength="7" required></label>
       <label><span data-t="rSince">Lease started</span><input id="rSince" type="month" required><small class="note" data-t="rSinceH"></small></label>
+      <div class="full" id="rHistB"><h4 class="optH" data-t="rhT"></h4><p class="note" style="margin:0 0 12px" data-t="rhS"></p><div id="rHist"></div><button type="button" class="ghost" id="rhAdd" data-t="rhAdd"></button></div>
       <div class="full"><h4 class="optH" data-t="rOpt"></h4><p class="note" style="margin:0" data-t="rOptS"></p></div>
       <fieldset class="full pick"><legend data-t="rSize"></legend><div id="rSize"></div></fieldset>
       <fieldset class="full pick"><legend data-t="rFloor"></legend><div id="rFloor"></div></fieldset>
@@ -742,13 +747,13 @@ button.primary,button.ghost,.ghostA,.go{font-size:var(--t2);font-weight:600;min-
 
 <div class="screen" id="s-plans" data-screen="plans" hidden>
 <section><div class="wrap"><h1 data-t="gdT" style="font-size:var(--t4)">How to read a floor plan</h1><p data-t="gdL" style="max-width:65ch;margin:10px 0 0"></p></div></section>
-<section id="gdA" class="band"><div class="wrap"><h2 data-t="gd1">Tap a number on the plan</h2><p class="note" data-t="gd1s" style="margin-top:0"></p>
-  <div class="gd2"><div id="gdPlan"></div><div><div class="gdW" id="gdWhat" aria-live="polite"></div><div class="gdL" id="gdList"></div></div></div></div></section>
-<section id="gdB"><div class="wrap"><h2 data-t="gd2">Common symbols</h2><ul class="gdSym" id="gdSym"></ul></div></section>
 <section id="gdC" class="band"><div class="wrap"><h2 data-t="gd3">How big is it really?</h2><p data-t="gd3s" style="max-width:65ch;margin-top:0"></p>
   <div class="seg" role="group" id="gdMode" style="background:var(--bg)"></div>
   <div class="gd2"><div id="gdSize"></div><div><div class="gdW" id="gdSizeT" aria-live="polite"></div><h3 data-t="gd3c" style="margin:20px 0 6px"></h3><table><tbody id="gdCnt"></tbody></table><p class="note" data-t="gd3n"></p></div></div>
   <h3 data-t="gd3w" style="margin:26px 0 4px"></h3><div class="facts" id="gdSrcs" style="max-width:900px"></div></div></section>
+<section id="gdA"><div class="wrap"><h2 data-t="gd1">Tap a number on the plan</h2><p class="note" data-t="gd1s" style="margin-top:0"></p>
+  <div class="gd2"><div id="gdPlan"></div><div><div class="gdW" id="gdWhat" aria-live="polite"></div><div class="gdL" id="gdList"></div></div></div></div></section>
+<section id="gdB" class="band"><div class="wrap"><h2 data-t="gd2">Common symbols</h2><ul class="gdSym" id="gdSym"></ul></div></section>
 <section id="gdD"><div class="wrap"><h2 data-t="gd4">Measure it yourself</h2><p data-t="gd4s" style="max-width:65ch;margin-top:0"></p>
   <div class="controls"><label><span data-t="gdCm"></span><input id="gdCm" inputmode="decimal" autocomplete="off" maxlength="6" value="6.2"></label><label><span data-t="gdSc"></span><select id="gdSc"></select></label><b id="gdM" role="status" style="padding:10px 0;font-size:var(--t2)"></b></div></div></section>
 <section id="gdE" class="band"><div class="wrap"><h2 data-t="gd5">The plans you may be shown</h2><div class="gdK" id="gdKinds"></div></div></section>
@@ -827,7 +832,7 @@ whyT:'Sharing your rent helps protect everyone',whyP:'A landlord can ask for a h
 rApt:'Apartment number (kept private)',errApt:'Enter your apartment number.',rcKeep:'This is what I pay now. Add it to the rent figures. My name is not asked for or saved.',rcKept:'Added to the rent figures. Thank you.',
 repClosed:'Adding rents is not open to the public yet. This is a preview, and we are getting it ready.',resN:(n)=>`${n} rent${n==1?'':'s'}`,resT:'Residents\' rents over time',resNone:'This graph appears once 3 rents of this size have been added.',resS:'Residents, by the year the lease started',
 dLoad:'Loading the sales…',dErr:'The sales could not be loaded.',dErrS:'Check your connection and try again. Rent, Neighborhood and the floor plan guide may still work.',dTry:'Try again',
-jLab:'On this page',j:{home:{jhDo:'What\'s here',jhWhy:'Why',jhFrom:'Our numbers'},prices:{trends:'Price graphs',mortgage:'Mortgage calculator',sales:'Every recorded sale','@plans':'Read a floor plan'},plans:{gdA:'The plan',gdB:'Symbols',gdC:'Size',gdD:'Measure',gdE:'Kinds of plans',gdF:'What to ask'},map:{map:'Map',slTitle:'List of sales',mapLayers:'Schools, buses and more'},rent:{rentCheck:'Check your rent',jrTyp:'Typical rent',jrCbs:'Rent over time',jrAdd:'Add what you pay',jrRep:'Rents from residents'},about:{jaData:'About the data',jaMiss:'What is missing'},st:{jsCh:'Price graph',jsAsk:'Check an asking price',jsB:'Buildings',jsRep:'Rent',jsSales:'All sales'},card:{jcEst:'Rough value',jcAsk:'Check an asking price',jcMkt:'On the market now',jcNear:'Nearby',jcAge:'Age and upgrades',jcHist:'Sale history',jcRent:'Rent',jcMore:'More facts'}},
+jLab:'On this page',j:{home:{jhDo:'What\'s here',jhWhy:'Why',jhFrom:'Our numbers'},prices:{trends:'Price graphs',mortgage:'Mortgage calculator',sales:'Every recorded sale','@plans':'Read a floor plan'},plans:{gdC:'Size',gdA:'The plan',gdB:'Symbols',gdD:'Measure',gdE:'Kinds of plans',gdF:'What to ask'},map:{map:'Map',slTitle:'List of sales',mapLayers:'Schools, buses and more'},rent:{rentCheck:'Check your rent',jrTyp:'Typical rent',jrCbs:'Rent over time',jrAdd:'Add what you pay',jrRep:'Rents from residents'},about:{jaData:'About the data',jaMiss:'What is missing'},st:{jsCh:'Price graph',jsAsk:'Check an asking price',jsB:'Buildings',jsRep:'Rent',jsSales:'All sales'},card:{jcEst:'Rough value',jcAsk:'Check an asking price',jcMkt:'On the market now',jcNear:'Nearby',jcAge:'Age and upgrades',jcHist:'Sale history',jcRent:'Rent',jcMore:'More facts'}},
 hmW:'What you can do here',hmPT:'Prices',hmPS:'See what each size of apartment sold for, year by year, and work out a mortgage.',hmMT:'Map',hmMS:'See where apartments sold, when, and for how much.',hmST:'My street',hmSS:'Look up one street and check whether an asking price is in line with it.',hmRT:'Rent',hmRS:'Compare your rent, and add what you pay to help your neighbors.',hmNT:'Neighborhood',hmNS:'Find schools, synagogues, bus stops and playgrounds.',
 hmY:'Why we made this',hmY1:'Buying or renting a home is one of the biggest decisions a family makes, and it is hard to know what others really paid. We put that information in one place, in plain language, so everyone can see it. There are no ads and no agents, and we have nothing to sell.',
 hmF:'Where the numbers come from',hmF1:'Sale prices are the ones reported to the Israel Tax Authority, not asking prices. Rents come from official figures and from residents who share what they pay. For now, sales cover Ramat Beit Shemesh Alef.',hmFL:'More about the data',
@@ -1013,7 +1018,7 @@ whyT:'שיתוף שכר הדירה עוזר להגן על כולם',whyP:'בעל
 rApt:'מספר דירה (נשמר פרטי)',errApt:'הזינו מספר דירה.',rcKeep:'זה מה שאני משלם/ת היום. הוסיפו את זה לנתוני השכירות. השם שלי לא נדרש ולא נשמר.',rcKept:'נוסף לנתוני השכירות. תודה.',
 repClosed:'הוספת שכר דירה עוד לא פתוחה לציבור. זו גרסה מקדימה, ואנחנו מכינים את זה.',resN:(n)=>n==1?'דיווח אחד':`${n} דיווחים`,resT:'שכר הדירה של התושבים לאורך זמן',resNone:'הגרף יופיע אחרי שיתווספו 3 דיווחים בגודל הזה.',resS:'תושבים, לפי שנת תחילת החוזה',
 dLoad:'העסקאות נטענות…',dErr:'לא הצלחנו לטעון את העסקאות.',dErrS:'בדקו את החיבור ונסו שוב. ייתכן שהשכירות, השכונה והמדריך לתוכניות עדיין יעבדו.',dTry:'לנסות שוב',
-jLab:'בעמוד הזה',j:{home:{jhDo:'מה יש כאן',jhWhy:'למה',jhFrom:'המספרים'},prices:{trends:'גרפים של מחירים',mortgage:'מחשבון משכנתא',sales:'כל העסקאות','@plans':'לקרוא תוכנית דירה'},plans:{gdA:'התוכנית',gdB:'סימנים',gdC:'שטח',gdD:'מדידה',gdE:'סוגי תוכניות',gdF:'מה לשאול'},map:{map:'מפה',slTitle:'רשימת עסקאות',mapLayers:'בתי ספר, אוטובוסים ועוד'},rent:{rentCheck:'בדיקת שכר הדירה',jrTyp:'שכירות אופיינית',jrCbs:'השכירות לאורך זמן',jrAdd:'הוספת שכר דירה',jrRep:'דיווחי תושבים'},about:{jaData:'על הנתונים',jaMiss:'מה חסר'},st:{jsCh:'גרף מחירים',jsAsk:'בדיקת מחיר מבוקש',jsB:'בניינים',jsRep:'שכירות',jsSales:'כל העסקאות'},card:{jcEst:'שווי משוער',jcAsk:'בדיקת מחיר מבוקש',jcMkt:'בשוק עכשיו',jcNear:'בסביבה',jcAge:'גיל ושדרוגים',jcHist:'היסטוריית מכירות',jcRent:'שכירות',jcMore:'עוד על הבניין'}},
+jLab:'בעמוד הזה',j:{home:{jhDo:'מה יש כאן',jhWhy:'למה',jhFrom:'המספרים'},prices:{trends:'גרפים של מחירים',mortgage:'מחשבון משכנתא',sales:'כל העסקאות','@plans':'לקרוא תוכנית דירה'},plans:{gdC:'שטח',gdA:'התוכנית',gdB:'סימנים',gdD:'מדידה',gdE:'סוגי תוכניות',gdF:'מה לשאול'},map:{map:'מפה',slTitle:'רשימת עסקאות',mapLayers:'בתי ספר, אוטובוסים ועוד'},rent:{rentCheck:'בדיקת שכר הדירה',jrTyp:'שכירות אופיינית',jrCbs:'השכירות לאורך זמן',jrAdd:'הוספת שכר דירה',jrRep:'דיווחי תושבים'},about:{jaData:'על הנתונים',jaMiss:'מה חסר'},st:{jsCh:'גרף מחירים',jsAsk:'בדיקת מחיר מבוקש',jsB:'בניינים',jsRep:'שכירות',jsSales:'כל העסקאות'},card:{jcEst:'שווי משוער',jcAsk:'בדיקת מחיר מבוקש',jcMkt:'בשוק עכשיו',jcNear:'בסביבה',jcAge:'גיל ושדרוגים',jcHist:'היסטוריית מכירות',jcRent:'שכירות',jcMore:'עוד על הבניין'}},
 hmW:'מה אפשר לעשות כאן',hmPT:'מחירים',hmPS:'בכמה נמכרה דירה בכל גודל, שנה אחר שנה, וחישוב משכנתא.',hmMT:'מפה',hmMS:'איפה נמכרו דירות, מתי ובכמה.',hmST:'הרחוב שלי',hmSS:'לבדוק רחוב אחד, ולראות אם מחיר מבוקש מתאים לו.',hmRT:'שכירות',hmRS:'להשוות את שכר הדירה שלכם, ולהוסיף כמה אתם משלמים כדי לעזור לשכנים.',hmNT:'השכונה',hmNS:'בתי ספר, בתי כנסת, תחנות אוטובוס וגני שעשועים.',
 hmY:'למה הקמנו את האתר',hmY1:'קנייה או שכירות של בית היא מההחלטות הגדולות של כל משפחה, וקשה לדעת כמה אחרים באמת שילמו. אספנו את המידע למקום אחד, בשפה פשוטה, כדי שכולם יוכלו לראות אותו. אין כאן פרסומות ואין מתווכים, ואין לנו מה למכור.',
 hmF:'מאיפה המספרים',hmF1:'מחירי המכירה הם המחירים שדווחו לרשות המסים, לא מחירים מבוקשים. נתוני השכירות מגיעים ממקורות רשמיים ומתושבים שמשתפים כמה הם משלמים. כרגע העסקאות הן מרמת בית שמש א.',hmFL:'עוד על הנתונים',
@@ -1243,9 +1248,9 @@ about3:'1,384 העסקאות הישנות יותר, ודמי שכירות של �
 // ---- all of Beit Shemesh, first sales and second-hand ----
 Object.assign(T.en,{brand:'<b class="bl">Beit Shemesh</b><b class="bs">Beit Shemesh</b><i class="bsub"> · <span>open prices</span></i>',bTag:'Beit Shemesh open prices',
 kind:{1:'Second-hand',2:'First sale, from the kablan',3:'Likely second-hand',4:'Mechir LaMishtaken',5:'Likely Mechir LaMishtaken'},kindInfo:{k2:'The first time this apartment was sold, new from the kablan (the builder), at a free-market price. The sale record does not say this itself. We work it out from the year it was built, from having no earlier sale, and from the price.',k4:'A new apartment sold at the reduced price of the government program Mechir LaMishtaken. The Housing Ministry lists this lot in the program, and the price paid fits the price set for it. In the same buildings the kablan also sold apartments at a free price, so a few near the line may be marked wrong.',k5:'The price and the date fit the government program Mechir LaMishtaken, but this exact lot is not on the Housing Ministry map we have, which is from 2019.',k3:'The building is only a few years old and we found no earlier sale of this apartment, so the record does not make clear whether this was a resale. We count it as second-hand.'},
-mkLab:'Which sales to show prices for',mkSeg:{1:'Second-hand',2:'From the kablan',4:'Mechir LaMishtaken'},mkNote:{1:'Typical prices now use second-hand sales. Change the choice above to see what new apartments first sold for. Every sale is in the list below, with its kind marked.',2:'Typical prices now use new apartments sold by the kablan at a free-market price.',4:'Typical prices now use new apartments sold at the reduced price of the government program Mechir LaMishtaken.'},
-headline:p=>`A typical ${{2:'new 4-room apartment from the kablan',4:'4-room Mechir LaMishtaken apartment'}[mkt]||'second-hand 4-room apartment'} in RBS Alef sold for ${p} in 2026`,headFew:'Prices in RBS Alef',stFirst:{2:'Typical price when new, from the kablan',4:'Typical price when new, Mechir LaMishtaken'},stFirstN:(n,a,b)=>`${n} sale${n==1?'':'s'} · ${a==b?a:a+' to '+b}`,
-basis:(n,y,d)=>`${n} ${{2:'sales from the kablan',4:'Mechir LaMishtaken sales'}[mkt]||'second-hand sales'}${y?` since ${y}`:''} · Tax Authority${d?` · latest ${fmtDate(d)}`:''}`,fewN:n=>n?`Only ${n} sale${n==1?'':'s'} of this kind on record`:'No sales of this kind on record',
+mkLab:'Which sales to show prices for',mkSeg:{6:'All sales',1:'Second-hand',2:'From the kablan',4:'Mechir LaMishtaken'},mkNote:{6:'For many sales here the records do not say whether the apartment was new or second-hand. So typical prices here use both kinds together. New apartments can cost more or less than second-hand ones.',1:'Typical prices now use second-hand sales. Change the choice above to see what new apartments first sold for. Every sale is in the list below, with its kind marked.',2:'Typical prices now use new apartments sold by the kablan at a free-market price.',4:'Typical prices now use new apartments sold at the reduced price of the government program Mechir LaMishtaken.'},
+headline:p=>`A typical ${{6:'4-room apartment',2:'new 4-room apartment from the kablan',4:'4-room Mechir LaMishtaken apartment'}[mkt]||'second-hand 4-room apartment'} in RBS Alef sold for ${p} in 2026`,headFew:'Prices in RBS Alef',stFirst:{2:'Typical price when new, from the kablan',4:'Typical price when new, Mechir LaMishtaken'},stFirstN:(n,a,b)=>`${n} sale${n==1?'':'s'} · ${a==b?a:a+' to '+b}`,
+basis:(n,y,d)=>`${n} ${{6:'sales, new and second-hand',2:'sales from the kablan',4:'Mechir LaMishtaken sales'}[mkt]||'second-hand sales'}${y?` since ${y}`:''} · Tax Authority${d?` · latest ${fmtDate(d)}`:''}`,fewN:n=>n?`Only ${n} sale${n==1?'':'s'} of this kind on record`:'No sales of this kind on record',
 flagClean:'Second-hand only',flagNew:'From the kablan only',flagMish:'Mechir LaMishtaken only',mlP:(b,p)=>`Official Mechir LaMishtaken project. Builder: ${b}.${p?` Set price: about ${p} per m² with VAT.`:''}`,flagOnly:'Everything else',nearSt:s=>`Near ${s} (exact address not recorded)`,
 flags:{'Partial-share sale':'Part-share sale','Price per sqm looks off':'Price looks unusual','Sale kind not known':'Not known if new or second-hand'},flagInfo:{'Partial-share sale':'Only part of the ownership is in this record. The price shown is what was paid for that part, not for the whole home.','Price per sqm looks off':'The price is far outside the usual range for this size and year, or details are missing. It may be recorded wrong, or be a special kind of deal. It is listed but left out of the typical prices.','Sale kind not known':'This sale appears only in the GovMap list, which does not give the year of building, and we found no earlier sale. It is listed but left out of the typical prices.'},
 hmCover:'All of Beit Shemesh. More cities will follow.',hmF1:'Sale prices are the ones reported to the Israel Tax Authority, not asking prices. They cover all of Beit Shemesh from 1998 to September 2026. Rents come from official figures.',
@@ -1257,9 +1262,9 @@ about2:'Each home sale is marked second-hand, from the kablan, or Mechir LaMisht
 about3:'Sales after September 2026, and most sales in the last weeks before that. An address or floor for some sales. Where the exact house is not known we show a range of numbers, or the nearest street, which can be wrong at a corner. Street names in English are approximate spellings. Neighborhood borders follow the official statistical areas, so a street near a border may appear in the next neighborhood.',srcLink:'See the source, Girsaot LaAm',pkSrc:'See the source, Girsaot LaAm'});
 Object.assign(T.he,{brand:'בית שמש<i class="bsub"> · <span>מחירים פתוחים</span></i>',bTag:'מחירים פתוחים בבית שמש',
 kind:{1:'יד שנייה',2:'מכירה ראשונה, מהקבלן',3:'כנראה יד שנייה',4:'מחיר למשתכן',5:'כנראה מחיר למשתכן'},kindInfo:{k2:'הפעם הראשונה שהדירה נמכרה, חדשה מהקבלן, במחיר שוק חופשי. הרשומה עצמה לא אומרת זאת. אנחנו מסיקים זאת משנת הבנייה, מכך שאין מכירה קודמת ומהמחיר.',k4:'דירה חדשה שנמכרה במחיר המוזל של תוכנית מחיר למשתכן. המגרש מופיע ברשימת משרד הבינוי והשיכון, והמחיר ששולם מתאים למחיר שנקבע לו. באותם בניינים הקבלן מכר גם דירות במחיר חופשי, ולכן ייתכנו טעויות במחירים שקרובים לגבול.',k5:'המחיר והתאריך מתאימים לתוכנית מחיר למשתכן, אבל החלקה הזאת לא מופיעה במפה של משרד הבינוי והשיכון שבידינו, שהיא משנת 2019.',k3:'הבניין בן שנים ספורות בלבד ולא מצאנו מכירה קודמת של הדירה, ולכן לא ברור מהרשומה אם זו מכירה חוזרת. אנחנו סופרים אותה כיד שנייה.'},
-mkLab:'לאילו עסקאות להציג מחירים',mkSeg:{1:'יד שנייה',2:'מהקבלן',4:'מחיר למשתכן'},mkNote:{1:'המחירים האופייניים מבוססים עכשיו על דירות יד שנייה. שנו את הבחירה למעלה כדי לראות בכמה נמכרו דירות חדשות. כל העסקאות מופיעות ברשימה למטה, וליד כל אחת מצוין הסוג.',2:'המחירים האופייניים מבוססים עכשיו על דירות חדשות שהקבלן מכר במחיר שוק חופשי.',4:'המחירים האופייניים מבוססים עכשיו על דירות חדשות שנמכרו במחיר המוזל של תוכנית מחיר למשתכן.'},
-headline:p=>`דירת 4 חדרים טיפוסית ${{2:'מהקבלן',4:'במחיר למשתכן'}[mkt]||'מיד שנייה'} ברמת בית שמש א נמכרה ב-2026 ב-${p}`,headFew:'מחירים ברמת בית שמש א',stFirst:{2:'מחיר אופייני לדירה חדשה מהקבלן',4:'מחיר אופייני לדירה חדשה במחיר למשתכן'},stFirstN:(n,a,b)=>`${n==1?'עסקה אחת':n+' עסקאות'} · ${a==b?a:a+' עד '+b}`,
-basis:(n,y,d)=>`${n} ${{2:'עסקאות מהקבלן',4:'עסקאות מחיר למשתכן'}[mkt]||'עסקאות יד שנייה'}${y?` מאז ${y}`:''} · רשות המסים${d?` · האחרונה ${fmtDate(d)}`:''}`,fewN:n=>n?`רק ${n} עסקאות מהסוג הזה ברשומות`:'אין עסקאות מהסוג הזה ברשומות',
+mkLab:'לאילו עסקאות להציג מחירים',mkSeg:{6:'כל המכירות',1:'יד שנייה',2:'מהקבלן',4:'מחיר למשתכן'},mkNote:{6:'בהרבה מהעסקאות כאן הרשומות לא אומרות אם הדירה הייתה חדשה או יד שנייה. לכן המחירים האופייניים כאן מבוססים על שני הסוגים יחד. דירות חדשות יכולות לעלות יותר או פחות מדירות יד שנייה.',1:'המחירים האופייניים מבוססים עכשיו על דירות יד שנייה. שנו את הבחירה למעלה כדי לראות בכמה נמכרו דירות חדשות. כל העסקאות מופיעות ברשימה למטה, וליד כל אחת מצוין הסוג.',2:'המחירים האופייניים מבוססים עכשיו על דירות חדשות שהקבלן מכר במחיר שוק חופשי.',4:'המחירים האופייניים מבוססים עכשיו על דירות חדשות שנמכרו במחיר המוזל של תוכנית מחיר למשתכן.'},
+headline:p=>`דירת 4 חדרים טיפוסית ${{6:'',2:'מהקבלן ',4:'במחיר למשתכן '}[mkt]??'מיד שנייה '}ברמת בית שמש א נמכרה ב-2026 ב-${p}`,headFew:'מחירים ברמת בית שמש א',stFirst:{2:'מחיר אופייני לדירה חדשה מהקבלן',4:'מחיר אופייני לדירה חדשה במחיר למשתכן'},stFirstN:(n,a,b)=>`${n==1?'עסקה אחת':n+' עסקאות'} · ${a==b?a:a+' עד '+b}`,
+basis:(n,y,d)=>`${n} ${{6:'עסקאות, חדשות ויד שנייה',2:'עסקאות מהקבלן',4:'עסקאות מחיר למשתכן'}[mkt]||'עסקאות יד שנייה'}${y?` מאז ${y}`:''} · רשות המסים${d?` · האחרונה ${fmtDate(d)}`:''}`,fewN:n=>n?`רק ${n} עסקאות מהסוג הזה ברשומות`:'אין עסקאות מהסוג הזה ברשומות',
 flagClean:'יד שנייה בלבד',flagNew:'מהקבלן בלבד',flagMish:'מחיר למשתכן בלבד',mlP:(b,p)=>`פרויקט רשמי של מחיר למשתכן. הקבלן: ${b}.${p?` המחיר שנקבע: כ-${p} למ"ר כולל מע"מ.`:''}`,flagOnly:'כל השאר',nearSt:s=>`ליד ${s} (הכתובת המדויקת לא רשומה)`,
 flags:{'Partial-share sale':'עסקה בחלק מהנכס','Price per sqm looks off':'מחיר חריג','Sale kind not known':'לא ידוע אם חדשה או יד שנייה'},flagInfo:{'Partial-share sale':'הרשומה כוללת רק חלק מהבעלות. המחיר המוצג הוא מה ששולם על החלק הזה, ולא על כל הדירה.','Price per sqm looks off':'המחיר רחוק מאוד מהטווח הרגיל לגודל ולשנה האלה, או שחסרים פרטים. ייתכן שנרשם בטעות או שזו עסקה מיוחדת. העסקה מוצגת אך לא נכללת במחירים האופייניים.','Sale kind not known':'העסקה מופיעה רק ברשימת GovMap, שלא מציינת שנת בנייה, ולא מצאנו מכירה קודמת. היא מוצגת אך לא נכללת במחירים האופייניים.'},
 hmCover:'כל בית שמש. ערים נוספות יתווספו בהמשך.',hmF1:'מחירי המכירה הם המחירים שדווחו לרשות המסים, לא מחירים מבוקשים. הם מכסים את כל בית שמש מ-1998 עד ספטמבר 2026. נתוני השכירות מגיעים ממקורות רשמיים.',
@@ -1270,10 +1275,42 @@ about1:'מחירי המכירה מגיעים משתי רשימות ממשלתי�
 about2:'כל מכירה של דירה מסומנת כיד שנייה, מהקבלן או מחיר למשתכן. רשומת המכירה עצמה לא אומרת זאת, ולכן אנחנו מסיקים. מכירה ראשונה היא מכירה בשנים שבהן הבניין היה חדש, בלי מכירה קודמת של אותה דירה. היא נחשבת מחיר למשתכן כשהמגרש מופיע ברשימת משרד הבינוי והשיכון והמחיר קרוב למחיר שנקבע לו (עד 30% מעליו, כי מרפסת ומחסן מוסיפים למחיר). ייתכנו טעויות, והמילה "כנראה" מסמנת את הפחות ודאיות. עסקאות בחלקים, חנויות, קרקעות ומחירים חריגים מוצגים אך לא נכללים במחירים האופייניים.',
 about3:'עסקאות שאחרי ספטמבר 2026, ורוב העסקאות מהשבועות שלפני כן. כתובת או קומה לחלק מהעסקאות. כשהבית המדויק לא ידוע אנחנו מציגים טווח מספרים או את הרחוב הקרוב, שיכול להיות שגוי בפינות. שמות הרחובות באנגלית הם תעתיק משוער. גבולות השכונות נקבעו לפי האזורים הסטטיסטיים הרשמיים, ולכן רחוב ליד גבול עשוי להופיע בשכונה הסמוכה.',srcLink:'למקור, גרסאות לעם',pkSrc:'למקור, גרסאות לעם'});
 Object.assign(TYPES_HE,{'Residential (unspecified)':'מגורים','Cottage (terraced)':"קוטג' טורי",Penthouse:'דירת גג',Storage:'מחסן',Office:'משרד',Industrial:'תעשייה',Land:'קרקע','Whole building':'בניין שלם',Parking:'חניה','Shops and offices':'מסחר ומשרדים','Public building':'מבנה ציבור',Workshop:'מלאכה','Shops and homes':'מסחר ומגורים','Land swap with builder':'עסקת קומבינציה','Assisted living':'דיור מוגן',Option:'אופציה',Other:'אחר'});
+Object.assign(T.en,{bTag:'Israel open home prices',hmPick:'Choose your city',hmCover:'Sale prices from all over Israel.',plFindC:'City or neighborhood',plPh:'e.g. Ramot, Haifa, גילה',plBig:'Biggest cities',plCities:'Cities and towns',plHoodsQ:'Neighborhoods',plHoodsIn:c=>`Neighborhoods in ${c}`,plNoHit:'Nothing by that name. Try another spelling, or Hebrew.',plNs:n=>`${nf(n)} sales`,plM4:p=>`4 rooms: about ${p}`,
+cmT:c=>`Compare neighborhoods in ${c}`,cmP:'Typical price of a second-hand 4-room apartment since January 2025, from cheapest to priciest. Areas with fewer than 8 such sales are left out.',cmMore:n=>`Show all ${n}`,cmLess:()=>'Show fewer',
+ilRent:'We do not have rents for this city yet. For now, rents cover Beit Shemesh only. Sale prices are here.',ilHood:'We do not have schools and nearby places for this city yet. Sale prices are here.',ilGo:'See sale prices',
+hmF1:'Sale prices are the ones reported to the government, not asking prices. They cover all of Israel from 2015 to 2026, and Beit Shemesh from 1998. Rents come from official figures and cover Beit Shemesh only.',
+k2il:'The first time this apartment was sold, new from the kablan (the builder). The sale record does not say this itself. We work it out from the year it was built and from having no earlier sale. For this city we do not mark Mechir LaMishtaken yet, so this may be one of those sales, at a lower price.',
+about1:'Sale prices come from two government lists: the one reported to the Israel Tax Authority, and the sales list on GovMap, the government map site. We take both from Girsaot LaAm (over.org.il), an open archive of public records, and match them sale by sale. GovMap gives the address, floor and neighborhood. The Tax Authority list gives the year the building was built, and sales GovMap does not have. Beit Shemesh goes back to 1998 and the rest of Israel to 2015. The latest sales are from autumn 2026. Mechir LaMishtaken projects in Beit Shemesh are from the Housing Ministry on data.gov.il.',
+about2:'Each home sale is marked second-hand or first sale from the kablan. The sale record itself does not say this, so we work it out. A first sale is one in the years a building was new, with no earlier sale of that apartment. In Beit Shemesh we also mark Mechir LaMishtaken, when the Housing Ministry lists the lot in the program and the price is close to the price set for it. Elsewhere those sales are not marked yet, so they can pull down the price of new homes. Some labels may be wrong, and "likely" marks the less certain ones. Part-share sales, shops, land and unusual prices are listed but left out of the typical prices.',
+about3:'Sales in the last few weeks, which take time to be reported. An address or floor for some sales. Where the exact house is not known we show a range of numbers, or the nearest street, which can be wrong at a corner. A small number of sales whose town is not recorded. Rents, schools and nearby places outside Beit Shemesh. Neighborhood names and borders are the ones GovMap uses, and the English names of streets and neighborhoods are approximate spellings.'});
+Object.assign(T.he,{bTag:'מחירי דירות פתוחים בישראל',hmPick:'בחירת עיר',hmCover:'מחירי מכירה מכל הארץ.',plFindC:'עיר או שכונה',plPh:'למשל רמות, חיפה, גילה',plBig:'הערים הגדולות',plCities:'ערים ויישובים',plHoodsQ:'שכונות',plHoodsIn:c=>`שכונות ב${c}`,plNoHit:'לא מצאנו שם כזה. נסו כתיב אחר.',plNs:n=>`${nf(n)} עסקאות`,plM4:p=>`4 חדרים: בערך ${p}`,
+cmT:c=>`השוואת שכונות ב${c}`,cmP:'המחיר האופייני של דירת 4 חדרים יד שנייה מאז ינואר 2025, מהזול ליקר. אזורים עם פחות מ-8 עסקאות כאלה לא מוצגים.',cmMore:n=>`הצגת כל ה-${n}`,cmLess:()=>'הצגת פחות',
+ilRent:'עדיין אין לנו נתוני שכירות לעיר הזאת. כרגע נתוני השכירות הם מבית שמש בלבד. מחירי המכירה נמצאים כאן.',ilHood:'עדיין אין לנו בתי ספר ומקומות קרובים לעיר הזאת. מחירי המכירה נמצאים כאן.',ilGo:'למחירי המכירה',
+hmF1:'מחירי המכירה הם המחירים שדווחו לממשלה, לא מחירים מבוקשים. הם מכסים את כל הארץ מ-2015 עד 2026, ואת בית שמש מ-1998. נתוני השכירות מגיעים ממקורות רשמיים ומכסים את בית שמש בלבד.',
+k2il:'הפעם הראשונה שהדירה נמכרה, חדשה מהקבלן. הרשומה עצמה לא אומרת זאת. אנחנו מסיקים זאת משנת הבנייה ומכך שאין מכירה קודמת. בעיר הזאת אנחנו עדיין לא מסמנים מחיר למשתכן, ולכן ייתכן שזו עסקה כזאת, במחיר נמוך יותר.',
+about1:'מחירי המכירה מגיעים משתי רשימות ממשלתיות: העסקאות שדווחו לרשות המסים, ורשימת העסקאות באתר המפות הממשלתי GovMap. את שתיהן אנחנו לוקחים מ"גרסאות לעם" (over.org.il), ארכיון פתוח של מידע ציבורי, ומתאימים ביניהן עסקה אחר עסקה. GovMap נותנת את הכתובת, הקומה והשכונה. רשימת רשות המסים נותנת את שנת הבנייה, וגם עסקאות שאין ב-GovMap. בבית שמש הנתונים מתחילים ב-1998 ובשאר הארץ ב-2015. העסקאות האחרונות הן מסתיו 2026. הפרויקטים של מחיר למשתכן בבית שמש מגיעים ממשרד הבינוי והשיכון באתר data.gov.il.',
+about2:'כל מכירה של דירה מסומנת כיד שנייה או כמכירה ראשונה מהקבלן. רשומת המכירה עצמה לא אומרת זאת, ולכן אנחנו מסיקים. מכירה ראשונה היא מכירה בשנים שבהן הבניין היה חדש, בלי מכירה קודמת של אותה דירה. בבית שמש אנחנו מסמנים גם מחיר למשתכן, כשהמגרש מופיע ברשימת משרד הבינוי והשיכון והמחיר קרוב למחיר שנקבע לו. בערים אחרות העסקאות האלה עדיין לא מסומנות, ולכן הן עשויות להוריד את מחיר הדירות החדשות. ייתכנו טעויות, והמילה "כנראה" מסמנת את הפחות ודאיות. עסקאות בחלקים, חנויות, קרקעות ומחירים חריגים מוצגים אך לא נכללים במחירים האופייניים.',
+about3:'עסקאות מהשבועות האחרונים, שלוקח זמן עד שהן מדווחות. כתובת או קומה לחלק מהעסקאות. כשהבית המדויק לא ידוע אנחנו מציגים טווח מספרים או את הרחוב הקרוב, שיכול להיות שגוי בפינות. מעט עסקאות שהיישוב שלהן לא רשום. נתוני שכירות, בתי ספר ומקומות קרובים מחוץ לבית שמש. שמות השכונות והגבולות שלהן הם אלה של GovMap, והשמות באנגלית הם תעתיק משוער.'});
+Object.assign(T.en,{rhT:'Earlier years in this apartment',rhS:'Optional. Add what you paid in past years, for this apartment or one you have left. For an old apartment, put the last rent you paid above, and the earlier ones here.',rhAdd:'+ Add an earlier year',rhY:'Year',rhDel:y=>`Delete ${y}`,rhYou:'Your rent over the years',rhMine:'Rent over the years',rhErr:'Each earlier year can appear once, and must be before the lease above.',rhRepl:y=>`You already shared a rent for ${y} with the same month. Sending replaces it.`,
+rhRise:o=>o.d==0?`The same rent in ${o.a} and ${o.b}.`:`${o.d>0?'Up':'Down'} ${o.m} (${o.p}%) from ${o.a} to ${o.b}${o.py?`, about ${o.py}% a year`:''}.`});
+Object.assign(T.he,{rhT:'שנים קודמות בדירה הזאת',rhS:'לא חובה. אפשר להוסיף כמה שילמתם בשנים קודמות, בדירה הזאת או בדירה שכבר עזבתם. בדירה ישנה, כתבו למעלה את שכר הדירה האחרון ששילמתם, וכאן את הקודמים.',rhAdd:'+ הוספת שנה קודמת',rhY:'שנה',rhDel:y=>`מחיקת ${y}`,rhYou:'שכר הדירה שלכם לאורך השנים',rhMine:'שכר הדירה לאורך השנים',rhErr:'כל שנה יכולה להופיע פעם אחת, והיא צריכה להיות לפני החוזה שלמעלה.',rhRepl:y=>`כבר שיתפתם שכר דירה לשנת ${y} באותו חודש. השליחה תחליף אותו.`,
+rhRise:o=>o.d==0?`אותו שכר דירה ב-${o.a} וב-${o.b}.`:`${o.d>0?'עלייה':'ירידה'} של ${o.m} (${o.p}%) מ-${o.a} עד ${o.b}${o.py?`, בערך ${o.py}% בשנה`:''}.`});
+Object.assign(T.en,{tabPrices:'Area prices',hmPT:'Area prices',swL:'Choose a view',sw:{prices:'Whole area',street:'One street',map:'Sales on the map',hood:'What\'s nearby'},
+swN:{prices:'What homes usually sell for here, by size and year.',street:'Every sale on one street or in one building, and a check of an asking price.',hood:'Schools, synagogues, buses and more.'},streetsTitle:'Look up a street or building',streetsSub:'',hoodSub:'Pick what you want to see.',
+rcSub:'For any city in Israel. Type what you pay, or what you are being asked to pay, and see how it compares.',rcCity:'City or town',rcCiPh:'e.g. Jerusalem, Modi\'in, חיפה',
+rcIsr:(k,q)=>`Average for all of Israel, ${k}, ${q}`,rcCiIl:c=>`We do not have rents for ${c} yet, so this compares with the average for all of Israel. Rents in ${c} can be quite different.`,rcCiUnk:c=>`We could not find "${c}", so this compares with the average for all of Israel. Check the spelling, or try it in Hebrew.`,rcCiNo:'This compares with the average for all of Israel. Add your city or town above to compare closer to home, where we have figures.',
+rcStUnk:s=>`We couldn't match "${s}" to one Beit Shemesh street, so there is no street comparison. Try part of the name, like "dolev".`});
+Object.assign(T.he,{tabPrices:'מחירי האזור',hmPT:'מחירי האזור',swL:'בחירת תצוגה',sw:{prices:'כל האזור',street:'רחוב אחד',map:'מכירות על המפה',hood:'מה יש בסביבה'},
+swN:{prices:'בכמה דירות נמכרות כאן בדרך כלל, לפי גודל ושנה.',street:'כל המכירות ברחוב אחד או בבניין אחד, ובדיקה של מחיר מבוקש.',hood:'בתי ספר, בתי כנסת, אוטובוסים ועוד.'},streetsTitle:'חיפוש רחוב או בניין',streetsSub:'',hoodSub:'בחרו מה תרצו לראות.',
+rcSub:'לכל עיר בישראל. כתבו כמה אתם משלמים, או כמה מבקשים מכם, וראו איך זה משתווה.',rcCity:'עיר או יישוב',rcCiPh:'למשל ירושלים, מודיעין, חיפה',
+rcIsr:(k,q)=>`ממוצע בכל הארץ, ${k}, ${q}`,rcCiIl:c=>`עדיין אין לנו נתוני שכירות ל${c}, ולכן ההשוואה היא לממוצע בכל הארץ. שכר הדירה ב${c} יכול להיות שונה למדי.`,rcCiUnk:c=>`לא מצאנו את "${c}", ולכן ההשוואה היא לממוצע בכל הארץ. בדקו את האיות.`,rcCiNo:'ההשוואה היא לממוצע בכל הארץ. הוסיפו למעלה עיר או יישוב כדי להשוות קרוב יותר לבית, במקומות שיש לנו נתונים.',
+rcStUnk:s=>`לא מצאנו רחוב אחד בבית שמש שמתאים ל"${s}", ולכן אין השוואה לפי רחוב. נסו חלק מהשם, למשל "דולב".`});
+Object.assign(T.en,{whT:'What homes really sell for, anywhere in Israel',hmPick:'Type a city or neighborhood',whNow:'Showing now:',whEx:'Until you choose, here is an example:',plNow:'Showing',plChange:'Change city'});
+Object.assign(T.he,{whT:'בכמה דירות באמת נמכרות, בכל הארץ',hmPick:'הקלידו עיר או שכונה',whNow:'מוצג עכשיו:',whEx:'עד שתבחרו, הנה דוגמה:',plNow:'מוצג:',plChange:'החלפת עיר'});
 const PLACES=[
-  {id:'beit-shemesh',region:'jerusalem',en:'Beit Shemesh',he:'בית שמש',hoods:[
+  {id:'beit-shemesh',en:'Beit Shemesh',he:'בית שמש',hoods:[
     {id:"alef",en:"RBS Alef",he:"רמת בית שמש א",data:true},
-    {id:"beis",en:"RBS Beis",he:"רמת בית שמש ב",data:true},
+    {id:"beis",en:"RBS Bet",he:"רמת בית שמש ב",data:true},
     {id:"gimel",en:"RBS Gimel",he:"רמת בית שמש ג",data:true},
     {id:"dalet",en:"RBS Dalet",he:"רמת בית שמש ד",data:true},
     {id:"hey",en:"RBS Hey (Neve Shamir)",he:"רמת בית שמש ה (נווה שמיר)",data:true},
@@ -1285,7 +1322,9 @@ const PLACES=[
     {id:'other',en:'Older sales (no address)',he:'עסקאות ישנות (ללא כתובת)',data:true,nomap:true}]}
 ];
 let plC='beit-shemesh',plH='alef';
-try{const v=(localStorage.getItem('place')||'').split('/'),c=PLACES.find(x=>x.id==v[0]);if(c&&c.hoods.some(x=>x.id==v[1])){plC=v[0];plH=v[1]}}catch(e){}
+let plWant=null;try{const v=(localStorage.getItem('place')||'').split('/'),c=PLACES.find(x=>x.id==v[0]);if(c&&c.hoods.some(x=>x.id==v[1])){plC=v[0];plH=v[1]}else if(/^\d+$/.test(v[0]))plWant=v}catch(e){}
+// il: a place from the nationwide files (places.json lists them). These have sales and a map, and no rents, schools or nearby places yet.
+const isIL=()=>!!plCity().il;
 const plCity=()=>PLACES.find(c=>c.id==plC)||PLACES[0],plHood=()=>plCity().hoods.find(x=>x.id==plH)||plCity().hoods[0];
 // words written for RBS Alef read as the chosen neighborhood, except official Alef-only figures (T_ALEF)
 const T_ALEF=/^(hoodSubB|rb|rc|rq|rent|rtS|px|hm|about|agTama|ph2|brand|bTag|j$|streams|kind)/,plTxt=v=>typeof v!='string'?v:lang=='he'?v.replace(/רמת בית שמש א(?![א-ת'])/g,plHood().he):v.replace(/Ramat Beit Shemesh Alef|RBS Alef/g,plHood().en);
@@ -1293,6 +1332,8 @@ const T_ALEF=/^(hoodSubB|rb|rc|rq|rent|rtS|px|hm|about|agTama|ph2|brand|bTag|j$|
 let YRN='2026';const yrTxt=(k,v)=>YRN=='2026'||!/^(headline|f0|f1|f2|fM)$/.test(k)?v:typeof v=='function'?(...a)=>v(...a).replace('2026',YRN):v.replace('2026',YRN);
 const t=k=>{const v=yrTxt(k,T[lang][k]);if(plH=='alef'||T_ALEF.test(k))return v;return typeof v=='function'?(...a)=>plTxt(v(...a)):plTxt(v)};
 const isA=()=>plH=='alef';
+let ILF={};const ilFile=f=>ILF[f]=ILF[f]||fetch('il/'+f+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{d.st.forEach((x,i)=>{if(!STREETS[x])STREETS[x]=d.en[i]});return d}).catch(e=>{delete ILF[f];throw e});
+const ilHood=()=>{const h=plHood();return ilFile(h.f).then(d=>({...d.h[plC+'/'+h.id],st:d.st,ty:d.ty,fl:d.fl,ar:d.ar,flo:d.flo,nr:['',...d.st]}))};
 const tip=k=>`<button type="button" class="tip" data-tip="${k}" aria-expanded="false" aria-label="${esc(t('tipLab'))}">i</button>`;
 const nf=n=>new Intl.NumberFormat(lang=='he'?'he-IL':'en-US').format(n);
 const ils=n=>'₪'+(n>=1e6?(n/1e6).toFixed(2).replace(/0$/,'')+'M':nf(n));
@@ -1304,9 +1345,11 @@ const med=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.lengt
 const fmtDate=d=>new Date(d+'T12:00').toLocaleDateString(t('scLoc'),{day:'numeric',month:'short',year:'numeric'});
 // row: 0 date,1 addr,2 street,3 type,4 rooms,5 floor,6 sqm,7 price,8 psm,9 chg,10 yrs,11 flags,12 usable,13 parcel
 let incU=false; // the "Include unconfirmed areas" tick box, off by default
+const mk6=()=>{const n=S.filter(unkK).length;return isIL()&&n>=5&&n>=.25*S.filter(r=>isK(r,6)).length};
 const conf=r=>true; // every area is confirmed
 // r[12]: 1 second-hand, 3 likely second-hand, 2 first sale from the kablan, 4 Mechir LaMishtaken, 5 likely Mechir LaMishtaken, 0 other (part share, shop, land, odd price). mkt picks which kind the typical prices use
-let mkt=1;const isK=(r,k)=>k==1?r[12]==1||r[12]==3:k==4?r[12]>3:r[12]==k,counts=r=>isK(r,mkt);
+// 6 = new and second-hand together, offered where the source has no building year and the two cannot be told apart
+let mkt=1;const unkK=r=>!!r[11]&&r[11].includes('Sale kind not known')&&r[7]>=1e5&&r[6]>=20,base=()=>mkt==6?6:1,isK=(r,k)=>k==6?r[12]>0||unkK(r):k==1?r[12]==1||r[12]==3:k==4?r[12]>3:r[12]==k,counts=r=>isK(r,mkt);
 const kindOf=r=>r[12]?t('kind')[r[12]]:'';
 const flBox=(r,st)=>{const fk=r[11]?r[11].split('; ').filter(Boolean):[],at=st||'';return fk.length?`<div class="flag">⚠ ${fk.map(f=>`<button type="button" class="flagb" data-f="${esc(f)}" aria-expanded="false">${esc((t('flags')[f]||f)+(r[16]?` (${+(r[16]*100).toFixed(1)}%)`:''))}</button>`).join(' · ')}</div><div class="flagx"${at} hidden></div>`:''};
 const kdBox=(r,st)=>r[12]>1?`<div class="flag kd"><button type="button" class="flagb" data-f="k${r[12]}" aria-expanded="false">${esc(kindOf(r))}</button></div><div class="flagx"${st||''} hidden></div>`:'';
@@ -1333,13 +1376,14 @@ function setText(){
 }
 let pxM=0,pxK='4';
 function homeFigs(){
+  if(isIL())pxM=0;cityCmp();
   const seg=(id,l,o,c)=>{$(id).setAttribute('aria-label',l);$(id).innerHTML=o.map(([v,x])=>`<button type="button" data-v="${v}" aria-pressed="${v==c}">${esc(x)}</button>`).join('')};
   seg('pxM',t('pxMl'),t('pxM').map((x,i)=>[i,x]),pxM);seg('pxRm',t('trendRooms'),['3','4','5'].map(k=>[k,t('trSz')(k)]),pxK);
   const go=$('pxGo'),N=$('pxN');go.textContent=t('pxG')[pxM];go.dataset.s=pxM?'rent':'prices';go.setAttribute('href','#'+go.dataset.s);N.classList.toggle('sm',!!pxM||lang=='he');$('pxR').hidden=!!pxM;
   if(pxM){const q=RENTQ[RENTQ.length-1],c=CBS[pxK=='3'?'2.5-3':pxK=='4'?'3.5-4':'4.5+'],p=CBS_P[CBS_P.length-1],loc=pxK=='4'&&isA();
     $('pxT').textContent=t(loc?'pxRa':'pxRb')(pxK);N.textContent=money(loc?q[1]:c[c.length-1][0]);$('pxS').textContent=loc?t('pxRs')(rcQ(q[0])):t('pxRc')(t('rqQ')(p[0],p[1]))}
-  else{const rows=S.filter(r=>isK(r,1)&&r[4]==pxK&&r[0].startsWith('2026')&&r[7]),v=rows.map(r=>r[7]).sort((a,b)=>a-b),n=v.length,ok=n>=MINN,qt=f=>{const i=(n-1)*f,j=Math.floor(i);return v[j]+(v[Math.min(j+1,n-1)]-v[j])*(i-j)};
-    $('pxT').textContent=t('pxB')(pxK);N.textContent=ok?money(med(v)):S.length?t('few'):'\u00a0';N.classList.toggle('sm',!ok&&!!S.length||lang=='he');$('pxR').hidden=n<8;$('pxS').textContent=ok?t('basis')(n,'2026',rows.reduce((m,r)=>r[0]>m?r[0]:m,'')).replace(/( since| מאז) 2026/,lang=='he'?' ב-2026':' in 2026'):'';
+  else{const al=S.filter(r=>isK(r,base())&&r[4]==pxK&&r[7]),Y=isIL()?['2026','2025','2024','2023','2022','2021'].find(y=>al.filter(r=>r[0].startsWith(y)).length>=MINN)||'2026':'2026',rows=al.filter(r=>r[0].startsWith(Y)),v=rows.map(r=>r[7]).sort((a,b)=>a-b),n=v.length,ok=n>=MINN,qt=f=>{const i=(n-1)*f,j=Math.floor(i);return v[j]+(v[Math.min(j+1,n-1)]-v[j])*(i-j)};
+    $('pxT').textContent=t('pxB')(pxK);N.textContent=ok?money(med(v)):S.length?t('few'):'\u00a0';N.classList.toggle('sm',!ok&&!!S.length||lang=='he');$('pxR').hidden=n<8;$('pxS').textContent=ok?t('basis')(n,Y,rows.reduce((m,r)=>r[0]>m?r[0]:m,'')).replace(/( since| מאז) \d{4}/,(lang=='he'?' ב-':' in ')+Y):'';
     if(n>=8){const a=qt(.25),b=qt(.75),R=$('pxR');R.style.setProperty('--m',(22+58*(med(v)-a)/((b-a)||1))+'%');R.querySelector('.lo').textContent=money(Math.round(a/1e4)*1e4);R.querySelector('.hi').textContent=money(Math.round(b/1e4)*1e4)}}
   const ls=S.filter(r=>counts(r)&&r[1]&&r[7]&&B[bidOf(r[1])]).sort((a,b)=>b[0]<a[0]?-1:b[0]>a[0]?1:0).slice(0,5);$('lsS').hidden=!ls.length;
   $('lsL').innerHTML=ls.map(r=>`<li><b>${esc(lang=='he'?nf(r[7])+' ₪':'₪'+nf(r[7]))}</b><span><button type="button" class="alink" data-b="${esc(bidOf(r[1]))}">${esc(addr(r[1]))}</button> · ${esc(t('trSz')(r[4]))}${r[6]?' · '+esc(t('scSqm')(nf(Math.round(r[6])))):''}</span><time>${esc(fmtDate(r[0]))}</time></li>`).join('');
@@ -1356,9 +1400,9 @@ function homeMap(){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('#pxM button,#pxRm button');if(!b)return;const g=b.parentNode.id,v=b.dataset.v;if(g=='pxM')pxM=+v;else pxK=v;homeFigs();document.querySelector(`#${g} [data-v="${v}"]`).focus({preventScroll:true})});
 function hero(){
-  {const n={};clean().forEach(r=>{if(r[4]=='4'&&r[7]){const y=r[0].slice(0,4);n[y]=(n[y]||0)+1}});YRN=Object.keys(n).sort().reverse().find(y=>n[y]>=MINN)||'2026';if(mkt==1)YRN='2026'}const m4=roomMed('4',YRN),m5=roomMed('5',YRN);
+  {const n={};clean().forEach(r=>{if(r[4]=='4'&&r[7]){const y=r[0].slice(0,4);n[y]=(n[y]||0)+1}});YRN=Object.keys(n).sort().reverse().find(y=>n[y]>=MINN&&(!isIL()||y>='2021'))||'2026';if(mkt==1&&!isIL())YRN='2026'}const m4=roomMed('4',YRN),m5=roomMed('5',YRN);
   $('headline').textContent=plHood().nomap?plHood()[lang]:m4?t('headline')(money(m4)):t('headFew');
-  /*yr*/$('mkSeg').setAttribute('aria-label',t('mkLab'));$('mkSeg').innerHTML=[1,2,4].filter(k=>k<4||S.some(r=>r[12]>3)).map(k=>`<button type="button" data-mk="${k}" aria-pressed="${k==mkt}">${esc(t('mkSeg')[k])}</button>`).join('');
+  /*yr*/$('mkSeg').setAttribute('aria-label',t('mkLab'));$('mkSeg').innerHTML=[...(mk6()?[6]:[]),1,2,4].filter(k=>k!=4||S.some(r=>r[12]>3)).map(k=>`<button type="button" data-mk="${k}" aria-pressed="${k==mkt}">${esc(t('mkSeg')[k])}</button>`).join('');
   homeFigs();
   {const nu=S.filter(r=>!conf(r)).length;$('uncNote').textContent=t('mkNote')[mkt]}
   {const rw=k=>clean().filter(r=>(!k||r[4]==k)&&r[0].startsWith(YRN)),q=(k,i,l)=>{const a=rw(k).filter(r=>r[i]);return a.length>=MINN?{v:med(a.map(r=>r[i])),n:a.length,l}:{n:a.length,l}};
@@ -1372,41 +1416,51 @@ function hero(){
   rentBars();
 }
 // ---- check your rent: compares one rent with the official figures and residents' reports, as neutral differences ----
-let rcLast=null;
-function rcRun(){
+let rcLast=null,rcCs=null;
+// the city box is the visitor's own, not the place chosen at the top; names come from places.json
+const rcCities=()=>rcCs||(rcCs=fetch('places.json').then(r=>r.json()).then(d=>{const L=d.cities.map(c=>({id:String(c[0]),en:c[1],he:c[2]}));rcList(L);return L}).catch(()=>{rcCs=null;return []}));
+const rcList=L=>{$('rcCiList').innerHTML=L.map(c=>`<option value="${esc(c[lang])}">`).join('')};
+$('rcCity').addEventListener('focus',()=>rcCities().then(rcList));
+function rcFind(v,L){const n=x=>String(x||'').toLowerCase().replace(/[\s'"\-–.,()׳״]/g,''),q=n(v);if(q.length<2)return null;
+  if(/^(rbs|ramatb(ei|e)tshemesh|b(ei|e)tshemesh|רמתביתשמש|רמבש|ביתשמש)/.test(q))return {id:'beit-shemesh',en:'Beit Shemesh',he:'בית שמש',alef:/(alef|aleph|שמשא|רמבשא)$/.test(q)};
+  return L.find(c=>n(c.en)==q||n(c.he)==q)||(q.length>2&&L.find(c=>n(c.en).startsWith(q)||n(c.he).startsWith(q)))||null}
+async function rcRun(){
   const rooms=$('rcRooms').value,rent=parseInt($('rcRent').value.replace(/\D/g,''),10),now=parseInt(($('rcNow').value||'').replace(/\D/g,''),10);
   if(!rooms||!(rent>=500&&rent<=50000)){rcLast=null;$('rcOut').innerHTML=`<p class="msg">${esc(t('rcNeed'))}</p>`;return}
   const stTxt=$('rcStreet').value.trim();
-  rcLast={rooms,rent,st:stKey(stTxt),stTxt,now:now>=500&&now<=50000?now:0};rcDraw();
+  const ciTxt=$('rcCity').value.trim(),city=ciTxt?rcFind(ciTxt,[])||rcFind(ciTxt,await rcCities()):null,bs=city?.id=='beit-shemesh',st=bs?stKey(stTxt,city.alef):'';
+  rcLast={rooms,rent,ciTxt,city,bs,alef:bs&&(st?BSST.alef.includes(st):!!city.alef),st,stTxt,now:now>=500&&now<=50000?now:0};rcDraw();
 }
 // a typed street: exact name in either language first, then the one street whose name contains what was typed
-function stKey(v){const n=x=>String(x||'').toLowerCase().replace(/[\s'"\-–.]/g,''),q=n(v);if(!q)return '';
+function stKey(v,al){const n=x=>String(x||'').toLowerCase().replace(/[\s'"\-–.]/g,''),q=n(v);if(!q)return '';
   const ks=Object.keys(STREETS),ex=ks.find(k=>n(k)==q||n(STREETS[k])==q);if(ex)return ex;
-  const part=ks.filter(k=>n(k).includes(q)||n(STREETS[k]).includes(q));return part.length==1?part[0]:''}
+  const part=ks.filter(k=>n(k).includes(q)||n(STREETS[k]).includes(q));if(part.length==1)return part[0];const here=part.filter(k=>BSST.alef.includes(k));return here.length==1&&(al||!part.some(k=>!here.includes(k)&&n(STREETS[k])==q))?here[0]:''}
 function rcDiff(you,ref){const d=Math.round((you/ref-1)*100),a=money(Math.abs(Math.round((you-ref)/10)*10));return Math.abs(d)<5?t('rcSame'):d>0?t('rcHi')(d,a):t('rcLo')(-d,a)}
 function rcQ(k){const [y,m]=k.split('-');return t('rqQ')(y,Math.ceil(+m/3))}
 function rcDraw(){
   const o=rcLast,out=$('rcOut');if(!out)return;if(!o){if(!out.querySelector('.msg'))out.innerHTML='';return}
   const rn=parseFloat(o.rooms)||7,bk=rn<2.5?null:rn<=3?'2.5-3':rn<=4?'3.5-4':'4.5+',rows=[],L=[];
   const nq=RENTQ[RENTQ.length-1];
-  if(o.rooms=='4'&&isA())rows.push({lab:t('rcNad')(rcQ(nq[0])),v:nq[1]});
-  if(bk){const d=CBS[bk],c=d[d.length-1];rows.push({lab:t('rcCbs')(t('cbsRoomNames')[bk],t('cbsPeriod')(CBS_P[CBS_P.length-1])),v:c[0],e:c[1]})}
+  if(o.rooms=='4'&&o.alef)rows.push({lab:t('rcNad')(rcQ(nq[0])),v:nq[1]});
+  if(bk&&!o.bs)rows.push({lab:t('rcIsr')(t('cbsRoomNames')[bk],t('cbsPeriod')(CBS_P[CBS_P.length-1])),v:CBS_ISR[bk]});
+  if(bk&&o.bs){const d=CBS[bk],c=d[d.length-1];rows.push({lab:t('rcCbs')(t('cbsRoomNames')[bk],t('cbsPeriod')(CBS_P[CBS_P.length-1])),v:c[0],e:c[1]})}
   const cut=(new Date().getFullYear()-2)+'-01',same=RST.rooms.find(g=>g.k==o.rooms)||{n:0};
-  if(same.med)rows.push({lab:t('rcRep')(same.n,o.rooms,cut.slice(0,4)),v:same.med});
+  if(o.bs&&same.med)rows.push({lab:t('rcRep')(same.n,o.rooms,cut.slice(0,4)),v:same.med});
   L.push(`<p class="rcYou">${esc(t('rcYou')(money(o.rent),o.rooms))}</p>`);
   if(rows.length)L.push('<div class="rcRows">'+rows.map(r=>`<div><span>${esc(r.lab)}</span><b>${esc(money(r.v))}${r.e?` <small>± ${esc(money(r.e))}</small>`:''}</b><span class="pill">${esc(rcDiff(o.rent,r.v))}</span></div>`).join('')+'</div>');
   else L.push(`<p class="note">${esc(t('rcNoRef'))}</p>`);
-  if(repState!='ok')L.push(`<p class="note">${esc(t('rcRepWait'))}</p>`);
+  if(!o.bs)L.push(`<p>${esc(o.city?t('rcCiIl')(o.city[lang]):o.ciTxt?t('rcCiUnk')(o.ciTxt):t('rcCiNo'))}</p>`);
+  else if(repState!='ok')L.push(`<p class="note">${esc(t('rcRepWait'))}</p>`);
   else if(!same.med)L.push(`<p class="note">${esc(t('rcFewRep')(same.n,o.rooms))}</p>`);
   if(o.st&&repState=='ok')L.push(RST.st.some(g=>g.s==o.st)?`<p class="note" style="margin-bottom:0">${esc(t('rcStRep')(street(o.st)))}</p>${grpHTML(o.st,1)}`:`<p class="note">${esc(t('rcStNone')(street(o.st)))}</p>`);
-  else if(o.stTxt&&!o.st)L.push(`<p class="note">${esc(t('rcStUnk')(o.stTxt))}</p>`);
+  else if(o.bs&&o.stTxt&&!o.st)L.push(`<p class="note">${esc(t('rcStUnk')(o.stTxt))}</p>`);
   if(o.now){const inc=Math.round((o.rent/o.now-1)*1000)/10,R=[`<p><b>${esc(t('rcInc')(money(o.now),money(o.rent),inc))}</b></p>`];
     const ya=String(+nq[0].slice(0,4)-1)+nq[0].slice(4),pq=RENTQ.find(q=>q[0]==ya);
-    if(pq&&isA())R.push(`<p>${esc(t('rcNadYr')(money(pq[1]),rcQ(pq[0]),money(nq[1]),rcQ(nq[0]),Math.round((nq[1]/pq[1]-1)*1000)/10))}</p>`);
+    if(pq&&o.alef)R.push(`<p>${esc(t('rcNadYr')(money(pq[1]),rcQ(pq[0]),money(nq[1]),rcQ(nq[0]),Math.round((nq[1]/pq[1]-1)*1000)/10))}</p>`);
     const ck=bk||'all',d=CBS[ck],n=CBS_P.length-1,pi=CBS_P.findIndex(p=>p[0]==CBS_P[n][0]-1&&p[1]==CBS_P[n][1]);
-    if(pi>=0)R.push(`<p>${esc(t('rcCbsYr')(t('cbsRoomNames')[ck],money(d[pi][0]),t('cbsPeriod')(CBS_P[pi]),money(d[n][0]),t('cbsPeriod')(CBS_P[n]),Math.round((d[n][0]/d[pi][0]-1)*1000)/10))}</p>`);
+    if(pi>=0&&o.bs)R.push(`<p>${esc(t('rcCbsYr')(t('cbsRoomNames')[ck],money(d[pi][0]),t('cbsPeriod')(CBS_P[pi]),money(d[n][0]),t('cbsPeriod')(CBS_P[n]),Math.round((d[n][0]/d[pi][0]-1)*1000)/10))}</p>`);
     L.push(`<div class="rcRenew">${R.join('')}</div>`)}
-  L.push(`<p class="note">${esc(t('rcCaveat'))}</p>`,`<button type="button" class="linkb" id="rcAdd">${esc(t('rcAdd'))}</button>`);
+  L.push(`<p class="note">${esc(t('rcCaveat'))}</p>`,o.bs?`<button type="button" class="linkb" id="rcAdd">${esc(t('rcAdd'))}</button>`:'');
   out.innerHTML=L.join('');
 }
 // ---- typical rent by size: residents' reports (live), nadlan.gov.il (RBS Alef), CBS (Beit Shemesh, Israel) ----
@@ -1449,7 +1503,7 @@ function controls(){
   {const none=!S.some(r=>!conf(r));$('fUnc').closest('label').style.display=none?'none':'';document.querySelector('[data-t=aboutUnc]').style.display=none?'none':''}
   $('fUnc').checked=incU;
   const allSt=Object.keys(STREETS).sort((a,b)=>street(a).localeCompare(street(b),lang));
-  opts($('rStreet'),[['',t('choose')],...allSt.map(s=>[s,street(s)])],1);
+  rStOpts(stList());
   opts($('rRooms'),[['',t('choose')],...['1','2','2.5','3','3.5','4','4.5','5','5.5','6','7+'].map(r=>[r,r])],1);
   opts($('rcRooms'),[['',t('choose')],...['1','2','2.5','3','3.5','4','4.5','5','5.5','6','7+'].map(r=>[r,r])],1);
   $('rcStList').innerHTML=allSt.map(s=>`<option value="${esc(street(s))}">`).join('');
@@ -1533,28 +1587,42 @@ function table(){
 }
 // street picker: part of the neighborhood, then street. Only RBS Alef has sales in sales.json so far.
 let pkP='';
-// ==== PLACES: every city and neighborhood in the app. To add one, add a line here. ====
-// region groups cities in the list once there is more than one region. data:true means its sales, shuls, buses and schools are loaded.
-const REGIONS={jerusalem:{en:'Jerusalem area',he:'אזור ירושלים'}};
+// ==== choosing a place. Beit Shemesh is listed in PLACES; every other town comes from places.json ====
 // the chosen place applies to every screen in PL_SCR; a place without data shows #plEmpty there instead of another place's numbers
 const PL_SCR=['home','prices','map','street','rent','hood'];
-const plFull=()=>plHood()[lang]+' · '+plCity()[lang];
+const plFull=()=>plHood().whole?plCity()[lang]:plHood()[lang]+' · '+plCity()[lang];
 function plSet(c,x){plC=c;plH=x;try{localStorage.setItem('place',c+'/'+x)}catch(e){}curStreet='';stCmp='';pkP='';hoodTab='';mSel=null;$('q').value='';if($('card').open)$('card').close();S=[];B={};YM=null;MAP=null;mvb=null;mbDone=0;slKey='';shown=20;SCA=[];SCH=null;$('mapSvg').innerHTML='';document.body.classList.add('nodata');$('streetDetail').innerHTML='';$('streetGrid').innerHTML='';$('mb').hidden=true;$('lsS').hidden=true;plApply();setText();homeFigs();rentBars();dataLoad();mapLoad();schLoad();scrollTo(0,0)}
-function plApply(){
-  const on=PL_SCR.includes(curScreen),lock=on&&(!plHood().data||!!plHood().nomap&&['map','street','hood'].includes(curScreen)),scr=document.querySelector(`[data-screen="${curScreen}"]`);
-  $('plBar').hidden=!on;$('plName').textContent=plFull();$('plEmpty').hidden=!lock;if(scr)scr.hidden=lock;
+function plApply(){document.body.classList.toggle('il',isIL());
+  const on=PL_SCR.includes(curScreen),il=isIL(),lock=on&&(!plHood().data||!!plHood().nomap&&['map','street','hood'].includes(curScreen)||il&&curScreen=='hood'),scr=document.querySelector(`[data-screen="${curScreen}"]`);
+  $('plBar').hidden=!on||curScreen=='home';$('plName').textContent=$('whP').textContent=plFull();{let ch=0;try{ch=!!localStorage.getItem('place')}catch(e){}$('whK').textContent=t(ch?'whNow':'whEx')}$('plEmpty').hidden=!lock;if(scr)scr.hidden=lock;
   document.querySelector('.search').hidden=lock||['home','street','plans','rent','hood','about'].includes(curScreen);if(lock)$('jumpBar').hidden=true;
-  if(lock){$('plEmptyT').textContent=plHood()[lang];$('plEmptyP').textContent=t('plOld');$('plGoData').textContent=t('plOldGo');$('plGoData').onclick=()=>go('prices')}
+  if(lock){$('plEmptyT').textContent=plHood()[lang];document.querySelector('#plEmpty [data-t=pkSrc]').hidden=il;$('plEmptyP').textContent=t(il?curScreen=='rent'?'ilRent':'ilHood':'plOld');$('plGoData').textContent=t(il?'ilGo':'plOldGo');$('plGoData').onclick=()=>go('prices')}
   else if(curScreen=='map')requestAnimationFrame(mapView);
   if(!lock)jumpDraw();
   dataShow();
 }
+const plN=x=>x.toLowerCase().replace(/[’'"׳״.\-]/g,'').replace(/קרית/g,'קריית').replace(/נוה/g,'נווה').replace(/\s+/g,' ').trim();
+let plPick='';const plSort=a=>[...a].sort((x,y)=>(!!x.last)-(!!y.last)||x[lang].localeCompare(y[lang],lang));
+const plBtnH=(c,x,full)=>`<button type="button" data-plh="${esc(x.id)}" data-plc="${esc(c.id)}" aria-pressed="${c.id==plC&&x.id==plH}">${esc(full&&!x.whole?x[lang]+' · '+c[lang]:x[lang])}<small>${esc(x.id=='other'?t('plYesL'):x.m4?t('plM4')(money(x.m4)):x.n?t('plNs')(x.n):t('plYes'))}</small></button>`;
 function plDraw(c){
-  const city=PLACES.find(x=>x.id==c),op=a=>[...a].sort((x,y)=>x[lang].localeCompare(y[lang],lang)).map(x=>`<option value="${esc(x.id)}"${x.id==c?' selected':''}>${esc(x[lang])}</option>`).join(''),rg=[...new Set(PLACES.map(x=>x.region))];
-  $('plCity').innerHTML=rg.length>1?rg.map(r=>`<optgroup label="${esc(REGIONS[r][lang])}">${op(PLACES.filter(x=>x.region==r))}</optgroup>`).join(''):op(PLACES);
-  $('plHoods').innerHTML=city.hoods.map(x=>`<button type="button" data-plh="${esc(x.id)}" aria-pressed="${c==plC&&x.id==plH}"${x.data?'':' disabled'}>${esc(x[lang])}<small>${esc(x.id=='other'?t('plYesL'):t(x.data?'plYes':'pkNo'))}</small></button>`).join('');
+  if(c)plPick=c;const q=plN($('plQ').value),city=PLACES.find(x=>x.id==plPick)||PLACES[0],hit=x=>[x.en,x.he].some(v=>(' '+plN(v)).includes(' '+q)),
+    cs=q?PLACES.filter(hit).sort((x,y)=>(y.n||0)-(x.n||0)).slice(0,24):[...PLACES].sort((x,y)=>(y.n||0)-(x.n||0)).slice(0,12);
+  $('plCityT').textContent=t(q?'plCities':'plBig');
+  $('plCities').innerHTML=cs.map(x=>`<button type="button" data-plcity="${esc(x.id)}" aria-pressed="${x.id==city.id&&!q}">${esc(x[lang])}<small>${esc(t('plNs')(x.n||0))}</small></button>`).join('')||`<p class="note">${esc(t('plNoHit'))}</p>`;
+  const hs=q?PLACES.flatMap(p=>p.hoods.filter(x=>!x.whole&&!x.last&&hit(x)).map(x=>[p,x])).sort((x,y)=>(y[1].n||0)-(x[1].n||0)).slice(0,30):plSort(city.hoods).map(x=>[city,x]);
+  $('plHoodS').hidden=!hs.length;$('plHoodT').textContent=q?t('plHoodsQ'):t('plHoodsIn')(city[lang]);
+  $('plHoods').innerHTML=hs.map(([p,x])=>plBtnH(p,x,!!q)).join('');
 }
-const plOpen=()=>{plDraw(plC);$('plX').setAttribute('aria-label',t('bClose'));$('plDlg').showModal()};
+const plOpen=()=>{$('plQ').value='';plDraw(plC);$('plX').setAttribute('aria-label',t('bClose'));$('plDlg').showModal();$('plDlg').scrollTop=0};
+// neighborhoods of the chosen city from cheapest to priciest, by typical 4-room second-hand price
+let cmAll=false;
+function cityCmp(){
+  const a=plCity().hoods.filter(x=>x.m4&&!x.last).sort((x,y)=>x.m4-y.m4);$('cmS').hidden=a.length<3;if(a.length<3)return;
+  const long=a.length>10,me=a.findIndex(x=>x.id==plH),sh=!long||cmAll?a:a.filter((x,i)=>i<4||i>=a.length-4||i==me);
+  $('cmT').textContent=t('cmT')(plCity()[lang]);$('cmP').textContent=t('cmP');
+  $('cmL').innerHTML=sh.map(x=>`<li><b>${esc(money(x.m4))}</b><span>${x.id==plH?`<b>${esc(x[lang])}</b>`:`<button type="button" class="alink" data-cm="${esc(x.id)}">${esc(x[lang])}</button>`}</span></li>`).join('');
+  $('cmMore').hidden=!long;$('cmMore').textContent=t(cmAll?'cmLess':'cmMore')(a.length);
+}
 const PK_PART=k=>!isA()?'other':['nachal','nahar'].includes(k)?'nachal':['shazar','mishkafayim','mem3'].includes(k)?k:'other';
 const pkPartOf=s=>{const r=S.find(r=>r[2]==s);return r?PK_PART(r[14]):''};
 function streetGrid(){
@@ -1570,10 +1638,10 @@ function streetGrid(){
   el.innerHTML=o;
 }
 // one line per group of at least 3 people: never a single report
-function grpHTML(st,flat){return RST.st.filter(g=>!st||g.s==st).map(g=>`<div class="grp"><div>${esc(t('grpLine')(g.k,flat?'':street(g.s)))}</div><b>${esc(g.lo==g.hi?money(g.med):money(g.lo)+' – '+money(g.hi))}</b><div class="note">${esc(t('grpN')(money(g.med),g.n))}</div></div>`).join('')}
+function grpHTML(st,flat){if(isIL())return '';return RST.st.filter(g=>!st||g.s==st).map(g=>`<div class="grp"><div>${esc(t('grpLine')(g.k,flat?'':street(g.s)))}</div><b>${esc(g.lo==g.hi?money(g.med):money(g.lo)+' – '+money(g.hi))}</b><div class="note">${esc(t('grpN')(money(g.med),g.n))}</div></div>`).join('')}
 function streetDetail(){
   const el=$('streetDetail');if(!curStreet){el.innerHTML='';el.dataset.st='';return}
-  {const fo=fol(),nw=newest(curStreet);if(fo[curStreet]!=null&&fo[curStreet]<nw){fo[curStreet]=nw;folSave(fo);setTimeout(followsDraw)}}
+  {const fo=fol(),nw=newest(curStreet),k=fk(curStreet);if(fo[k]!=null&&fo[k]<nw){fo[k]=nw;folSave(fo);setTimeout(followsDraw)}}
   const keepA=el.dataset.st==curStreet?[$('stAskP')?.value||'',$('stAskS')?.value||'']:null;
   const rs=S.filter(r=>r[2]==curStreet),c=rs.filter(counts),unc=rs.length&&!rs.some(conf);
   const reps=grpHTML(curStreet,1);
@@ -1602,7 +1670,7 @@ function streetDetail(){
 }
 function stPsm(st){
   const cut=new Date();cut.setMonth(cut.getMonth()-24);const c=`${cut.getFullYear()}-${String(cut.getMonth()+1).padStart(2,'0')}-${String(cut.getDate()).padStart(2,'0')}`;
-  const sr=S.filter(r=>(!st||r[2]==st)&&isK(r,1)&&r[8]&&r[0]>=c);
+  const sr=S.filter(r=>(!st||r[2]==st)&&isK(r,base())&&r[8]&&r[0]>=c);
   return sr.length>=MINN?{n:sr.length,psm:med(sr.map(r=>r[8]))}:null;
 }
 // the plain line first: what an apartment this size typically sold for here, and the gap in shekels
@@ -1663,10 +1731,10 @@ function hoodToMap(){LAY[HLAY[hoodTab]]=true;mapDraw();go('map');requestAnimatio
 function poiSVG(){
   if(!NB||!MAP||!MAP.P)return '';
   const o=[];
-  if(LAY.play)NB.parks.filter(q=>q.kind=='playground').forEach(q=>{nbXY(q);o.push(`<circle cx="${q.x}" cy="${q.y}" r="4" fill="${LCOL.play}"><title>Bayit Shakuf: Beit Shemesh open prices (preview)</title></circle>`)});
-  if(LAY.stops)NB.stops.forEach(q=>{nbXY(q);o.push(`<circle cx="${q.x}" cy="${q.y}" r="4" fill="${LCOL.stops}"><title>Bayit Shakuf: Beit Shemesh open prices (preview)</title></circle>`)});
-  if(LAY.shuls)NB.shuls.forEach(q=>{nbXY(q);o.push(`<rect data-x="${q.x}" data-y="${q.y}" x="${q.x-4}" y="${q.y-4}" width="8" height="8" fill="${LCOL.shuls}"><title>Bayit Shakuf: Beit Shemesh open prices (preview)</title></rect>`)});
-  if(LAY.schools&&typeof SCA!='undefined')SCA.filter(q=>q.lat&&q.lon).forEach(q=>{nbXY(q);const s=q.k=='school';o.push(`<circle cx="${q.x}" cy="${q.y}" r="4" fill="${s?LCOL.schools:'#f0a6c2'}"><title>Bayit Shakuf: Beit Shemesh open prices (preview)</title></circle>`)});
+  if(LAY.play)NB.parks.filter(q=>q.kind=='playground').forEach(q=>{nbXY(q);o.push(`<circle cx="${q.x}" cy="${q.y}" r="4" fill="${LCOL.play}"><${'title'}>${esc(t('lay_play'))}</${'title'}></circle>`)});
+  if(LAY.stops)NB.stops.forEach(q=>{nbXY(q);o.push(`<circle cx="${q.x}" cy="${q.y}" r="4" fill="${LCOL.stops}"><${'title'}>${esc(stopName(q))}</${'title'}></circle>`)});
+  if(LAY.shuls)NB.shuls.forEach(q=>{nbXY(q);o.push(`<rect data-x="${q.x}" data-y="${q.y}" x="${q.x-4}" y="${q.y-4}" width="8" height="8" fill="${LCOL.shuls}"><${'title'}>${esc(q.name||t('unnamed'))}</${'title'}></rect>`)});
+  if(LAY.schools&&typeof SCA!='undefined')SCA.filter(q=>q.lat&&q.lon).forEach(q=>{nbXY(q);const s=q.k=='school';o.push(`<circle cx="${q.x}" cy="${q.y}" r="4" fill="${s?LCOL.schools:'#f0a6c2'}"><${'title'}>${esc(q.name||t(q.k=='kg'?'kgLabel':q.k=='daycare'?'dcLabel':'lay_schools'))}</${'title'}></circle>`)});
   return o.join('');
 }
 function mapLayers(){
@@ -1692,7 +1760,7 @@ function nearHTML(b){
 // ---- buildings: street + number, grouped from sales.json ----
 const splitAddr=a=>{const i=a.lastIndexOf(' ');return [a.slice(0,i),a.slice(i+1)]};
 const slug=s=>(STREETS[s]||s).toLowerCase().replace(/[^a-z0-9\u05d0-\u05ea]+/g,'-').replace(/^-|-$/g,'');
-const bidOf=a=>{const [st,n]=splitAddr(a);return slug(st)+'-'+n};
+const bidOf=a=>{const [st,n]=splitAddr(a);return (isIL()?'c'+plC+'_'+plH+'_':'')+slug(st)+'-'+n};
 function buildIndex(){
   B={};
   S.forEach(r=>{if(!r[1])return;const [st,num]=splitAddr(r[1]),id=bidOf(r[1]);(B[id]=B[id]||{id,st,num,rows:[]}).rows.push(r)});
@@ -1734,7 +1802,7 @@ const FIELDS=['yearBuilt','contractor','developer','landSale','rented'];
 const yrs=(a,b)=>((new Date(b)-new Date(a))/315576e5).toFixed(1);
 function estimate(b){
   const cut=new Date();cut.setMonth(cut.getMonth()-24);const c=`${cut.getFullYear()}-${String(cut.getMonth()+1).padStart(2,'0')}-${String(cut.getDate()).padStart(2,'0')}`;
-  const sr=S.filter(r=>r[2]==b.st&&isK(r,1)&&r[8]&&r[0]>=c);
+  const sr=S.filter(r=>r[2]==b.st&&isK(r,base())&&r[8]&&r[0]>=c);
   const sq=a=>a.map(r=>parseFloat(r[6])).filter(x=>x>0);
   const sqm=med(sq(b.rows.filter(r=>r[12]>0)))||med(sq(b.rows));
   if(sr.length<MINN||!sqm)return null;
@@ -1786,7 +1854,7 @@ function cardReps(b){
   return grpHTML(b.st,1)||`<p class="note">${esc(t('bRentNone'))}</p>`;
 }
 function cardFacts(b){
-  const fs=factState=='ok'?facts.filter(f=>f.street==b.st&&String(f.num)==b.num):[];
+  const fs=factState=='ok'?facts.filter(f=>f.street==b.st&&String(f.num)==b.num&&(f.city||'')==(isIL()?plC:'')):[];
   const rows=FIELDS.map(k=>{const v=fs.filter(f=>f.field==k);
     return `<div class="fact"><div class="k">${esc(t('fields')[k])}</div><div class="v">${v.length?v.map(f=>`<div>${esc(f.value)}<span class="badge">${esc(t('byRes'))}</span>${f.source?`<div class="note">${esc(t('srcPre')+f.source)}</div>`:''}</div>`).join(''):`<span class="unk">${esc(t('unknown'))}</span>`}</div></div>`}).join('');
   const st=factState=='off'?t('factsOff'):factState=='loading'?t('repLoading'):factState=='slow'?t('repSlow'):'';
@@ -1881,13 +1949,18 @@ function jumpBtns(k){return Object.entries(t('j')[k]||{}).map(([id,l])=>id[0]=='
 const unfold=n=>{const d=n.querySelector('details.fold')||n.closest('details.fold');if(d)d.open=true};
 function jumpDraw(){const b=jumpBtns(curScreen);$('jumpBar').dataset.k=curScreen;$('jumpBar').hidden=!b;$('jumpBar').setAttribute('aria-label',t('jLab'));$('jump').innerHTML=b}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-j]'),n=b&&$(b.dataset.j);if(!n)return;unfold(n);{const top=b.closest('#card')?.querySelector('.cardTop');if(top)n.style.scrollMarginTop=top.offsetHeight+12+'px'}n.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});n.tabIndex=-1;n.focus({preventScroll:true})});
+// Area prices / My street, and the sales map / nearby places, are two views of one thing: a switch says so
+const SWP={prices:['prices','street'],street:['prices','street'],map:['map','hood'],hood:['map','hood']};
+function swDraw(){const o=SWP[curScreen];$('swp').hidden=!o;if(!o)return;$('swp').setAttribute('aria-label',t('swL'));
+  $('swB').innerHTML=o.map(k=>`<a href="#${k}" data-s="${k}"${k==curScreen?' aria-current="page"':''}>${esc(t('sw')[k])}</a>`).join('');$('swN').textContent=t('swN')[curScreen]||'';$('swN').hidden=!t('swN')[curScreen];
+  if(curScreen=='hood')document.querySelector('.tabs [data-s=map]').setAttribute('aria-current','page')}
 function showScreen(k,anchor){
   if(!SCREENS.includes(k))k='home';
   if(k!=curScreen){
     if(curScreen)scrPos[curScreen]=scrollY;
     document.querySelectorAll('[data-screen]').forEach(e=>e.hidden=e.dataset.screen!=k);
     document.querySelectorAll('[data-s]').forEach(a=>{if(a.dataset.s==k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-    const first=!curScreen;curScreen=k;jumpDraw();
+    const first=!curScreen;curScreen=k;jumpDraw();swDraw();
     // on My street the search box sits inside the screen, as step one of the picker
     {const sb=document.querySelector('.sbox'),bar=document.querySelector('.search'),on=k=='street',hm=k=='home',lb=sb.querySelector('label [data-t]');(on?$('stSearch'):hm?$('hmSearch'):bar.querySelector('.wrap')).append(sb);bar.hidden=on||k=='home'||k=='plans';lb.dataset.t=hm?'sLabelHm':on?'sLabelSt':'sLabel';lb.textContent=t(lb.dataset.t)}
     plApply();
@@ -1899,7 +1972,7 @@ function go(k){if(location.hash!='#'+k)history.pushState(null,'','#'+k);showScre
 function route(){
   let h='';try{h=decodeURIComponent(location.hash)}catch(e){}
   const m=h.match(/^#b-(.+)$/);
-  if(m){if(!curScreen)showScreen('prices');if(B[m[1]]){showCard(m[1])}return}
+  if(m){if(!curScreen)showScreen('prices');const q=m[1].match(/^c(\d+)_(\d+)_/);if(q&&!(q[1]==plC&&q[2]==plH)&&PLACES.some(x=>x.id==q[1]&&x.hoods.some(y=>y.id==q[2]))){const y=location.hash;plSet(q[1],q[2]);return}if(q&&!B[m[1]]&&PLACES.length<2)plWant=[q[1],q[2]];if(B[m[1]]){showCard(m[1])}return}
   if($('card').open)$('card').close();
   const k=h.slice(1);
   if(SCREENS.includes(k))showScreen(k);else if(SALIAS[k]){if(k=='schools'){hoodTab='schools';if(NB)hood();else $('schools').hidden=false}showScreen(SALIAS[k],k)}else showScreen(curScreen||'home');
@@ -1947,7 +2020,7 @@ function mcSync(){
   const lim=$('mcBuyer').value||'75';
   $('mcBuyer').innerHTML=['75','70','50'].map(k=>`<option value="${k}"${k==lim?' selected':''}>${esc(t('mcBuyers')[k])}</option>`).join('');
   if(trRooms)mcRooms=trRooms;
-  const m=med(S.filter(r=>isK(r,1)&&r[7]&&roomOk(r[4],mcRooms)&&r[0].startsWith('2026')).map(r=>r[7]));
+  const m=med(S.filter(r=>isK(r,base())&&r[7]&&roomOk(r[4],mcRooms)&&r[0].startsWith('2026')).map(r=>r[7]));
   $('mcHint').textContent=m?t('mcHint')(mcRooms,money(m)):'';
   if(!mcOwnP&&m)$('mcPrice').value=nf(m);
   mcDraw();
@@ -2025,13 +2098,14 @@ $('s-plans').addEventListener('click',e=>{pick(e);const m=e.target.closest('[dat
 $('s-plans').addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.closest('svg [data-gp]')){e.preventDefault();pick(e)}});
 $('gdCm').addEventListener('input',guideScale);$('gdSc').addEventListener('change',guideScale);}
 // ---- followed streets: kept in this browser only (localStorage), no account ----
+const fk=s=>isIL()?plC+'/'+s:s;
 const fol=()=>{try{return JSON.parse(localStorage.getItem('follow')||'{}')||{}}catch(e){return {}}};
 const folSave=o=>{try{localStorage.setItem('follow',JSON.stringify(o))}catch(e){}};
 const newest=s=>{let d='';S.forEach(r=>{if(r[2]==s&&r[0]>d)d=r[0]});return d};
-function folToggle(s){const o=fol();if(o[s]!=null)delete o[s];else o[s]=newest(s);folSave(o);followsDraw();streetDetail();if($('card').open&&B[curB])renderCard(curB)}
-function folBtn(s,cls){const on=fol()[s]!=null;return `<button type="button" class="${cls||'ghost'}" data-fol="${esc(s)}" aria-pressed="${on}">${esc(t(on?'folOn':'folBtn'))}</button>`}
+function folToggle(s){const o=fol(),k=fk(s);if(o[k]!=null)delete o[k];else o[k]=newest(s);folSave(o);followsDraw();streetDetail();if($('card').open&&B[curB])renderCard(curB)}
+function folBtn(s,cls){const on=fol()[fk(s)]!=null;return `<button type="button" class="${cls||'ghost'}" data-fol="${esc(s)}" aria-pressed="${on}">${esc(t(on?'folOn':'folBtn'))}</button>`}
 function followsDraw(){
-  const el=$('follows');if(!el)return;const o=fol(),ks=Object.keys(o).filter(s=>S.some(r=>r[2]==s));
+  const el=$('follows');if(!el)return;const o=Object.fromEntries(Object.entries(fol()).filter(([k])=>isIL()?k.startsWith(plC+'/'):!/^\d+\//.test(k)).map(([k,v])=>[isIL()?k.slice(plC.length+1):k,v])),ks=Object.keys(o).filter(s=>S.some(r=>r[2]==s));
   if(!ks.length){el.innerHTML='';return}
   el.innerHTML=`<h3 style="font-size:var(--t2)">${esc(t('folTitle'))}</h3>`+(ks.length?`<div class="chips">${ks.sort((a,b)=>street(a).localeCompare(street(b),lang)).map(s=>{const n=S.filter(r=>r[2]==s&&r[0]>o[s]).length;return `<button type="button" data-st-open="${esc(s)}">${esc(street(s))}${n?`<b class="newb">${esc(t('folNew')(n))}</b>`:''}</button>`}).join('')}</div><p class="note" style="margin:0">${esc(t('folNote'))}</p>`:`<p class="note" style="margin:0">${esc(t('folNone'))}</p>`);
 }
@@ -2050,7 +2124,7 @@ function schoolsDraw(){
   $('schTable').tBodies[0].innerHTML=sc.length?sc.map(o=>`<tr><td><bdi lang="he">${esc(o.name)}</bdi></td><td>${esc(schT('streams',o.stream))}</td><td>${esc(schT('stages',o.stage))}</td><td>${esc(schT('genders',o.gender))}</td><td>${esc(near(o))}${o.lat?'':` <span style="opacity:.75">(${esc(t('schNoMap'))})</span>`}</td></tr>`).join(''):`<tr><td colspan="5" class="note">${esc(t('schNone'))}</td></tr>`;
   $('schN').textContent=t('schNum')(sc.length);
 }
-function schLoad(){if(plHood().nomap)return;const h=plH;fetch(isA()?'schools.json':'schools-'+h+'.json').then(r=>r.json()).then(d=>{if(h!=plH)return;SCA=d.items||[];SCH=SCA.filter(q=>q.k=='school'&&q.name&&q.lat&&q.lon);schSub='all';schoolsDraw();hood();refreshCard();const g=$('mapPoi');if(g){g.innerHTML=poiSVG();mapView()}}).catch(()=>{})}
+function schLoad(){if(plHood().nomap||isIL())return;const h=plH;fetch(isA()?'schools.json':'schools-'+h+'.json').then(r=>r.json()).then(d=>{if(h!=plH)return;SCA=d.items||[];SCH=SCA.filter(q=>q.k=='school'&&q.name&&q.lat&&q.lon);schSub='all';schoolsDraw();hood();refreshCard();const g=$('mapPoi');if(g){g.innerHTML=poiSVG();mapView()}}).catch(()=>{})}
 setTimeout(schLoad);
 // ---- bar charts: SVG drawn at the box's own width; highlight and tooltip on hover, tap or arrow keys; the same numbers in a table under each ----
 const YRS=[2018,2019,2020,2021,2022,2023,2024,2025,2026],CH={};
@@ -2116,7 +2190,7 @@ const hoodSer=()=>({name:t('cmpHood'),short:t('cmpHoodS'),color:'var(--mute)',da
 const stSer=(st,k)=>({name:street(st),color:`var(--s${k})`,pts:yrPts(st,4)});
 const stList=()=>{const c={};S.forEach(r=>{if(r[2])c[r[2]]=(c[r[2]]||0)+1});return Object.keys(c).sort((a,b)=>street(a).localeCompare(street(b),lang))};
 let stCmp='';
-function all(){setText();pickDraw();mineDraw();admDraw();if(draft)rvShow(draft);guideDraw();if(curScreen)plApply();if($('plDlg').open)plDraw($('plCity').value);controls();hero();cbsChart();trend();schoolsDraw();followsDraw();table();mapDraw();hood();streetGrid();streetDetail();repList();rcDraw();if($('card').open&&B[curB])renderCard(curB);if(!$('sResults').hidden)renderResults()}
+function all(){setText();swDraw();pickDraw();mineDraw();admDraw();if(draft)rvShow(draft);guideDraw();if(curScreen)plApply();if($('plDlg').open)plDraw();controls();hero();cbsChart();trend();schoolsDraw();followsDraw();table();mapDraw();hood();streetGrid();streetDetail();repList();rcDraw();if($('card').open&&B[curB])renderCard(curB);if(!$('sResults').hidden)renderResults()}
 
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('lang',lang)}catch(e){}all()}));
 $('fUnc').addEventListener('change',e=>{incU=e.target.checked;YM=null;GAP.clear();all()});
@@ -2166,7 +2240,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.flagb');if(!b)r
   const box=b.closest('.flag').nextElementSibling,open=b.getAttribute('aria-expanded')=='true';
   b.closest('.flag').querySelectorAll('.flagb').forEach(x=>x.setAttribute('aria-expanded','false'));
   if(open){box.hidden=true;return}
-  box.textContent=b.dataset.f=='unc'?t('uncInfo'):t('flagInfo')[b.dataset.f]||t('kindInfo')[b.dataset.f]||'';box.hidden=false;b.setAttribute('aria-expanded','true')});
+  box.textContent=b.dataset.f=='unc'?t('uncInfo'):b.dataset.f=='k2'&&isIL()?t('k2il'):t('flagInfo')[b.dataset.f]||t('kindInfo')[b.dataset.f]||'';box.hidden=false;b.setAttribute('aria-expanded','true')});
 // card events
 const card=$('card');
 card.addEventListener('close',()=>{if(!card.open&&location.hash=='#b-'+curB)history.replaceState(null,'',location.pathname+location.search+'#'+curScreen)});
@@ -2183,7 +2257,7 @@ card.addEventListener('submit',async e=>{
   if(e.target.id=='askForm'){e.preventDefault();askCalc();return}
   if(e.target.id!='factForm')return;e.preventDefault();
   const fm=k=>{const m=$('fMsg');m.hidden=false;m.textContent=t(k)};
-  const b=B[curB],v={street:b.st,num:b.num,field:$('fField').value,value:$('fValue').value.trim().slice(0,120),source:$('fSource').value.trim().slice(0,200)};
+  const b=B[curB],v={...(isIL()?{city:plC}:{}),street:b.st,num:b.num,field:$('fField').value,value:$('fValue').value.trim().slice(0,120),source:$('fSource').value.trim().slice(0,200)};
   const err=!FIELDS.includes(v.field)?'fErrField':!v.value?'fErrValue':(NAMEISH.test(v.value)||NAMEISH.test(v.source))?'fErrName':'';
   if(err){fm(err);return}
   if(!db){fm('factsOff');return}
@@ -2204,6 +2278,24 @@ const msg=(k,ok)=>{const m=$('formMsg');m.hidden=false;m.textContent=t(k)};
 //   rentreview/<viewer id>  the owner's decision per report. Read and write: owner and editors
 //   rentstats/now           group figures of 3 or more people. The only part everyone can read
 let canW=null,uid=null,isAdm=false,mine={},draft=null,delAsk='',aR=null,aV=null,stLoaded=false,stBusy=false;
+// every street in Beit Shemesh, so that a past apartment in another neighborhood can be added too
+const BSST={"alef":["באר שבע","בעל התניא","הגאון מוילנא","הגיחון","החוזה מלובלין","המגיד ממעזריטש","הרב אברהם שפירא","הרב איידלשטיין","הרב אלישיב","הרב ישראל גרוסמן","הרב מנחם פרוש","הרב מרדכי אליהו","הרב קוק","הרב שלמה זלמן","הרש\"ר הירש","חברון","חלקת יהושע","טבריה","יבנה","נהר הירדן","נהר הירקון","נחל אורייה","נחל איילון","נחל אכזיב","נחל אל-על","נחל אלכסנדר","נחל גילה","נחל דולב","נחל הבשור","נחל הקישון","נחל יעלה","נחל לוז","נחל לכיש","נחל מאור","נחל מטע","נחל מיכה","נחל נועם","נחל נחשון","נחל ניצנים","נחל עין גדי","נחל ערוגות","נחל פולג","נחל פרת","נחל צאלים","נחל קדרון","נחל קטלב","נחל רביבים","נחל רזיאל","נחל רמות","נחל רפאים","נחל שורק","נחל שחם","נחל שמשון","נחל שניר","נחל תמנע","נחל תמר","צפת","קריית ארבע"],"beis":["אוהל יהושע","דובר שלום","האדמו\"ר מבעלזא","הלל","הרב הרצוג","מחזיקי הדת","מצפה הרש\"פ","נהר הירדן","קדושת אהרון","רבי אלעזר","רבי טרפון","רבי יהודה הנשיא","רבי יהושע","רבי ינאי","רבי עקיבא","רבי פנחס בן יאיר","רבי צדוק","רבן יוחנן בן זכאי","ריב\"ל","רשב\"ג","רשב\"י","תכלת מרדכי"],"gimel":["אהבת שלום","אחיה השילוני","אלישע הנביא","אמרי נועם","אסתר","דבורה הנביאה","דניאל","המלך דוד","הנביא עובדיה","הנביא עמוס","הנביא צפניה","חבקוק הנביא","חגי הנביא","חולדה הנביאה","יואל הנביא","יוכבד","יונה בן אמיתי","יחזקאל הנביא","ירמיהו הנביא","ישעיהו הנביא","מלאכי הנביא","מרים הנביאה","משה רבנו","נחום הנביא","נחל שחם","נחמיה","נריה הנביא","נתן הנביא","עזרא","עידו הנביא","רות","שאול המלך","שלמה המלך","שמואל הנביא","תמר"],"dalet":["אביי","אילפא","בר קפרא","האמוראים","מר עוקבא","נהרדעא","פומפדיתא","רב אבדימי","רב אמימר","רב אשי","רב המנונא","רב זירא","רב חלקיה בר טובי","רב חנן","רב ייבא סבא","רב יצחק נפחא","רב כהנא","רב עולא","רב עמרם","רב פפא","רב שילא","רבא","רבי ברכיה","רבי חנינא","רבינא","ריש לקיש","תלמוד בבלי","תלמוד ירושלמי"],"hey":["אהרון שמי","אהרונסון","האחים","העונות","השלושה","חגואל","טרומפלדור","יונתן","כסליו","פרנק","פרנקל","רועי קליין"],"center":["אביטל","אבן גבירול","אורטל","אליכין","ארלוזורוב","ביאליק","בן גרא","בן צבי","בני דן","גור אריה","דוד","דליה","דם המכבים","האלה","האצ\"ל","הארבל","האשל","הגולן","הגליל","הגפן","הוותיקים","החלוצים","החרמון","הל\"ה","המורה יעקב","המכתש","המעפילים","המשלט","הנשיא","העלייה","הר גבנונים","הר המוריה","הר מירון","הרטוב","הרצל","השבעה","התבור","התמרים","ויצ\"ו","ז'בוטינסקי","יהודה הלוי","יהודה המכבי","יוסי בנאי","יצחק רבין","ככר נוימן","מאיר","מיטל","מנוח","מצדה","נוימן","נעמי שמר","נתיב מאיר","סיני","סמ ויצ\"ו","סמדר","עליית הנוער","עלית הנוער","עמק הזיתים","פרס ראובן","קרן היסוד","רויטל","רימון","רמב\"ם","רפאל אלנקווה","שביל האשל","שביל הל\"ה","שביל התמרים","שועלי שמשון","תפארת משה"],"sheinfeld":["אהבת ישראל","אלברט מנדלר","אריה לוין","אשר","בן אליעזר","בנימין","בר אילן","גד","דוד רזיאל","דן לנר","האגס","האורן","האיריס","האפרסק","הארז","הארזים","האתרוג","הברוש","הדובדבן","הדולב","הדקל","ההדס","ההדר","החבצלת","החרובים","החרצית","היסמין","הכלנית","הנורית","הנרקיס","הסביון","הסיגלית","הערמון","הצאלה","הציפורן","הרקפת","השושן","השיזף","השיטה","התאנה","התפוח","חיים לסקוב","יגאל ידין","יעקב דורי","יצחק שדה","יקותיאל אדם","מעפילי אגוז","מרדכי מקלף","נפתלי","סיתוונית","פולה בן גוריון","קלמן מגן","ראובן","רש\"י","שמואל גונן","שמעון","תאשור","תדהר"],"nachala":["אור החיים","אור שמח","אחיעזר","אמרי אמת","בית ישראל","בן עזאי","ברכת אברהם","המהרי\"ל דיסקין","הרב מבריסק","זיכרון יעקב","חזון איש","לב שמחה","לוי אשכול","מנחת יצחק","מעשי חייא","עקביא בן מהללאל","קהילת יעקב","רבי יוסי בן קיסמא","רבנו חיים הלוי","שער השמים","שפת אמת"],"kneh":["בן איש חי","בן ציון אבא שאול","הבנאי","החפץ חיים","החרש","המסגר","הצבע","חיד\"א","יגאל אלון","יוסף קארו","רבי יהודה צדקה","תפארת משה"]};
+function rStOpts(here){const el=$('rStreet'),v=el.value,by=a=>[...new Set(a)].sort((x,y)=>street(x).localeCompare(street(y),lang)),op=a=>by(a).map(s=>`<option value="${esc(s)}">${esc(street(s))}</option>`).join(''),bs=plC=='beit-shemesh',in0=new Set(here);
+  el.innerHTML=`<option value="">${esc(t('choose'))}</option>`+(here.length?`<optgroup label="${esc(plHood()[lang])}">${op(here)}</optgroup>`:'')+(bs?Object.entries(BSST).filter(([h])=>h!=plH).map(([h,a])=>[PLACES[0].hoods.find(x=>x.id==h),a.filter(s=>!in0.has(s))]).filter(x=>x[0]&&x[1].length).map(([x,a])=>`<optgroup label="${esc(x[lang])}">${op(a)}</optgroup>`).join(''):'');
+  el.value=v;if(el.value!=v)el.value=''}
+// earlier years of the same apartment: [{y,v}] while the form is open; each is saved as its own report
+let rHist=[];
+function histDraw(f){const top=+($('rSince').value||'').slice(0,4)||new Date().getFullYear()+1,ys=[];for(let y=top-1;y>=1990;y--)ys.push(y);
+  $('rHist').innerHTML=rHist.map((h,i)=>`<div class="hr"><label><span>${esc(t('rhY'))}</span><select data-hy="${i}">${(ys.includes(+h.y)?ys:[+h.y,...ys]).map(y=>`<option${y==h.y?' selected':''}>${y}</option>`).join('')}</select></label><label><span>${esc(t('rRent'))}</span><input data-hv="${i}" inputmode="numeric" autocomplete="off" maxlength="7" value="${esc(h.v)}"></label><button type="button" class="ghost" data-hx="${i}" aria-label="${esc(t('rhDel')(h.y))}">×</button></div>`).join('');
+  if(f!=null)$('rHist').querySelector(`[data-hv="${f}"]`)?.focus()}
+$('rhAdd').addEventListener('click',()=>{const top=+($('rSince').value||'').slice(0,4)||new Date().getFullYear()+1;rHist.push({y:Math.max(1990,Math.min(top,...rHist.map(h=>+h.y))-1),v:''});histDraw(rHist.length-1)});
+$('rHist').addEventListener('input',e=>{const d=e.target.dataset;if(d.hy)rHist[d.hy].y=+e.target.value;if(d.hv)rHist[d.hv].v=e.target.value});
+$('rHist').addEventListener('click',e=>{const b=e.target.closest('[data-hx]');if(!b)return;rHist.splice(+b.dataset.hx,1);histDraw();$('rhAdd').focus()});
+$('rSince').addEventListener('change',()=>histDraw());
+// one line per year with its rent, then how much it rose
+const riseTxt=a=>{if(a.length<2)return '';const x=a[0],y=a[a.length-1],d=y.rent-x.rent,n=+y.since.slice(0,4)-+x.since.slice(0,4);return t('rhRise')({a:x.since.slice(0,4),b:y.since.slice(0,4),d,m:money(Math.abs(d)),p:Math.abs(Math.round(d/x.rent*1000)/10),n,py:n>1&&d>0?Math.round((Math.pow(y.rent/x.rent,1/n)-1)*1000)/10:0})};
+const yearsHTML=(a,del)=>{const m=Math.max(...a.map(r=>r.rent));return `<ul class="hy">${a.map(r=>`<li><span>${esc(r.since.slice(0,4))}</span><i style="--w:${Math.round(r.rent/m*100)}%"></i><b>${esc(money(r.rent))}</b></li>`).join('')}</ul>${a.length>1?`<p style="margin:12px 0 0"><b>${esc(riseTxt(a))}</b></p>`:''}`};
+const homeKey=r=>[r.street,r.rooms,r.num||''].join('|');
 const PPL=3,okRent=n=>typeof n=='number'&&n>=1000&&n<=30000,r50=n=>Math.round(n/50)*50;
 const clean1=r=>r&&typeof r.street=='string'&&okRent(r.rent)&&/^\d{4}-\d{2}$/.test(r.since||'')&&rBucket(r.rooms);
 function saveUI(){document.body.classList.toggle('canadd',canW===true);pickDraw();mineDraw();admDraw();repList();refreshCard()}
@@ -2215,18 +2307,20 @@ function repKV(r){const L=[[t('kStreet'),street(r.street)],[t('kRooms'),r.rooms]
   if(t('rSizes')[r.size])L.push([t('rSize'),t('rSizes')[r.size]]);if(t('rFloors')[r.floor])L.push([t('rFloor'),t('rFloors')[r.floor]]);const x=(Array.isArray(r.extras)?r.extras:[]).map(k=>t('rExtras')[k]).filter(Boolean);if(x.length)L.push([t('rExtra'),x.join(', ')]);if(r.num)L.push([t('kNum'),r.num]);
   return `<dl class="kv">${L.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`}
 function rvShow(r){draft=r;$('reportForm').hidden=!!r;$('rvBox').hidden=!r;if(!r)return;const s=street(r.street);
-  $('rvBox').innerHTML=`<h3 id="rvH" tabindex="-1">${esc(t('rvT'))}</h3>${mine[r.since]?`<p><b>${esc(t('rvRepl'))}</b></p>`:''}<h4>${esc(t('rvYou'))}</h4>${repKV(r)}<h4>${esc(t('rvSee'))}</h4><p>${esc(t('rvS1')(r.rooms,s))}</p><div class="one-rep">${esc(t('rvEx')(r.rooms,s))}</div><h4>${esc(t('rvOwn'))}</h4><ul><li>${esc(t('rvO1'))}</li><li>${esc(t('rvO2'))}</li><li>${esc(t('rvO3'))}</li></ul><div class="btns"><button type="button" class="primary" id="rvSend">${esc(t('rvSend'))}</button><button type="button" class="ghost" id="rvEdit">${esc(t('rvEdit'))}</button></div><p class="msg" id="rvErr" role="alert"></p>`}
+  $('rvBox').innerHTML=`<h3 id="rvH" tabindex="-1">${esc(t('rvT'))}</h3>${mine[r.since]?`<p><b>${esc(t('rvRepl'))}</b></p>`:''}<h4>${esc(t('rvYou'))}</h4>${repKV(r)}${r.hist?.length?`<h4>${esc(t('rhYou'))}</h4>${yearsHTML([...r.hist,r].sort((a,b)=>a.since.localeCompare(b.since)))}${r.hist.some(h=>mine[h.since])?`<p>${esc(t('rhRepl')(r.hist.filter(h=>mine[h.since]).map(h=>h.since.slice(0,4)).join(', ')))}</p>`:''}`:''}<h4>${esc(t('rvSee'))}</h4><p>${esc(t('rvS1')(r.rooms,s))}</p><div class="one-rep">${esc(t('rvEx')(r.rooms,s))}</div><h4>${esc(t('rvOwn'))}</h4><ul><li>${esc(t('rvO1'))}</li><li>${esc(t('rvO2'))}</li><li>${esc(t('rvO3'))}</li></ul><div class="btns"><button type="button" class="primary" id="rvSend">${esc(t('rvSend'))}</button><button type="button" class="ghost" id="rvEdit">${esc(t('rvEdit'))}</button></div><p class="msg" id="rvErr" role="alert"></p>`}
 $('rvBox').addEventListener('click',async e=>{
   if(e.target.id=='rvEdit'){rvShow(null);$('rStreet').focus();return}
   if(e.target.id!='rvSend'||!draft)return;
   if(!db||!uid){$('rvErr').textContent=t('repOff');return}
   const b=e.target;b.disabled=true;
-  try{const d=db.doc('rents/'+uid),o=await d.get(),items={...((o.exists&&o.data().items)||{}),[draft.since]:{...draft,created:Date.now()}};await d.set({items});
-    $('reportForm').reset();rvShow(null);const m=$('rvMsg');m.hidden=false;m.textContent=t('saved');m.scrollIntoView({block:'center'})}
+  try{const d=db.doc('rents/'+uid),o=await d.get(),items={...((o.exists&&o.data().items)||{}),...Object.fromEntries(((({hist,...r})=>[r,...(hist||[]).map(h=>({...r,...h}))])(draft)).map(r=>[r.since,{...r,created:Date.now()}]))};await d.set({items});
+    $('reportForm').reset();rHist=[];histDraw();rvShow(null);const m=$('rvMsg');m.hidden=false;m.textContent=t('saved');m.scrollIntoView({block:'center'})}
   catch(x){$('rvErr').textContent=t('saveFail');b.disabled=false}
 });
-function mineDraw(){const el=$('myReps'),ks=Object.keys(mine).filter(k=>clean1(mine[k])).sort().reverse();el.hidden=!ks.length;
-  el.innerHTML=ks.length?`<h3>${esc(t('mineT'))}</h3>`+ks.map(k=>`<div class="one-rep">${repKV(mine[k])}<div class="btns"><button type="button" class="ghost" data-del="${esc(k)}">${esc(t(delAsk==k?'mineSure':'mineDel'))}</button></div></div>`).join(''):''}
+function mineDraw(){const el=$('myReps'),ks=Object.keys(mine).filter(k=>clean1(mine[k])).sort(),g={};ks.forEach(k=>(g[homeKey(mine[k])]=g[homeKey(mine[k])]||[]).push(k));el.hidden=!ks.length;
+  const del=(k,l)=>`<button type="button" class="ghost" data-del="${esc(k)}">${esc(delAsk==k?t('mineSure'):l)}</button>`,G=Object.values(g).sort((x,y)=>y[y.length-1].localeCompare(x[x.length-1]));
+  el.innerHTML=ks.length?`<h3>${esc(t('mineT'))}</h3>`+G.map(v=>{const l=mine[v[v.length-1]],many=v.length>1;
+    return `<div class="one-rep">${repKV(l)}${many?`<h4>${esc(t('rhMine'))}</h4>${yearsHTML(v.map(k=>mine[k]))}`:''}<div class="btns">${many?v.map(k=>del(k,t('rhDel')(k.slice(0,4)))).join(''):del(v[0],t('mineDel'))}</div></div>`}).join(''):''}
 $('myReps').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b||!db||!uid)return;const k=b.dataset.del;
   if(delAsk!=k){delAsk=k;mineDraw();document.querySelector(`[data-del="${k}"]`).focus();return}
   b.disabled=true;const m=$('rvMsg');
@@ -2246,7 +2340,7 @@ $('admBox').addEventListener('click',async e=>{const b=e.target.closest('[data-a
 // group figures: nothing is worked out for fewer than 3 different people, and small street groups are left out altogether
 function rentStats(L){
   const cut=(new Date().getFullYear()-2)+'-01',ppl=a=>new Set(a.map(x=>x.u)).size,rents=a=>a.map(x=>x.r.rent),g=a=>ppl(a)>=PPL?{n:a.length,med:r50(med(rents(a)))}:{n:a.length};
-  const now=L.filter(x=>x.r.since>=cut),BK=['all','1-2','2.5-3','3.5-4','4.5+'],inB=(a,k)=>k=='all'?a:a.filter(x=>rBucket(x.r.rooms)==k),by=[],y=[],det=[],st=[],rooms=[];
+  const last={};L.forEach(x=>{const k=x.u+'|'+homeKey(x.r);if(!last[k]||x.r.since>last[k].r.since)last[k]=x});const now=Object.values(last).filter(x=>x.r.since>=cut),BK=['all','1-2','2.5-3','3.5-4','4.5+'],inB=(a,k)=>k=='all'?a:a.filter(x=>rBucket(x.r.rooms)==k),by=[],y=[],det=[],st=[],rooms=[];
   BK.forEach(k=>{const a=inB(now,k);by.push({k,...g(a)});[...new Set(inB(L,k).map(x=>x.r.since.slice(0,4)))].sort().forEach(yr=>{const v=g(inB(L,k).filter(x=>x.r.since.startsWith(yr)));if(v.med)y.push({k,y:+yr,...v})});
     if(k!='all')[...['s','m','l','x'].map(v=>['s:'+v,x=>x.r.size==v]),...['g','a','b'].map(v=>['f:'+v,x=>x.r.floor==v]),...['out','lift','park','reno','furn'].map(v=>['e:'+v,x=>(x.r.extras||[]).includes(v)])].forEach(([d,f])=>{const v=g(a.filter(f));if(v.med)det.push({k,d,...v})})});
   [...new Set(now.map(x=>String(x.r.rooms)))].sort().forEach(k=>rooms.push({k,...g(now.filter(x=>String(x.r.rooms)==k))}));
@@ -2259,17 +2353,24 @@ $('reportForm').addEventListener('submit',e=>{
   e.preventDefault();const pick=n=>[...document.querySelectorAll(`input[name=${n}]:checked`)].map(x=>x.value),d=new Date(),now=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
   const v={street:$('rStreet').value,rooms:$('rRooms').value,rent:parseInt($('rRent').value.replace(/\D/g,''),10),since:$('rSince').value,size:pick('rSize')[0]||'',floor:pick('rFloor')[0]||'',extras:pick('rExtra'),num:$('rNum').value.replace(/\D/g,'')};
   const err=!v.street?['errStreet','rStreet']:!v.rooms?['errRooms','rRooms']:!okRent(v.rent)?['errRent','rRent']:!/^\d{4}-\d{2}$/.test(v.since)||v.since>now||v.since<'1990-01'?['errSince','rSince']:null;
-  $('rvMsg').hidden=true;if(err){msg(err[0]);$(err[1]).focus();return}
+  const hs=rHist.map((h,i)=>({i,y:+h.y,rent:parseInt(String(h.v).replace(/\D/g,''),10)})).filter(h=>h.rent),hb=!err&&(hs.find(h=>!okRent(h.rent))||hs.find((h,i)=>h.y>=+v.since.slice(0,4)||hs.findIndex(q=>q.y==h.y)!=i));
+  if(!err)v.hist=hs.map(h=>({since:h.y+v.since.slice(4),rent:h.rent}));
+  $('rvMsg').hidden=true;if(hb){msg(okRent(hb.rent)?'rhErr':'errRent');$('rHist').querySelector(`[data-hv="${hb.i}"]`).focus();return}
+  if(err){msg(err[0]);$(err[1]).focus();return}
   $('formMsg').hidden=true;rvShow(v);$('rvH').focus({preventScroll:true});$('rvBox').scrollIntoView({block:'start'});
 });
 
 // ---- map without tiles: street outlines + building positions from OpenStreetMap (streets.json, buildings.json beside this page) ----
 let MAP=null,mvb=null,mHome=null,mDrag=null;
 const MCOL=['#2b5fa8','#6fa8d6','#f2b45a','#e06a3b','#a3171f'],MNO='#9a958e',mPtr=new Map();
+// nationwide places have a point for each address and no building outlines: street names go along their own addresses
+function ilMap(d){const W={},b=d.pts.map(([i,n,lat,lon])=>{(W[i]=W[i]||[]).push([lon,lat]);return {a:d.st[i]+' '+n,lat,lon}});
+  const ways=Object.entries(W).filter(([,v])=>v.length>1).map(([i,v])=>{const X=v.map(p=>p[0]),Y=v.map(p=>p[1]),k=(Math.max(...X)-Math.min(...X))*.85>Math.max(...Y)-Math.min(...Y)?0:1;v.sort((p,q)=>p[k]-q[k]);return {n:d.st[i],ne:d.en?d.en[i]:STREETS[d.st[i]],k:1,p:[v[0],v[v.length>>1],v[v.length-1]]}});
+  return [{buildings:b},{ways},{origin:[0,0],b:[],g:[],w:[],p:[],r:[]}]}
 function mapLoad(){
-  if(plHood().nomap)return;const h=plH;
-  (isA()?Promise.all([fetch('buildings.json').then(r=>r.json()),fetch('streets.json').then(r=>r.json()),fetch('basemap.json').then(r=>r.ok?r.json():null).catch(()=>null)])
-    :fetch('map-'+h+'.json').then(r=>r.json()).then(d=>[d,d,{origin:d.origin,b:d.b,g:[],w:[],p:[],r:[]}])).then(([b,s,bm])=>{if(h!=plH)return;
+  if(plHood().nomap)return;const h=plH,c=plC;
+  (isIL()?ilHood().then(ilMap):isA()?Promise.all([fetch('buildings.json').then(r=>r.json()),fetch('streets.json').then(r=>r.json()),fetch('basemap.json').then(r=>r.ok?r.json():null).catch(()=>null)])
+    :fetch('map-'+h+'.json').then(r=>r.json()).then(d=>[d,d,{origin:d.origin,b:d.b,g:[],w:[],p:[],r:[]}])).then(([b,s,bm])=>{if(h!=plH||c!=plC||!b.buildings.length)return;
     const n=b.buildings.length,lat0=b.buildings.reduce((a,x)=>a+x.lat,0)/n,lon0=b.buildings.reduce((a,x)=>a+x.lon,0)/n;
     MAP={lat0,lon0,kx:111320*Math.cos(lat0*Math.PI/180),pos:{},parts:{}};
     const P=(lon,lat)=>[Math.round((lon-lon0)*MAP.kx),Math.round((lat0-lat)*111320)];MAP.P=P;
@@ -2286,7 +2387,7 @@ function mapLoad(){
     const xs=Object.values(MAP.pos).map(p=>p[0]),ys=Object.values(MAP.pos).map(p=>p[1]),pad=120;
     mHome={x:Math.min(...xs)-pad,y:Math.min(...ys)-pad,w:Math.max(...xs)-Math.min(...xs)+2*pad,h:Math.max(...ys)-Math.min(...ys)+2*pad};
     mvb={...mHome};mapDraw();homeMap();if(S.length)table(); // cards need building positions for the Street View link
-  }).catch(()=>{if(h==plH)$('mapNote').textContent=t('mapFail')});
+  }).catch(()=>{if(h==plH&&c==plC)$('mapNote').textContent=t('mapFail')});
 }
 let mPer='12m',mSel=null;
 const MPER=['12m','2025','2024','2023','2022','2021','all'],MC3={lo:'#2563eb',mid:'#a8a29e',hi:'#d9780f',flag:'#6b7280'};
@@ -2335,8 +2436,8 @@ function mapDraw(){
   const ord={none:0,flag:1,mid:2,lo:3,hi:3};
   const pins=bs.sort((x,y)=>ord[x.c]-ord[y.c]||y.p[1]-x.p[1]).map(x=>{const pr=MAP.parts[x.a],
     lab=bName(x.b)+' · '+(x.rel!=null?t('miVs')(Math.round(x.rel)):t('mk')[x.c])+(pr?' · '+t('mapParts')(pr.join(', '),x.b.num):'')+(MAP.approx[x.a]?' · '+t('mapApprox'):''),col=MC3[x.c];
-    const fp=MAP.fp&&MAP.fp[x.a];if(fp)return `<a href="#b-${esc(x.b.id)}" data-mb="${esc(x.b.id)}" data-x="${x.p[0]}" data-y="${x.p[1]}" class="c-${x.c}" aria-label="${esc(lab)}"><title>Bayit Shakuf: Beit Shemesh open prices (preview)</title><path class="fp" d="${fp}" ${x.c=='none'?'':`style="fill:${col}"`}/></a>`;
-    return `<a href="#b-${esc(x.b.id)}" data-mb="${esc(x.b.id)}" data-dot="1" data-x="${x.p[0]}" data-y="${x.p[1]}" class="c-${x.c}" aria-label="${esc(lab)}"><title>Bayit Shakuf: Beit Shemesh open prices (preview)</title><circle cx="${x.p[0]}" cy="${x.p[1]}" r="7" ${x.c=='none'?'':MAP.approx[x.a]?`style="fill:#fff;stroke:${col};stroke-width:3.5px"`:`fill="${col}"`}/></a>`}).join('');
+    const fp=MAP.fp&&MAP.fp[x.a];if(fp)return `<a href="#b-${esc(x.b.id)}" data-mb="${esc(x.b.id)}" data-x="${x.p[0]}" data-y="${x.p[1]}" class="c-${x.c}" aria-label="${esc(lab)}"><${'title'}>${esc(lab)}</${'title'}><path class="fp" d="${fp}" ${x.c=='none'?'':`style="fill:${col}"`}/></a>`;
+    return `<a href="#b-${esc(x.b.id)}" data-mb="${esc(x.b.id)}" data-dot="1" data-x="${x.p[0]}" data-y="${x.p[1]}" class="c-${x.c}" aria-label="${esc(lab)}"><${'title'}>${esc(lab)}</${'title'}><circle cx="${x.p[0]}" cy="${x.p[1]}" r="7" ${x.c=='none'?'':MAP.approx[x.a]?`style="fill:#fff;stroke:${col};stroke-width:3.5px"`:`fill="${col}"`}/></a>`}).join('');
   const svg=$('mapSvg');svg.setAttribute('aria-label',t('mapTitle'));$('mapAt').innerHTML=$('mbAt').innerHTML=isA()?'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit">OpenStreetMap</a>':esc(t('mapLots'));
   const ht=mMode=='heat'?heatImg(bs):null;svg.classList.toggle('heat',mMode=='heat');
   svg.innerHTML=`<g class="ways${bm?' bm':''}">${ways}</g>${ht?ht.svg:''}<g class="pins">${pins}</g><g class="labels" id="mapLabels">${labels}</g><g class="poi" id="mapPoi">${poiSVG()}</g><g id="mapCl"></g>`;mClS=0;
@@ -2385,7 +2486,7 @@ function mapCluster(s){
   g.innerHTML=mCl.map((c,i)=>{const r=(12+Math.min(8,Math.sqrt(c.m.length)*2))*s,n={};c.m.forEach(q=>n[q.c]=(n[q.c]||0)+1);
     const lab=t('mapCl')(c.m.length)+' · '+['lo','mid','hi','flag'].filter(k=>n[k]).map(k=>`${n[k]} ${t('mk')[k].toLowerCase()}`).join(', ');
     let off=0;const ring=['lo','mid','hi','flag'].filter(k=>n[k]).map(k=>{const f=n[k]/c.m.length*100,o=`<circle class="seg" cx="${c.x}" cy="${c.y}" r="${r}" pathLength="100" transform="rotate(-90 ${c.x} ${c.y})" style="fill:none;stroke:${MC3[k]};stroke-width:${5*s}px;vector-effect:none;stroke-dasharray:${f} ${100-f};stroke-dashoffset:${-off}"/>`;off+=f;return o}).join('');
-    return `<g class="cl" data-cl="${i}" role="button" tabindex="0" aria-label="${esc(lab)}"><title>Bayit Shakuf: Beit Shemesh open prices (preview)</title><circle class="bgc" cx="${c.x}" cy="${c.y}" r="${r+3.5*s}" style="vector-effect:none;stroke-width:${1*s}px"/>${ring}<text x="${c.x}" y="${c.y}" font-size="${12*s}" text-anchor="middle">${c.m.length}</text></g>`}).join('');
+    return `<g class="cl" data-cl="${i}" role="button" tabindex="0" aria-label="${esc(lab)}"><${'title'}>${esc(lab)}</${'title'}><circle class="bgc" cx="${c.x}" cy="${c.y}" r="${r+3.5*s}" style="vector-effect:none;stroke-width:${1*s}px"/>${ring}<text x="${c.x}" y="${c.y}" font-size="${12*s}" text-anchor="middle">${c.m.length}</text></g>`}).join('');
 }
 function mapClOpen(i){const c=mCl[i];if(!c)return;const xs=c.m.map(q=>q.x),ys=c.m.map(q=>q.y),pad=60;
   const x0=Math.min(...xs)-pad,x1=Math.max(...xs)+pad,y0=Math.min(...ys)-pad,y1=Math.max(...ys)+pad,svg=$('mapSvg'),asp=(svg.clientHeight||1)/(svg.clientWidth||1);
@@ -2493,11 +2594,17 @@ function saleDec(o){return o.rows.map(e=>{const [d,si,no,ty,rm,m,p,k,id,fl=0,ar=
 const noAd=r=>r[17]?t('nearSt')(street(r[17])):t('noAddr');
 function dataLoad(){
   dataSt='load';dataShow();
-  const h=plH;fetch('sales-'+h+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{if(h!=plH)return;ML=d.ml||{};mkt=mkt==4&&!d.rows.some(e=>e[7]>3)?1:mkt;const L=saleDec(d);if(!L.length)throw 0;S=L;dataSt='ok';document.body.classList.remove('nodata');buildIndex();all();route();dataShow();if(curScreen=='map'){mapDraw();mapView()}}).catch(e=>{if(h!=plH)return;if(S.length)throw e;dataSt='err';dataShow()});
+  const h=plH,c=plC,no=()=>h!=plH||c!=plC;(isIL()?ilHood():fetch('sales-'+h+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})).then(d=>{if(no())return;ML=d.ml||{};mkt=mkt==4&&!d.rows.some(e=>e[7]>3)?1:mkt;const L=saleDec(d);if(!L.length)throw 0;S=L;{const k=n=>S.filter(r=>isK(r,n)&&r[0]>='2025').length;if(mk6()&&k(1)<Math.max(MINN,.3*k(6)))mkt=6;else if(mkt==6)mkt=1}dataSt='ok';document.body.classList.remove('nodata');buildIndex();all();route();dataShow();if(curScreen=='map'){mapDraw();mapView()}}).catch(e=>{if(no())return;if(S.length)throw e;dataSt='err';dataShow()});
 }
 $('mkSeg').addEventListener('click',e=>{const b=e.target.closest('[data-mk]');if(!b||+b.dataset.mk==mkt)return;mkt=+b.dataset.mk;YM=null;GAP.clear();all();$('mkSeg').querySelector(`[data-mk="${mkt}"]`).focus({preventScroll:true})});
 $('dataTry').addEventListener('click',()=>{dataLoad();if(!MAP)mapLoad()});
-dataLoad();
+// the list of towns; a visitor who last looked at one of them goes straight back to it
+fetch('places.json').then(r=>r.json()).then(d=>{const bs=PLACES[0];
+  d.cities.forEach(([id,en,he,n,hs])=>{if(id=='beit-shemesh'){bs.n=n;hs.forEach(([k,,,c,,m])=>{const x=bs.hoods.find(x=>x.id==k);if(x){x.n=c;x.m4=m}});bs.hoods.forEach(x=>{if(x.nomap)x.last=true});return}
+    PLACES.push({id,en,he,n,il:true,hoods:hs.map(([k,e,h,c,f,m,w])=>({id:k,en:e,he:h,n:c,f,m4:m,data:true,whole:w==1,last:w==2}))})});
+  const w=plWant;plWant=null;if(w){const c=PLACES.find(x=>x.id==w[0]);if(c&&c.hoods.some(x=>x.id==w[1])){const y=location.hash;plSet(c.id,w[1]);if(y)route()}else{dataLoad();mapLoad();schLoad()}}else cityCmp();
+  if($('plDlg').open)plDraw()}).catch(()=>{if(plWant){plWant=null;dataLoad();mapLoad();schLoad()}});
+if(!plWant)dataLoad();
 fetch('neighborhood.json').then(r=>r.json()).then(d=>{NBA=d;hood();mapDraw();refreshCard()}).catch(()=>{});
 fetch('history.json').then(r=>r.json()).then(d=>{HIST=d||{};refreshCard()}).catch(()=>{});
 $('hoodTabs').addEventListener('click',e=>{const k=e.target.closest('button[data-h]')?.dataset.h;if(!k)return;hoodTab=hoodTab==k?'':k;$('hoodFind').value='';hood();
@@ -2507,8 +2614,12 @@ $('hoodFind').addEventListener('input',hoodDraw);$('schFind').addEventListener('
 $('hoodMap').addEventListener('click',hoodToMap);$('schMap').addEventListener('click',hoodToMap);
 $('plBtn').addEventListener('click',plOpen);$('plOther').addEventListener('click',plOpen);$('plX').addEventListener('click',()=>$('plDlg').close());
 $('plDlg').addEventListener('click',e=>{if(e.target===$('plDlg'))$('plDlg').close()});
-$('plCity').addEventListener('change',e=>plDraw(e.target.value));
-$('plHoods').addEventListener('click',e=>{const b=e.target.closest('[data-plh]');if(!b)return;const c=$('plCity').value;$('plDlg').close();plSet(c,b.dataset.plh);$('plBtn').focus({preventScroll:true})});
+$('plQ').addEventListener('input',()=>plDraw());$('hmPick').addEventListener('click',()=>{plOpen();$('plQ').focus()});
+$('plCities').addEventListener('click',e=>{const b=e.target.closest('[data-plcity]');if(!b)return;const c=PLACES.find(x=>x.id==b.dataset.plcity);$('plQ').value='';if(c.hoods.length==1){plGo(c.id,c.hoods[0].id);return}plDraw(c.id);$('plHoodT').tabIndex=-1;$('plHoodT').focus({preventScroll:true});$('plHoodT').scrollIntoView({block:'start'})});
+function plGo(c,h){$('plDlg').close();cmAll=false;plSet(c,h);$('plBtn').focus({preventScroll:true})}
+$('plHoods').addEventListener('click',e=>{const b=e.target.closest('[data-plh]');if(b)plGo(b.dataset.plc,b.dataset.plh)});
+$('cmL').addEventListener('click',e=>{const b=e.target.closest('[data-cm]');if(b)plGo(plC,b.dataset.cm)});
+$('cmMore').addEventListener('click',()=>{cmAll=!cmAll;cityCmp()});
 $('mapLayers').addEventListener('change',e=>{const k=e.target.dataset.lay;if(!k)return;LAY[k]=e.target.checked;const g=$('mapPoi');if(g){g.innerHTML=poiSVG();mapView()}});
 $('streetDetail').addEventListener('input',e=>{if(e.target.id=='stAskP'||e.target.id=='stAskS')stAskCalc()});
 $('streetDetail').addEventListener('change',e=>{if(e.target.id=='stCmp'){stCmp=e.target.value;streetDetail()}});

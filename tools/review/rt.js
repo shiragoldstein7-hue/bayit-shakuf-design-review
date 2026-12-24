@@ -28,7 +28,7 @@ await ok();await ok();console.log('after 2:',JSON.stringify(store['rentstats/now
 await ok();await pub.waitForTimeout(300);console.log('after 3:',JSON.stringify(store['rentstats/now']).slice(0,420));
 console.log('public list:',(await pub.innerText('#repList')).replace(/\n/g,' / '),'| private leak in stats:',/58|uA|2025-06/.test(JSON.stringify(store['rentstats/now'])));
 await pub.locator('.needRep').last().screenshot({path:'F-pub.png'});
-await pub.selectOption('#rcRooms','4');await pub.fill('#rcRent','6000');await pub.fill('#rcStreet','Nachal Dolev');await pub.click('#rcForm .primary');console.log('checker:',(await pub.innerText('#rcOut')).replace(/\n+/g,' / ').slice(0,520));
+await pub.selectOption('#rcRooms','4');await pub.fill('#rcRent','6000');await pub.fill('#rcCity','Beit Shemesh');await pub.fill('#rcStreet','Nachal Dolev');await pub.click('#rcForm .primary');console.log('checker:',(await pub.innerText('#rcOut')).replace(/\n+/g,' / ').slice(0,520));
 console.log('visitor tries to read private:',await pub.evaluate(()=>Promise.all(['rents','rents/uA','rentreview','reports'].map(x=>_get(x)))),'| contributor reads other:',await a.evaluate(()=>_get('rents/uB')));
 await a.locator('[data-del]').click();await a.locator('[data-del]').click();await a.waitForTimeout(600);console.log('deleted:',await a.innerText('#rvMsg'),'| stats now',JSON.stringify(store['rentstats/now'].st),store['rentstats/now'].n);
 await send(c,5700);await ow.waitForTimeout(300);console.log('resend same lease: items',Object.keys(store['rents/uB'].items).length,'counted',store['rentstats/now'].n,'waiting',await ow.innerText('#admBox h3'));

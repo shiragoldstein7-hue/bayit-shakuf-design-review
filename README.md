@@ -1,6 +1,6 @@
 # Bayit Shakuf (בית שקוף)
 
-A free, non-profit site that makes housing prices in Beit Shemesh open to everyone, in English and Hebrew. Live preview: https://claude.ai/artifact/UoDgwYeSUsojzszvMnyJeK
+A free, non-profit site that makes home prices all over Israel open to everyone, in English and Hebrew. Live preview: https://claude.ai/artifact/UoDgwYeSUsojzszvMnyJeK
 
 ## What is here
 
@@ -16,6 +16,16 @@ To look at the site locally, run `python3 -m http.server` inside `site/` and ope
     mkdir -p out && tar -xzf lots.tgz && gunzip -k ../nat/bs.csv.gz
     python3 build2.py    # out/sales-*.json
     python3 maps.py      # out/map-*.json, schools (needs pyproj and ../hey/sch.json)
+
+### The rest of Israel
+
+`tools/il/` makes `site/places.json` (801 towns, 2,093 neighborhoods) and `site/il/*.json` (1.59 million sales since 2015, about 103 MB). `site/il/` is build output and is not kept here, so a fresh copy shows only Beit Shemesh until you build it:
+
+    cd tools/il
+    TAX=<folder with the tax files, one CSV per city> GM=<GovMap file, .parquet> python3 build.py
+    python3 assemble.py    # out/places.json and out/il/, copy both into site/
+
+`names.py` and `lex.json` make the English names. Where the sources have no building year, new and second-hand sales cannot be told apart, and the site shows them together as "All sales".
 
 `tools/hey/sch.json` (Education Ministry list) is left out because many kindergarten names are a person's name. `tools/mm/` matches lots to official Mechir LaMishtaken projects; its map file is the Housing Ministry layer `gis_dira.zip` on data.gov.il. `tools/review/` holds the browser checks; they need a local server for `site/` on port 8774, and `FONT_DIR` set to a `node_modules` folder holding the `@fontsource-variable` fonts.
 

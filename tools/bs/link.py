@@ -67,12 +67,17 @@ def extras(T):
     """GovMap sales with no counterpart in the tax file"""
     TU={(t['gush']+'/'+t['chelka'],t['sub_chelka'].lstrip('0'),t['d']) for t in T};TD=collections.defaultdict(list);TP=collections.defaultdict(list)
     for t in T: TD[t['d']].append(t);TP[(t['gush']+'/'+t['chelka'],t['sub_chelka'].lstrip('0'))].append(t)
+    GK={(r['k'],r['s'],r['d']) for r in GM};left={id(t) for t in T if (t['gush']+'/'+t['chelka'],t['sub_chelka'].lstrip('0'),t['d']) not in GK}
     out=[]
     for r in GM:
         if r['set'] not in('בית שמש',None) or not r['hood'] and r['set'] is None or (r['k'],r['s'],r['d']) in TU: continue
         near=[t for n in(-1,0,1) for t in TD.get(sh1(r['d'],n),[])]
-        if any(abs(f(t['deal_amount'])/(f(t['portion']) or 1)-r['p'])<max(3,r['p']*.002) or abs(f(t['deal_amount'])-r['p'])<3 for t in near): continue
-        if any(t['gush']==str(r['g']) and abs(f(t['asset_area'])-(r['m'] or 0))<=1 and f(t['asset_area'])>30 and f(t['room_num'])==(r['r'] or 0) for t in TD.get(r['d'],[])): LK['skipped, same home and day but other price']+=1;continue
+        m=[t for t in near if abs(f(t['deal_amount'])/(f(t['portion']) or 1)-r['p'])<max(3,r['p']*.002) or abs(f(t['deal_amount'])-r['p'])<3]
+        z=[t for t in m if id(t) in left];z=[t for t in z if t['gush']+'/'+t['chelka']==r['k']] or z
+        if z: left.discard(id(z[0]));continue
+        # every matching tax record belongs to another apartment: a separate sale when it is the same new building and size, sold at one price
+        if m and not(r['s'] and r['m'] and not any(t['gush']+'/'+t['chelka']==r['k'] and t['sub_chelka'].lstrip('0')==r['s'] for t in m)): continue
+        if not m and any(t['gush']==str(r['g']) and abs(f(t['asset_area'])-(r['m'] or 0))<=1 and f(t['asset_area'])>30 and f(t['room_num'])==(r['r'] or 0) for t in TD.get(r['d'],[])): LK['skipped, same home and day but other price']+=1;continue
         if any(abs(f(t['deal_amount'])-r['p'])<2 and abs((dt.date.fromisoformat(t['d'])-dt.date.fromisoformat(r['d'])).days)<200 for t in TP.get((r['k'],r['s']),[])): continue
         n=r['dn'] or r['t'] or ''
         if n in('','דירה') and (r['r'] or 0)>0 and 25<=(r['m'] or 0)<=300: n='דירה בבית קומות'

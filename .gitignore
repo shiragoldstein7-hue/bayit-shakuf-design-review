@@ -10,3 +10,8 @@ tools/nat/bs.csv
 tools/mm/zip/
 tools/mm/mm.zip
 tools/hey/
+site/il/
+tools/il/out/
+*.pkl
+*.parquet
+tools/tax/
