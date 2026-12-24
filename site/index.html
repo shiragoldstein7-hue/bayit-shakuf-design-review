@@ -129,6 +129,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:var(--t1);border-top:1px 
 .search{padding:18px 0 0}
 .sbox{position:relative;max-width:640px}
 .sbox input{width:100%}
+#sArea{font:inherit;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:48px;margin:0 0 8px;padding:8px 14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);text-align:start;cursor:pointer}#sArea small{color:var(--mute);font-size:var(--t1)}#sArea b{font-weight:600}#sArea span{color:var(--acc);font-weight:600;font-size:var(--t1)}
 #sResults{position:absolute;inset-inline:0;top:100%;z-index:5;margin:4px 0 0;padding:4px;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);max-height:min(60vh,420px);overflow-y:auto;box-shadow:0 8px 24px rgba(0,0,0,.12)}
 #sResults li{padding:10px 12px;border-radius:var(--r);cursor:pointer;min-height:44px;display:flex;justify-content:space-between;gap:12px;align-items:center}
 #sResults li[aria-selected=true],#sResults li:hover{background:var(--panel)}
@@ -488,6 +489,7 @@ button.primary,button.ghost,.ghostA,.go{font-size:var(--t2);font-weight:600;min-
 <div class="search"><div class="wrap">
   <div class="sbox">
     <label for="q"><span data-t="sLabel">Find a street or building</span></label>
+    <button type="button" id="sArea" aria-haspopup="dialog"><small data-t="sAr">Area</small><b id="sArN"></b><span data-t="sArC">Change</span></button>
     <input id="q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sResults" aria-autocomplete="list" data-tp="sPh" placeholder="e.g. Dolev 52, Nachal Gila, דולב">
     <ul id="sResults" role="listbox" hidden></ul>
   </div>
@@ -1317,6 +1319,8 @@ Object.assign(T.en,{rcAll:'all of Israel',rcAv:(n,k,q)=>`Average for ${n}, ${k},
 rlT:n=>`Average rent in ${n}`,rlHm:(n,k)=>`Average rent in ${n}, ${k}`,rlNo:c=>`There is no official figure for ${c} on its own.`,rlYr:p=>p==0?'About the same as a year earlier':`${Math.abs(p)}% ${p>0?'more':'less'} than a year earlier`,rlSrc:q=>`Per month. Central Bureau of Statistics, ${q}.`,rlHow:'From a survey of rents people really pay, not asking prices.'});
 Object.assign(T.he,{rcAll:'כל הארץ',rcAv:(n,k,q)=>`ממוצע: ${n}, ${k}, ${q}`,rcCiOwn:c=>`זה הממוצע לכל ${c}. שכר הדירה יכול להיות שונה מאוד משכונה לשכונה.`,rcCiSz:c=>`אין נתון רשמי לגודל הזה ב${c}, ולכן ההשוואה היא לכל הארץ.`,rcCiDi:(c,d)=>`אין נתון שכירות רשמי ל${c} לבדה, ולכן ההשוואה היא לממוצע ב${d}. שכר הדירה ב${c} יכול להיות שונה למדי.`,rcCiIl:c=>`אין נתון שכירות רשמי ל${c} או לאזור שלה, ולכן ההשוואה היא לכל הארץ. שכר הדירה ב${c} יכול להיות שונה למדי.`,
 rlT:n=>`שכר דירה ממוצע: ${n}`,rlHm:(n,k)=>`שכר דירה ממוצע: ${n}, ${k}`,rlNo:c=>`אין נתון רשמי ל${c} לבדה.`,rlYr:p=>p==0?'בערך כמו שנה קודם':`${Math.abs(p)}% ${p>0?'יותר':'פחות'} משנה קודם`,rlSrc:q=>`לחודש. הלשכה המרכזית לסטטיסטיקה, ${q}.`,rlHow:'לפי סקר של שכר דירה שאנשים באמת משלמים, לא מחירים מבוקשים.'});
+Object.assign(T.en,{sAr:'Area',sArC:'Change',sPhI:'Street name, English or Hebrew',sNoneA:a=>`No street or building by that name in ${a}. If it is somewhere else, change the area above.`});
+Object.assign(T.he,{sAr:'אזור',sArC:'החלפה',sPhI:'שם רחוב, בעברית או באנגלית',sNoneA:a=>`לא מצאנו רחוב או בניין בשם הזה ב${a}. אם הוא במקום אחר, החליפו את האזור למעלה.`});
 const PLACES=[
   {id:'beit-shemesh',en:'Beit Shemesh',he:'בית שמש',hoods:[
     {id:"alef",en:"RBS Alef",he:"רמת בית שמש א",data:true},
@@ -1608,7 +1612,7 @@ const plFull=()=>plHood().whole?plCity()[lang]:plHood()[lang]+' · '+plCity()[la
 function plSet(c,x){plC=c;plH=x;try{localStorage.setItem('place',c+'/'+x)}catch(e){}curStreet='';stCmp='';pkP='';hoodTab='';mSel=null;$('q').value='';if($('card').open)$('card').close();S=[];B={};YM=null;MAP=null;mvb=null;mbDone=0;slKey='';shown=20;SCA=[];SCH=null;$('mapSvg').innerHTML='';document.body.classList.add('nodata');$('streetDetail').innerHTML='';$('streetGrid').innerHTML='';$('mb').hidden=true;$('lsS').hidden=true;plApply();setText();homeFigs();rentBars();dataLoad();mapLoad();schLoad();scrollTo(0,0)}
 function plApply(){document.body.classList.toggle('il',isIL());
   const on=PL_SCR.includes(curScreen),il=isIL(),lock=on&&(!plHood().data||!!plHood().nomap&&['map','street','hood'].includes(curScreen)||il&&curScreen=='hood'),scr=document.querySelector(`[data-screen="${curScreen}"]`);
-  $('plBar').hidden=!on||curScreen=='home';$('plName').textContent=$('whP').textContent=plFull();{let ch=0;try{ch=!!localStorage.getItem('place')}catch(e){}$('whK').textContent=t(ch?'whNow':'whEx')}$('plEmpty').hidden=!lock;if(scr)scr.hidden=lock;
+  $('plBar').hidden=!on||curScreen=='home';$('plName').textContent=$('whP').textContent=$('sArN').textContent=plFull();$('q').placeholder=t(isIL()?'sPhI':'sPh');{let ch=0;try{ch=!!localStorage.getItem('place')}catch(e){}$('whK').textContent=t(ch?'whNow':'whEx')}$('plEmpty').hidden=!lock;if(scr)scr.hidden=lock;
   document.querySelector('.search').hidden=lock||['home','street','plans','rent','hood','about'].includes(curScreen);if(lock)$('jumpBar').hidden=true;
   if(lock){$('plEmptyT').textContent=plHood()[lang];document.querySelector('#plEmpty [data-t=pkSrc]').hidden=il;$('plEmptyP').textContent=t(il?curScreen=='rent'?'ilRent':'ilHood':'plOld');$('plGoData').textContent=t(il?'ilGo':'plOldGo');$('plGoData').onclick=()=>go('prices')}
   else if(curScreen=='map')requestAnimationFrame(mapView);
@@ -1800,7 +1804,7 @@ function renderResults(){
   const q=$('q'),ul=$('sResults'),all=search(q.value);
   if(!all){ul.hidden=true;q.setAttribute('aria-expanded','false');sItems=[];return}
   sItems=all.slice(0,MAXR);if(sActive>=sItems.length)sActive=sItems.length-1;
-  ul.innerHTML=sItems.length?sItems.map((it,i)=>`<li role="option" id="sr${i}" data-i="${i}" aria-selected="${i==sActive}"><span>${esc(it.k=='s'?street(it.s):bName(it.b))}</span><small>${esc(it.k=='s'?t('sStreetN')(it.n):t('sBldgN')(it.b.rows.length))}</small></li>`).join('')+(all.length>MAXR?`<li class="none" aria-disabled="true">${esc(t('sMore')(all.length-MAXR))}</li>`:''):`<li class="none" aria-disabled="true">${esc(t(S.length?'sNone':dataSt=='err'?'dErr':'dLoad'))}</li>`;
+  ul.innerHTML=sItems.length?sItems.map((it,i)=>`<li role="option" id="sr${i}" data-i="${i}" aria-selected="${i==sActive}"><span>${esc(it.k=='s'?street(it.s):bName(it.b))}</span><small>${esc(it.k=='s'?t('sStreetN')(it.n):t('sBldgN')(it.b.rows.length))}</small></li>`).join('')+(all.length>MAXR?`<li class="none" aria-disabled="true">${esc(t('sMore')(all.length-MAXR))}</li>`:''):`<li class="none" aria-disabled="true">${esc(S.length?t('sNoneA')(plFull()):t(dataSt=='err'?'dErr':'dLoad'))}</li>`;
   ul.hidden=false;q.setAttribute('aria-expanded','true');
   if(sActive>=0){q.setAttribute('aria-activedescendant','sr'+sActive);$('sr'+sActive)?.scrollIntoView({block:'nearest'})}else q.removeAttribute('aria-activedescendant');
 }
@@ -2626,11 +2630,11 @@ $('hoodTabs').addEventListener('click',e=>{const k=e.target.closest('button[data
   if(hoodTab)$(hoodTab=='schools'?'schools':'hoodPanel').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 $('hoodFind').addEventListener('input',hoodDraw);$('schFind').addEventListener('input',schoolsDraw);
 $('hoodMap').addEventListener('click',hoodToMap);$('schMap').addEventListener('click',hoodToMap);
-$('plBtn').addEventListener('click',plOpen);$('plOther').addEventListener('click',plOpen);$('plX').addEventListener('click',()=>$('plDlg').close());
+$('plBtn').addEventListener('click',plOpen);let plFrom=null;$('sArea').addEventListener('click',()=>{plOpen();plFrom=$('sArea');$('plQ').focus()});$('plDlg').addEventListener('close',()=>setTimeout(()=>{plFrom=null}));$('plOther').addEventListener('click',plOpen);$('plX').addEventListener('click',()=>$('plDlg').close());
 $('plDlg').addEventListener('click',e=>{if(e.target===$('plDlg'))$('plDlg').close()});
 $('plQ').addEventListener('input',()=>plDraw());$('hmPick').addEventListener('click',()=>{plOpen();$('plQ').focus()});
 $('plCities').addEventListener('click',e=>{const b=e.target.closest('[data-plcity]');if(!b)return;const c=PLACES.find(x=>x.id==b.dataset.plcity);$('plQ').value='';if(c.hoods.length==1){plGo(c.id,c.hoods[0].id);return}plDraw(c.id);$('plHoodT').tabIndex=-1;$('plHoodT').focus({preventScroll:true});$('plHoodT').scrollIntoView({block:'start'})});
-function plGo(c,h){$('plDlg').close();cmAll=false;plSet(c,h);$('plBtn').focus({preventScroll:true})}
+function plGo(c,h){$('plDlg').close();cmAll=false;plSet(c,h);(plFrom||$('plBtn')).focus({preventScroll:true})}
 $('plHoods').addEventListener('click',e=>{const b=e.target.closest('[data-plh]');if(b)plGo(b.dataset.plc,b.dataset.plh)});
 $('cmL').addEventListener('click',e=>{const b=e.target.closest('[data-cm]');if(b)plGo(plC,b.dataset.cm)});
 $('cmMore').addEventListener('click',()=>{cmAll=!cmAll;cityCmp()});
