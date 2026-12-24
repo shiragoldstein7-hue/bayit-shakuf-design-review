@@ -42,3 +42,7 @@ To look at the site locally, run `python3 -m http.server` inside `site/` and ope
 - Photo credits are shown on the site.
 
 "First sale", "from the kablan" and "Mechir LaMishtaken" are worked out from the records, not stated in them. The site's About page explains how.
+
+## Streets and buildings behind the maps
+
+`site/bm/` (about 55 MB) is build output and is not kept here. It comes from [Overture Maps](https://docs.overturemaps.org/attribution/) (OpenStreetMap contributors and other open sources). In `tools/bm/`: `overture.py` downloads Israel (run once each for `transportation segment`, `buildings building`, `base land_use`, `base land`, `base water`; its last argument is the list of columns), `pack.py` cuts it to what is near the recorded sales, and `bundle.py` joins the result into `site/bm/`.

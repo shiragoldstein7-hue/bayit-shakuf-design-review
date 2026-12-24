@@ -1,0 +1,9 @@
+const {chromium}=require('playwright'),fs=require('fs');const F=process.env.FONT_DIR+'/@fontsource-variable/';
+const css=[['Frank Ruhl Libre','frank-ruhl-libre'],['Assistant','assistant'],['Heebo','heebo'],['Noto Serif Hebrew','noto-serif-hebrew'],['Noto Sans Hebrew','noto-sans-hebrew']].flatMap(([n,f])=>[['hebrew','U+0590-05FF,U+20AA'],['latin','U+0000-00FF,U+2000-206F']].map(([q,u])=>`@font-face{font-family:"${n}";font-weight:300 900;unicode-range:${u};src:url(data:font/woff2;base64,${fs.readFileSync(F+f+'/files/'+f+'-'+q+'-wght-normal.woff2').toString('base64')})}`)).join('');
+(async()=>{const b=await chromium.launch();await Promise.all([['en',390],['he',390],['en',1280]].map(async([l,w])=>{const c=await b.newContext({viewport:{width:w,height:1000}}),p=await c.newPage();p.setDefaultTimeout(8000);p.on('pageerror',e=>console.log('ERR',e.message));
+await p.route(u=>!u.href.startsWith('http://127'),r=>r.request().url().includes('googleapis')?r.fulfill({contentType:'text/css',body:css}):r.abort());
+await p.goto('http://127.0.0.1:8774/index.html');await p.evaluate(l=>localStorage.setItem('lang',l),l);await p.reload();await p.waitForTimeout(1500);
+await p.click('.brand');await p.waitForTimeout(400);console.log(l,w,await p.evaluate(()=>[location.hash,scrollY,document.documentElement.scrollWidth-innerWidth].join()));await p.screenshot({path:`B-${l}${w}-1.png`});
+await p.click('#abDo a');await p.waitForTimeout(300);const h1=await p.evaluate(()=>location.hash);await p.click('.brand');await p.waitForTimeout(300);console.log(h1,'-> logo ->',await p.evaluate(()=>location.hash));
+await p.click('[data-t=hmFL]');await p.waitForTimeout(500);console.log('data link',await p.evaluate(()=>Math.round(document.getElementById('jaData').getBoundingClientRect().top)));
+await p.click('.brand');await p.waitForTimeout(200);await p.click('#hmPick');await p.waitForTimeout(500);await p.screenshot({path:`B-${l}${w}-2.png`})}));await b.close()})()
