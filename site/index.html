@@ -2857,7 +2857,7 @@ ${bl(-26,212,112,'#cdb79a','#a8917a',2,[1,4])}${bl(84,262,112,'#e2cfb2','#bfa88b
 <rect x="0" y="450" width="640" height="50" fill="#22345c"/><path d="M0 451h640" stroke="#8fa6cc" stroke-width="3"/>
 <path d="M176 451v-46" stroke="#5d4632" stroke-width="7"/><path d="M176 420c-40 0-40-44-14-50 2-30 46-30 48 0 24 8 18 50-34 50z" fill="#55805f"/><path d="M176 420c26-2 50-34 22-58 26 6 34 58-22 58z" fill="#3f654b"/>
 <path d="M476 451v-34" stroke="#5d4632" stroke-width="6"/><path d="M476 428c-30 0-32-34-10-38 2-24 34-24 36 0 20 6 12 38-26 38z" fill="#55805f"/></svg>`;
-  const n=PLACES.reduce((a,c)=>a+(c.n||0),0),N=n>1e6?n:1756671,P=PLACES.length>100?PLACES.length:1143;
+  const n=PLACES.reduce((a,c)=>a+(c.n||0),0),N=n>1e6?n:1645478,P=PLACES.length>100?PLACES.length:1143;
   $('abNum').innerHTML=[[lang=='he'?(N/1e6).toFixed(2)+' מיליון':(N/1e6).toFixed(2)+' million',t('abN')[0]],[nf(P),t('abN')[1]],['1998',t('abN')[2]],[lang=='he'?'0 ₪':'₪0',t('abN')[3]]].map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('');
   const box=(c,i)=>`<svg viewBox="0 0 360 170" aria-hidden="true"><rect width="360" height="170" fill="${c}"/>${i}</svg>`,pic=[
     box('#dbe7f7',[46,58,54,76,88,84,108].map((h,i)=>`<rect x="${36+i*42}" y="${150-h}" width="30" height="${h}" rx="4" fill="${i==6?'#d9780f':'#24549a'}"/>`).join('')+'<path d="M24 151h312" stroke="#14233f" stroke-width="3"/>'),

@@ -25,6 +25,7 @@ To look at the site locally, run `python3 -m http.server` inside `site/` and ope
     TAX=<folder with the tax files, one CSV per city> GM=<GovMap file, .parquet> python3 build.py
     python3 blocks.py <zip of the data.gov.il land blocks "sub_gush_all">    # aux/gush.pkl: which town a land block is in
     SITE=../../site python3 assemble.py    # out/places.json, out/prices.json and out/il/, copy them into site/
+    TAX=<same folder> python3 ../bs/dayoff.py    # before assemble.py: drops Beit Shemesh copies of a sale dated a day early (build.py does it for the rest)
     python3 eden.py                        # last, on site/: gives Givot Eden its own page (the lists file its sales under other towns)
     python3 natmap.py <Natural Earth geojson folder> out/il ../../site ../../site/natmap.json    # coast, lakes and roads behind the map of Israel
 

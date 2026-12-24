@@ -7,7 +7,8 @@ _l={str(x['סמל_ישוב']).strip():x['שם_ישוב_לועזי'].strip() for 
 MID={};_t=Transformer.from_crs(2039,4326,always_xy=True)
 for x in json.load(open(AX+'/mid.json'))['result']['records']:
     if x['אורדינטה מזרחית'][:1].isdigit(): MID[x['סמל ישוב'].strip()]=_t.transform(float(x['אורדינטה מזרחית']),float(x['אורדינטה צפונית']))[::-1]
-OLD={c[0]:c[1] for c in json.load(open(SITE+'/places.json'))['cities']}  # names already on the site stay as they are
+_pc=json.load(open(SITE+'/places.json'))['cities'];KEEP={c[0]:{h[2]:(h[0],h[4]) for h in c[4]} for c in _pc}  # neighborhood numbers and file names stay as they are
+OLD={c[0]:c[1] for c in _pc}  # names already on the site stay as they are
 ODD={'1187':'Ir Ovot','1702':'','3416':'Tira (area)','1762':'Ad Halom','3304':'Hizma','1729':'Hevel Modi\'in Industrial Park','1772':'Dead Sea Hotels','1709':'Dalton Industrial Park','1755':'Re\'em Industrial Area','1740':"Giv'at Haviva",'1763':'Sapirim Industrial Park','1746':'Airport City','1711':'Tzemah Industrial Area','1719':"Beit She'an Valley Industrial Area",'1705':"Koah Center",'2039':"Kiryat Ye'arim (institution)",'188':"Ashdot Ya'akov (Meuhad)",'173':"Giv'at Haim (Meuhad)",'89':'Ein Harod (Ihud)','97':'Merhavya (moshav)','497':'Tayibe (in the valley)','547':"Tamra (Jezreel)",'1130':"Zar'it",'1084':'Ben Shemen (youth village)','1346':'Tarabin as-Sani','1102':'Tzukei Yam','2016':'Revaya','540':'Rehaniya','512':'Kafr Misr','1059':'Kuseife','1248':'Aramsha','1246':'Aramsha','1348':'Bir Hadaj','4002':'Eliad','587':'Klahim'}
 BYHE={'סנסנה':'Sansana','בית להיה':'Beit Lahia','תפרח':'Tifrah'}
 def latin(sid,he):
@@ -37,7 +38,7 @@ def mids(rows):
     return o
 def mid_of(pts):
     return [round(st.median(p[2] for p in pts),4),round(st.median(p[3] for p in pts),4)] if len(pts)>2 else None
-PR={};OLDY={}
+PR={};OLDY={};FIX=collections.defaultdict(list)
 cities=[];small=[];size=0;nf=0;MAXR=6000
 def write(name,items):
     global size,nf
@@ -51,11 +52,18 @@ for sid,res in sorted(RES.items(),key=lambda kv:-sum(h['n'] for h in kv[1])):
         w=1 if h['h']=='*' else 2 if h['h']=='-' else 0
         if w==2 and h['n']<5: continue
         H=[str(i+1),e if w==1 else 'Other parts of '+e if w==2 else en(h['h']),he if w==1 else 'חלקים אחרים של '+he if w==2 else hk(h['h']).split(' - תכנון בעתיד')[0],h['n'],'',h['m4']]+([w] if w else [])
-        hoods.append(H);items.append({**h,'SE':SEN[sid],'key':f'{sid}/{i+1}','H':H})
+        hoods.append(H);items.append({**h,'SE':SEN[sid],'H':H})
+    kp=KEEP.get(str(sid),{});nx=1+max([int(v[0]) for v in kp.values()]+[0])
+    for H,it in zip(hoods,items):
+        if kp: H[0],H[4]=kp[H[2]] if H[2] in kp else (str(nx),'')
+        nx+=kp!={} and H[2] not in kp;it['key']=f'{sid}/{H[0]}'
+    if kp: order=sorted(range(len(hoods)),key=lambda i:int(hoods[i][0]));hoods=[hoods[i] for i in order];items=[items[i] for i in order]
     dup=collections.Counter(H[1] for H in hoods)
     for H in hoods:
         if dup[H[1]]>1 and H[2]: H[1]+=f' ({H[2]})'
-    if n<2500: small.append((sid,n,items))
+    if kp and all(H[4] for H in hoods):
+        for it in items: FIX[it['H'][4]].append(it)
+    elif n<2500: small.append((sid,n,items))
     else:
         bins=[];
         for it in items:
@@ -70,7 +78,8 @@ for sid,res in sorted(RES.items(),key=lambda kv:-sum(h['n'] for h in kv[1])):
     cities.append([str(sid),e,he,sum(H[3] for H in hoods),hoods])
     pts=[p for h in res for p in h['pts']];c=mid_of(pts) or [round(x,4) for x in MID.get(str(sid),())]
     if c: PR[str(sid)]=[*c,mids([r for h in res for r in h['rows']]),{it['H'][0]:[*mid_of(it['pts']),mids(it['rows'])] for it in items if len(hoods)>1 and it['h'] not in('*','-') and mid_of(it['pts'])}]
-b=[0,[]];k=1
+for f_,v in FIX.items(): write(f_,v)
+b=[0,[]];k=1+max([int(f_[1:]) for f_ in FIX if re.fullmatch(r's\d+',f_)]+[0])
 for sid,n,items in small:
     if b[0]+n>MAXR and b[1]: write(f's{k}',b[1]);k+=1;b=[0,[]]
     for it in items: it['H'][4]=f's{k}'

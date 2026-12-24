@@ -31,6 +31,30 @@ def _floor(t):
 hk=lambda s:re.sub(r'\s+',' ',s.replace("''",'"').replace('קרית','קריית').replace('נוה ','נווה ').replace('\\','')).strip()
 sh=lambda d,n:(dt.date.fromisoformat(d)+dt.timedelta(n)).isoformat()
 days=lambda a,b:(dt.date.fromisoformat(b)-dt.date.fromisoformat(a)).days
+def day_off(R,C):
+    """The GovMap list holds many sales twice: once on the right day and once a day early (checked against the tax file, which nearly always has
+    only the later day). Drops the early copy, one for one. Keeps both when the tax file has both, or when nothing in the tax file settles it and the
+    two differ in size, rooms or floor."""
+    L=collections.defaultdict(list)
+    for r in R: L[(r['k'],r['d'])].append(r)
+    gone=set();used=set()
+    ok=lambda a,b:all(not a[x] or not b[x] or abs(a[x]-b[x])<1 for x in('m','r')) and (a['fl']==b['fl'] or a['fl']=='' or b['fl']=='')
+    for r in sorted(R,key=lambda r:r['d'],reverse=True):
+        if r.get('tx'): continue
+        c=[q for q in L.get((r['k'],sh(r['d'],1)),()) if id(q) not in used and id(q) not in gone and abs(q['p']-r['p'])<=1000 and (q.get('tx') or ok(q,r))]
+        if not c: continue
+        q=min(c,key=lambda q:(not ok(q,r),q['s']!=r['s'],q['ad']!=r['ad']));used.add(id(q));gone.add(id(r));C['day-early copies dropped']+=1
+        for x in('ad','se','fl','m','r','h','n'):
+            if not q[x] and r[x]: q[x]=r[x]
+    return [r for r in R if id(r) not in gone]
+# neighborhoods already on the site stay, also when a clean-up leaves one with fewer sales: links and the address search point to them
+_pv=None
+def on_site(sid):
+    global _pv
+    if _pv is None:
+        try: _pv={c[0]:({h[2] for h in c[4] if len(h)<7},any(len(h)>6 and h[6]==1 for h in c[4])) for c in json.load(open(os.environ.get('SITE',HERE+'/../../site')+'/places.json'))['cities']}
+        except OSError: _pv={}
+    return _pv.get(str(sid))
 def city(a):
     sid,G,taxrows=a;C=collections.Counter()
     # --- GovMap rows
@@ -68,6 +92,8 @@ def city(a):
                 if any(r['k'][0]==g and x[4]>30 and abs(r['m']-x[4])<=1 and r['r']==x[5] for r in DAY.get(d,())): C['conflicting price, skipped']+=1;continue
                 add.append({'k':(g,c),'s':s,'d':d,'p':int(am),'ad':None,'se':None,'fl':'','m':x[4],'r':x[5],'n':x[1],'h':None,'x':None,'y':None,'sh':q,'yb':x[3],'tx':2})
     C['tax only']=len(add)
+    R=day_off(R,C);U=collections.defaultdict(list);LOT=collections.defaultdict(list)
+    for r in R: U[(r['k'],r['s'])].append(r);LOT[r['k']].append(r)
     # --- place: neighborhood and address
     HL={k:collections.Counter(r['h'] for r in v if r['h']) for k,v in LOT.items()};HG=collections.defaultdict(collections.Counter)
     for k,v in HL.items(): HG[k[0]]+=v
@@ -143,6 +169,8 @@ def city(a):
         m=mh.get((r['h'],r['d'][:4])) or med.get(r['d'][:4]);q=r['p']/r['m'] if r['m']>=20 else None
         if q and m and not m*(.35 if r['kd']==2 else .4)<=q<=m*2.5 or r['p']<100000: r['fg']='Price per sqm looks off';r['kd']=0
     n=collections.Counter(r['h'] for r in out);keep={h for h,c in n.items() if h and c>=30};single=len(keep)<2 and n[None]<.5*len(out) or not keep
+    pv=on_site(sid)
+    if pv: keep={h for h in n if h and h.split(' - תכנון בעתיד')[0] in pv[0]};single=pv[1]
     hs=collections.defaultdict(list)
     for r in out: hs['*' if single else r['h'] if r['h'] in keep else '-'].append(r)
     C['listed']=len(out);C['address']=sum(bool(r['ad']) for r in out);C['near']=sum(bool(r['nr']) for r in out);C['unplaced']=len(hs.get('-',()));C['kind unknown']=sum(r['fg']=='Sale kind not known' for r in out);C['counted 2nd']=sum(r['kd'] in(1,3) for r in out);C['new']=sum(r['kd']==2 for r in out)
