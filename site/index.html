@@ -80,7 +80,7 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 #streetDetail{margin-top:22px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
 form.report{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-form.report .full{grid-column:1/-1}.il #s-rent section:not(:has(#rentCheck)),.il #s-rent #rentCheck~*:not(#ilRents),.il #s-rent .intro,.il #jumpBar[data-k=rent]{display:none}.rl{list-style:none;margin:12px 0 0;padding:0}.rl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--line)}.rl b{font-size:var(--t3);font-variant-numeric:tabular-nums}.rl small{grid-column:1/-1;color:var(--mute);font-size:var(--t1)}.rl small:empty{display:none}body:not(.il) .ilO{display:none}.swp{padding-top:14px}.swp>.wrap{width:100%}.swp[hidden]{display:none}.swB{display:flex;background:light-dark(#e6e0d2,#232f45);padding:4px;gap:4px;border-radius:var(--r);max-width:460px}.swB a{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:4px 10px;border-radius:7px;color:var(--ink);text-decoration:none;font-weight:600;font-size:var(--t1);line-height:1.25}.swB a[aria-current]{background:var(--accbg);color:#fff}.swp .note{margin:8px 0 0}#rHist .hr{display:grid;grid-template-columns:7em minmax(0,1fr) 48px;gap:10px;align-items:end;margin:0 0 10px}#rHist .hr button{min-height:48px;padding:0}.hy{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.hy li{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:10px;align-items:center}.hy i{display:block;height:14px;border-radius:4px;background:var(--acc);width:var(--w)}.hy b{font-variant-numeric:tabular-nums}.hyD{margin-top:12px}
+form.report .full{grid-column:1/-1}.il #s-rent section:not(:has(#rentCheck)):not(#rentAdd),form.report label[hidden]{display:none}.askR{margin-top:18px;padding:16px 18px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line)}.askR h4{margin:0 0 6px;font:700 var(--t2)/1.3 var(--fh)}.askR p{margin:0 0 12px}.askR p:last-child{margin-bottom:0}body.canadd .askR .noAdd,body:not(.canadd) .askR .primary{display:none}.rcCmp{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:12px 0}.rcCmp h4{margin:0 0 6px}.rcCmp p{margin:6px 0}.il #s-rent #rentCheck~*:not(#ilRents),.il #s-rent .intro,.il #jumpBar[data-k=rent]{display:none}.rl{list-style:none;margin:12px 0 0;padding:0}.rl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--line)}.rl b{font-size:var(--t3);font-variant-numeric:tabular-nums}.rl small{grid-column:1/-1;color:var(--mute);font-size:var(--t1)}.rl small:empty{display:none}body:not(.il) .ilO{display:none}.abW .wrap{max-width:760px}.abW h1{margin:0 0 12px}.abW h2{margin:28px 0 4px}.abU{list-style:none;margin:0;padding:0}.abU li{padding:12px 0;border-bottom:1px solid var(--line);display:grid;gap:2px}.abU a{font-weight:600;font-size:var(--t2);min-height:32px;display:inline-flex;align-items:center;justify-self:start}.abU span{color:var(--mute)}.swp{padding-top:14px}.swp>.wrap{width:100%}.swp[hidden]{display:none}.swB{display:flex;background:light-dark(#e6e0d2,#232f45);padding:4px;gap:4px;border-radius:var(--r);max-width:460px}.swB a{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:4px 10px;border-radius:7px;color:var(--ink);text-decoration:none;font-weight:600;font-size:var(--t1);line-height:1.25}.swB a[aria-current]{background:var(--accbg);color:#fff}.swp .note{margin:8px 0 0}#rHist .hr{display:grid;grid-template-columns:7em minmax(0,1fr) 48px;gap:10px;align-items:end;margin:0 0 10px}#rHist .hr button{min-height:48px;padding:0}.hy{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.hy li{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:10px;align-items:center}.hy i{display:block;height:14px;border-radius:4px;background:var(--acc);width:var(--w)}.hy b{font-variant-numeric:tabular-nums}.hyD{margin-top:12px}
 .psG{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:8px 0 24px}.psG .chart{margin:0}.psG .kv{font-size:var(--t2);margin:12px 0}
 .optH{margin:14px 0 2px;font:700 var(--t3)/1.3 var(--fh)}
 .pick{border:0;padding:0;margin:0}.pick legend{padding:0;margin-bottom:6px}.pick>div{display:flex;flex-wrap:wrap;gap:8px}
@@ -128,17 +128,17 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:var(--t1);border-top:1px 
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
 .search{padding:18px 0 0}
 .sbox{position:relative;max-width:640px}
-.sbox input{width:100%}
-#sArea{font:inherit;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:48px;margin:0 0 8px;padding:8px 14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);text-align:start;cursor:pointer}#sArea small{color:var(--mute);font-size:var(--t1)}#sArea b{font-weight:600}#sArea span{color:var(--acc);font-weight:600;font-size:var(--t1)}
-#sResults{position:absolute;inset-inline:0;top:100%;z-index:5;margin:4px 0 0;padding:4px;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);max-height:min(60vh,420px);overflow-y:auto;box-shadow:0 8px 24px rgba(0,0,0,.12)}
-#sResults li{padding:10px 12px;border-radius:var(--r);cursor:pointer;min-height:44px;display:flex;justify-content:space-between;gap:12px;align-items:center}
-#sResults li[aria-selected=true],#sResults li:hover{background:var(--panel)}
-#sResults li small{color:var(--mute);font-size:var(--t1);white-space:nowrap}
-#sResults li.none{cursor:default;color:var(--mute)}
+.sbox input{width:100%}.sB2{margin:16px 0 8px}
+.areaB{font:inherit;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:48px;margin:0 0 8px;padding:8px 14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);text-align:start;cursor:pointer}.areaB small{color:var(--mute);font-size:var(--t1)}.areaB b{font-weight:600}.areaB span{color:var(--acc);font-weight:600;font-size:var(--t1)}
+.sRes{position:absolute;inset-inline:0;top:100%;z-index:5;margin:4px 0 0;padding:4px;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);max-height:min(60vh,420px);overflow-y:auto;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.sRes li{padding:10px 12px;border-radius:var(--r);cursor:pointer;min-height:44px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.sRes li[aria-selected=true],.sRes li:hover{background:var(--panel)}
+.sRes li small{color:var(--mute);font-size:var(--t1);white-space:nowrap}
+.sRes li.none{cursor:default;color:var(--mute)}
 .alink{background:none;border:0;padding:0;font:inherit;color:var(--acc);text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:start}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
 .chips button{font:inherit;font-size:var(--t1);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:8px 14px;min-height:40px;cursor:pointer}
-.chips button:hover{border-color:var(--acc)}
+.heU{display:block;font-weight:400;font-size:var(--t1);color:var(--mute);line-height:1.35;unicode-bidi:isolate}.chips button .heU{text-align:start;direction:ltr}.sRes li .heU{direction:ltr;text-align:start}h3 .heU{font-family:var(--fb);direction:ltr}.chips button{text-align:start}.chips button:hover{border-color:var(--acc)}
 dialog#card{width:min(920px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--ink)}
 dialog#card::backdrop{background:rgba(10,12,24,.55)}
 .cardTop{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;justify-content:space-between;align-items:start;gap:12px;padding:18px 22px 12px;border-bottom:1px solid var(--line)}
@@ -301,7 +301,7 @@ button.primary,.seg button[aria-pressed=true],.lang button[aria-pressed=true]{ba
 @media(max-width:860px){.cards2{grid-template-columns:minmax(0,1fr)}}
 .bar i{background:var(--chart);opacity:.85}
 .how{margin-top:8px;max-width:80ch;font-size:var(--t1)}.how summary{cursor:pointer;color:var(--acc);font-weight:500;min-height:44px;display:list-item;padding:10px 0}.how h3{font-size:var(--t2);margin:14px 0 4px}.how p{margin:0 0 8px}.how ul{margin:0 0 8px;padding-inline-start:20px}
-#hmSearch{margin:24px 0 0}#hmSearch .sbox label{color:#fff;font-size:var(--t2);font-weight:600;margin-bottom:6px}#hmSearch .sbox input{min-height:54px;border-color:transparent;font-size:var(--t2)}#sResults{color:var(--ink)}
+#hmSearch{margin:24px 0 0}#hmSearch .sbox label{color:#fff;font-size:var(--t2);font-weight:600;margin-bottom:6px}#hmSearch .sbox input{min-height:54px;border-color:transparent;font-size:var(--t2)}.sRes{color:var(--ink)}
 @media(max-width:860px){#s-prices .heroArt{display:none}}
 details.fold>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;border-radius:var(--r)}details.fold>summary::-webkit-details-marker{display:none}
 details.fold>summary h2{margin:0}details.fold>summary .note{grid-column:1;margin:0}details.fold>summary::after{content:"";grid-column:2;grid-row:1/span 2;width:12px;height:12px;margin:0 8px;border:solid var(--acc);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-3px,-3px)}details.fold[open]>summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
@@ -354,8 +354,8 @@ body.nodata #s-prices,body.nodata #s-map,body.nodata #s-street{display:none}#dat
 .tip[hidden]{display:none}
 /* ---- bar charts ---- */
 .lc{position:relative;margin-top:4px}
-.lc svg{display:block;width:100%;overflow:visible;direction:ltr;touch-action:pan-y;outline:none}
-.lc svg:focus-visible{outline:3px solid var(--acc);outline-offset:4px;border-radius:6px}
+.lc svg.cv{display:block;width:100%;overflow:visible;direction:ltr;touch-action:pan-y;outline:none}
+.lc svg.cv:focus-visible{outline:3px solid var(--acc);outline-offset:4px;border-radius:6px}
 .lc .ax{fill:var(--mute);font-size:var(--t1);font-family:var(--fb);font-variant-numeric:tabular-nums}
 .lc .el{paint-order:stroke;stroke:var(--chsurf);stroke-width:4px;stroke-linejoin:round;fill:var(--ink);font-size:var(--t1);font-weight:500;font-family:var(--fb)}
 .lc .gr{stroke:var(--line);stroke-width:1px}
@@ -368,6 +368,8 @@ body.nodata #s-prices,body.nodata #s-map,body.nodata #s-street{display:none}#dat
 .lc .tip i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-inline-end:6px}
 .lc .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:var(--t1);margin:0 0 8px}
 .lc .lg:empty{display:none}
+.cht{display:flex;gap:4px;margin:0 0 12px;padding:4px;width:fit-content;max-width:100%;border-radius:var(--r);background:light-dark(#e6e0d2,#232f45)}.cht[hidden]{display:none}.cht button{font:inherit;font-size:var(--t1);display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:6px 9px;border:0;border-radius:7px;background:none;color:var(--ink);cursor:pointer}.cht button[aria-pressed=true]{background:var(--accbg);color:#fff;font-weight:600}.cht span{white-space:nowrap}@media(max-width:400px){.cht{gap:2px}.cht button{min-width:39px;padding:6px 7px}}.cht .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.lc[data-ty=table] summary{display:none}
 .lc .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:6px}
 .lc details{margin-top:6px}
 .lc summary{cursor:pointer;color:var(--acc);font-size:var(--t1);min-height:44px;display:flex;align-items:center;width:fit-content}
@@ -489,9 +491,9 @@ button.primary,button.ghost,.ghostA,.go{font-size:var(--t2);font-weight:600;min-
 <div class="search"><div class="wrap">
   <div class="sbox">
     <label for="q"><span data-t="sLabel">Find a street or building</span></label>
-    <button type="button" id="sArea" aria-haspopup="dialog"><small data-t="sAr">Area</small><b id="sArN"></b><span data-t="sArC">Change</span></button>
+    <button type="button" class="areaB" id="sArea" aria-haspopup="dialog"><small data-t="sAr">Area</small><b id="sArN"></b><span data-t="sArC">Change</span></button>
     <input id="q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sResults" aria-autocomplete="list" data-tp="sPh" placeholder="e.g. Dolev 52, Nachal Gila, דולב">
-    <ul id="sResults" role="listbox" hidden></ul>
+    <ul class="sRes" id="sResults" role="listbox" hidden></ul>
   </div>
 </div></div>
 
@@ -525,7 +527,7 @@ button.primary,button.ghost,.ghostA,.go{font-size:var(--t2);font-weight:600;min-
   </div>
 </div></section>
 <section><div class="wrap two">
-  <div><h2 id="jhWhy" data-t="hmY">Why we made this</h2><p data-t="hmY1"></p></div>
+  <div><h2 id="jhWhy" data-t="hmY">Why we made this</h2><p data-t="abL"></p><p><a href="#about" data-s="about" data-t="abM"></a></p></div>
   <div><h2 id="jhFrom" data-t="hmF">Where the numbers come from</h2><p data-t="hmF1"></p><p><a href="#about" data-s="about" data-t="hmFL">More about the data</a></p></div>
 </div></section>
 </div>
@@ -607,6 +609,12 @@ button.primary,button.ghost,.ghostA,.go{font-size:var(--t2);font-weight:600;min-
 <section id="sales" class="band" data-view="list"><div class="wrap">
 <details class="fold">
   <summary><h2 data-t="salesTitle">Every recorded sale</h2><span class="note" data-t="salesSub"></span></summary>
+  <div class="sbox sB2">
+    <label for="q2"><span data-t="sLabel">Find a street or building</span></label>
+    <button type="button" class="areaB" id="sArea2" aria-haspopup="dialog"><small data-t="sAr">Area</small><b id="sArN2"></b><span data-t="sArC">Change</span></button>
+    <input id="q2" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sResults2" aria-autocomplete="list">
+    <ul class="sRes" id="sResults2" role="listbox" hidden></ul>
+  </div>
   <div class="slF">
     <div><span class="fl" id="fRoomsL" data-t="slRooms">How many rooms?</span><div class="seg" role="group" id="fRoomsB" aria-labelledby="fRoomsL"></div></div>
     <label><span data-t="fStreet">Street</span><select id="fStreet"></select></label>
@@ -653,9 +661,10 @@ button.primary,button.ghost,.ghostA,.go{font-size:var(--t2);font-weight:600;min-
         <label><span data-t="rRooms">Rooms</span><select id="rcRooms" required></select></label>
         <label><span data-t="rcRent">Monthly rent in ₪</span><input id="rcRent" inputmode="numeric" maxlength="6" required></label>
         <label><span data-t="rcCity"></span><input id="rcCity" list="rcCiList" autocomplete="off" maxlength="40" data-tp="rcCiPh"><datalist id="rcCiList"></datalist></label>
-        <label><span data-t="rcStreet">Street (optional)</span><input id="rcStreet" list="rcStList" autocomplete="off" maxlength="40" data-tp="rcStPh" placeholder="Type or pick a street"><datalist id="rcStList"></datalist></label>
+        <label id="rcHoodL" hidden><span data-t="rcHood"></span><input id="rcHood" list="rcHdList" autocomplete="off" maxlength="50" data-tp="rcHdPh"><datalist id="rcHdList"></datalist></label>
+        <label id="rcStL" hidden><span data-t="rcStreet">Street (optional)</span><input id="rcStreet" list="rcStList" autocomplete="off" maxlength="40" data-tp="rcStPh" placeholder="Type or pick a street"><datalist id="rcStList"></datalist></label>
         <label><span data-t="rcNow">Renewing? What you pay now (optional)</span><input id="rcNow" inputmode="numeric" maxlength="6"></label>
-        
+        <label><span data-t="rcC2"></span><input id="rcCity2" list="rcCiList" autocomplete="off" maxlength="40" data-tp="rcC2Ph"></label>
         <div class="full"><button class="primary" type="submit" data-t="rcGo">Compare</button> <span class="note" id="rcSaved" role="status"></span></div>
       </form>
       <div id="rcOut" aria-live="polite"></div>
@@ -667,6 +676,7 @@ button.primary,button.ghost,.ghostA,.go{font-size:var(--t2);font-weight:600;min-
       <div class="seg" role="group" id="rbRooms" data-tl="cbsRoomsLabel"></div>
       <div class="bars" id="rentBars" aria-live="polite"></div>
       <p class="note" id="rbNote" style="margin:12px 0 0"></p>
+      <div class="askR" id="askB"></div>
       <div class="needRep"><h4 style="margin:18px 0 4px" data-t="resT">Residents' rents over time</h4>
       <div id="chRes"></div><p class="note" id="resNone" style="margin:0"></p></div>
     </div>
@@ -693,12 +703,13 @@ button.primary,button.ghost,.ghostA,.go{font-size:var(--t2);font-weight:600;min-
     </div>
   </div>
 </details></div></section>
-<section><div class="wrap">
+<section id="rentAdd"><div class="wrap">
   <div class="why soon"><h3 data-t="soonT"></h3><p id="repClosed" data-t="soonP"></p></div>
   <div class="needAdd"><div class="why"><h3 data-t="whyT"></h3><p data-t="whyP"></p></div>
     <h3 id="jrAdd" style="margin:22px 0 10px" data-t="addTitle">Add what you pay</h3>
+    <button type="button" class="areaB" id="sArea3" style="max-width:640px" aria-haspopup="dialog"><small data-t="sAr">Area</small><b id="sArN3"></b><span data-t="sArC">Change</span></button>
     <form class="report" id="reportForm" novalidate>
-      <label><span data-t="rStreet">Street</span><select id="rStreet" required></select></label>
+      <label><span id="rStL" data-t="rStreet">Street</span><select id="rStreet"></select></label>
       <label><span data-t="rRooms">Rooms</span><select id="rRooms" required></select></label>
       <label><span data-t="rRent">Monthly rent in ₪</span><input id="rRent" inputmode="numeric" autocomplete="off" maxlength="7" required></label>
       <label><span data-t="rSince">Lease started</span><input id="rSince" type="month" required><small class="note" data-t="rSinceH"></small></label>
@@ -765,6 +776,13 @@ button.primary,button.ghost,.ghostA,.go{font-size:var(--t2);font-weight:600;min-
 </div>
 
 <div class="screen" id="s-about" data-screen="about" hidden>
+<section id="abWhy" class="abW"><div class="wrap">
+  <h1 data-t="abT"></h1>
+  <p class="lede" data-t="abL"></p>
+  <p data-t="hmY1"></p>
+  <h2 data-t="abD"></h2>
+  <ul class="abU"><li><a href="#prices" data-s="prices" data-t="ab1"></a><span data-t="ab1s"></span></li><li><a href="#rent" data-s="rent" data-t="ab2"></a><span data-t="ab2s"></span></li><li><a href="#plans" data-s="plans" data-t="ab3"></a><span data-t="ab3s"></span></li></ul>
+</div></section>
 <section id="about" class="band"><div class="wrap two">
   <div>
     <h2 id="jaData" data-t="aboutTitle">About the data</h2>
@@ -840,7 +858,7 @@ whyT:'Sharing your rent helps protect everyone',whyP:'A landlord can ask for a h
 rApt:'Apartment number (kept private)',errApt:'Enter your apartment number.',rcKeep:'This is what I pay now. Add it to the rent figures. My name is not asked for or saved.',rcKept:'Added to the rent figures. Thank you.',
 repClosed:'Adding rents is not open to the public yet. This is a preview, and we are getting it ready.',resN:(n)=>`${n} rent${n==1?'':'s'}`,resT:'Residents\' rents over time',resNone:'This graph appears once 3 rents of this size have been added.',resS:'Residents, by the year the lease started',
 dLoad:'Loading the sales…',dErr:'The sales could not be loaded.',dErrS:'Check your connection and try again. Rent, Neighborhood and the floor plan guide may still work.',dTry:'Try again',
-jLab:'On this page',j:{home:{jhDo:'What\'s here',jhWhy:'Why',jhFrom:'Our numbers'},prices:{trends:'Price graphs',mortgage:'Mortgage calculator',sales:'Every recorded sale','@plans':'Read a floor plan'},plans:{gdC:'Size',gdA:'The plan',gdB:'Symbols',gdD:'Measure',gdE:'Kinds of plans',gdF:'What to ask'},map:{map:'Map',slTitle:'List of sales',mapLayers:'Schools, buses and more'},rent:{rentCheck:'Check your rent',jrTyp:'Typical rent',jrCbs:'Rent over time',jrAdd:'Add what you pay',jrRep:'Rents from residents'},about:{jaData:'About the data',jaMiss:'What is missing'},st:{jsCh:'Price graph',jsAsk:'Check an asking price',jsB:'Buildings',jsRep:'Rent',jsSales:'All sales'},card:{jcEst:'Rough value',jcAsk:'Check an asking price',jcMkt:'On the market now',jcNear:'Nearby',jcAge:'Age and upgrades',jcHist:'Sale history',jcRent:'Rent',jcMore:'More facts'}},
+jLab:'On this page',j:{home:{jhDo:'What\'s here',jhWhy:'Why',jhFrom:'Our numbers'},prices:{trends:'Price graphs',mortgage:'Mortgage calculator',sales:'Every recorded sale','@plans':'Read a floor plan'},plans:{gdC:'Size',gdA:'The plan',gdB:'Symbols',gdD:'Measure',gdE:'Kinds of plans',gdF:'What to ask'},map:{map:'Map',slTitle:'List of sales',mapLayers:'Schools, buses and more'},rent:{rentCheck:'Check your rent',jrTyp:'Typical rent',jrCbs:'Rent over time',jrAdd:'Add what you pay',jrRep:'Rents from residents'},about:{abWhy:'Why',jaData:'About the data',jaMiss:'What is missing'},st:{jsCh:'Price graph',jsAsk:'Check an asking price',jsB:'Buildings',jsRep:'Rent',jsSales:'All sales'},card:{jcEst:'Rough value',jcAsk:'Check an asking price',jcMkt:'On the market now',jcNear:'Nearby',jcAge:'Age and upgrades',jcHist:'Sale history',jcRent:'Rent',jcMore:'More facts'}},
 hmW:'What you can do here',hmPT:'Prices',hmPS:'See what each size of apartment sold for, year by year, and work out a mortgage.',hmMT:'Map',hmMS:'See where apartments sold, when, and for how much.',hmST:'My street',hmSS:'Look up one street and check whether an asking price is in line with it.',hmRT:'Rent',hmRS:'Compare your rent, and add what you pay to help your neighbors.',hmNT:'Neighborhood',hmNS:'Find schools, synagogues, bus stops and playgrounds.',
 hmY:'Why we made this',hmY1:'Buying or renting a home is one of the biggest decisions a family makes, and it is hard to know what others really paid. We put that information in one place, in plain language, so everyone can see it. There are no ads and no agents, and we have nothing to sell.',
 hmF:'Where the numbers come from',hmF1:'Sale prices are the ones reported to the Israel Tax Authority, not asking prices. Rents come from official figures and from residents who share what they pay. For now, sales cover Ramat Beit Shemesh Alef.',hmFL:'More about the data',
@@ -1026,7 +1044,7 @@ whyT:'שיתוף שכר הדירה עוזר להגן על כולם',whyP:'בעל
 rApt:'מספר דירה (נשמר פרטי)',errApt:'הזינו מספר דירה.',rcKeep:'זה מה שאני משלם/ת היום. הוסיפו את זה לנתוני השכירות. השם שלי לא נדרש ולא נשמר.',rcKept:'נוסף לנתוני השכירות. תודה.',
 repClosed:'הוספת שכר דירה עוד לא פתוחה לציבור. זו גרסה מקדימה, ואנחנו מכינים את זה.',resN:(n)=>n==1?'דיווח אחד':`${n} דיווחים`,resT:'שכר הדירה של התושבים לאורך זמן',resNone:'הגרף יופיע אחרי שיתווספו 3 דיווחים בגודל הזה.',resS:'תושבים, לפי שנת תחילת החוזה',
 dLoad:'העסקאות נטענות…',dErr:'לא הצלחנו לטעון את העסקאות.',dErrS:'בדקו את החיבור ונסו שוב. ייתכן שהשכירות, השכונה והמדריך לתוכניות עדיין יעבדו.',dTry:'לנסות שוב',
-jLab:'בעמוד הזה',j:{home:{jhDo:'מה יש כאן',jhWhy:'למה',jhFrom:'המספרים'},prices:{trends:'גרפים של מחירים',mortgage:'מחשבון משכנתא',sales:'כל העסקאות','@plans':'לקרוא תוכנית דירה'},plans:{gdC:'שטח',gdA:'התוכנית',gdB:'סימנים',gdD:'מדידה',gdE:'סוגי תוכניות',gdF:'מה לשאול'},map:{map:'מפה',slTitle:'רשימת עסקאות',mapLayers:'בתי ספר, אוטובוסים ועוד'},rent:{rentCheck:'בדיקת שכר הדירה',jrTyp:'שכירות אופיינית',jrCbs:'השכירות לאורך זמן',jrAdd:'הוספת שכר דירה',jrRep:'דיווחי תושבים'},about:{jaData:'על הנתונים',jaMiss:'מה חסר'},st:{jsCh:'גרף מחירים',jsAsk:'בדיקת מחיר מבוקש',jsB:'בניינים',jsRep:'שכירות',jsSales:'כל העסקאות'},card:{jcEst:'שווי משוער',jcAsk:'בדיקת מחיר מבוקש',jcMkt:'בשוק עכשיו',jcNear:'בסביבה',jcAge:'גיל ושדרוגים',jcHist:'היסטוריית מכירות',jcRent:'שכירות',jcMore:'עוד על הבניין'}},
+jLab:'בעמוד הזה',j:{home:{jhDo:'מה יש כאן',jhWhy:'למה',jhFrom:'המספרים'},prices:{trends:'גרפים של מחירים',mortgage:'מחשבון משכנתא',sales:'כל העסקאות','@plans':'לקרוא תוכנית דירה'},plans:{gdC:'שטח',gdA:'התוכנית',gdB:'סימנים',gdD:'מדידה',gdE:'סוגי תוכניות',gdF:'מה לשאול'},map:{map:'מפה',slTitle:'רשימת עסקאות',mapLayers:'בתי ספר, אוטובוסים ועוד'},rent:{rentCheck:'בדיקת שכר הדירה',jrTyp:'שכירות אופיינית',jrCbs:'השכירות לאורך זמן',jrAdd:'הוספת שכר דירה',jrRep:'דיווחי תושבים'},about:{abWhy:'למה',jaData:'על הנתונים',jaMiss:'מה חסר'},st:{jsCh:'גרף מחירים',jsAsk:'בדיקת מחיר מבוקש',jsB:'בניינים',jsRep:'שכירות',jsSales:'כל העסקאות'},card:{jcEst:'שווי משוער',jcAsk:'בדיקת מחיר מבוקש',jcMkt:'בשוק עכשיו',jcNear:'בסביבה',jcAge:'גיל ושדרוגים',jcHist:'היסטוריית מכירות',jcRent:'שכירות',jcMore:'עוד על הבניין'}},
 hmW:'מה אפשר לעשות כאן',hmPT:'מחירים',hmPS:'בכמה נמכרה דירה בכל גודל, שנה אחר שנה, וחישוב משכנתא.',hmMT:'מפה',hmMS:'איפה נמכרו דירות, מתי ובכמה.',hmST:'הרחוב שלי',hmSS:'לבדוק רחוב אחד, ולראות אם מחיר מבוקש מתאים לו.',hmRT:'שכירות',hmRS:'להשוות את שכר הדירה שלכם, ולהוסיף כמה אתם משלמים כדי לעזור לשכנים.',hmNT:'השכונה',hmNS:'בתי ספר, בתי כנסת, תחנות אוטובוס וגני שעשועים.',
 hmY:'למה הקמנו את האתר',hmY1:'קנייה או שכירות של בית היא מההחלטות הגדולות של כל משפחה, וקשה לדעת כמה אחרים באמת שילמו. אספנו את המידע למקום אחד, בשפה פשוטה, כדי שכולם יוכלו לראות אותו. אין כאן פרסומות ואין מתווכים, ואין לנו מה למכור.',
 hmF:'מאיפה המספרים',hmF1:'מחירי המכירה הם המחירים שדווחו לרשות המסים, לא מחירים מבוקשים. נתוני השכירות מגיעים ממקורות רשמיים ומתושבים שמשתפים כמה הם משלמים. כרגע העסקאות הן מרמת בית שמש א.',hmFL:'עוד על הנתונים',
@@ -1178,7 +1196,7 @@ tipLab:'מה זה אומר?',
 tipPsm:'מחיר למ"ר = מחיר המכירה חלקי גודל הדירה. דירה גדולה עולה יותר רק כי היא גדולה, וכך אפשר להשוות בהגינות בין דירה קטנה לגדולה. לדוגמה: 2,400,000 ₪ לדירה של 100 מ"ר = 24,000 ₪ למ"ר.',
 types:(t)=>TYPES_HE[t]||t,floor:(f)=>f.replace(/ו/g,'+').replace(/,/g,'+').replace('Ground','קרקע').replace('Basement','מרתף').replace('Unknown','לא ידוע')}
 };
-let dataSt='load',lang='en', S=[], shown=20, RST={n:0,by:[],rooms:[],st:[],y:[],det:[]}, repState='loading', curStreet='', B={}, facts=[], factState='loading', curB='';
+let dataSt='load',lang='en', S=[], shown=20, RST={n:0,by:[],rooms:[],st:[],y:[],det:[],ci:[]}, repState='loading', curStreet='', B={}, facts=[], factState='loading', curB='';
 // ---- wording added in the redesign (overrides the lists above) ----
 Object.assign(T.en,{hmH:'Know what homes really cost, before you decide',hmL2:'Real recorded prices, in plain language. Free, with no ads and no agents.',hmQ:'What are you looking for?',hmBuy:'I want to buy',hmRent:'I want to rent',hmBuyS:'See what apartments really sold for',
 hmBuyN:p=>`A typical 4-room apartment sold for ${p} this year`,hmRentN:p=>`A typical 4-room apartment rents for ${p} a month`,sLabelHm:'Or look up a street or building',hmCover:'For now we cover Ramat Beit Shemesh Alef only. More areas will follow.',hmMore:'More ways to look',
@@ -1283,7 +1301,7 @@ about1:'מחירי המכירה מגיעים משתי רשימות ממשלתי�
 about2:'כל מכירה של דירה מסומנת כיד שנייה, מהקבלן או מחיר למשתכן. רשומת המכירה עצמה לא אומרת זאת, ולכן אנחנו מסיקים. מכירה ראשונה היא מכירה בשנים שבהן הבניין היה חדש, בלי מכירה קודמת של אותה דירה. היא נחשבת מחיר למשתכן כשהמגרש מופיע ברשימת משרד הבינוי והשיכון והמחיר קרוב למחיר שנקבע לו (עד 30% מעליו, כי מרפסת ומחסן מוסיפים למחיר). ייתכנו טעויות, והמילה "כנראה" מסמנת את הפחות ודאיות. עסקאות בחלקים, חנויות, קרקעות ומחירים חריגים מוצגים אך לא נכללים במחירים האופייניים.',
 about3:'עסקאות שאחרי ספטמבר 2026, ורוב העסקאות מהשבועות שלפני כן. כתובת או קומה לחלק מהעסקאות. כשהבית המדויק לא ידוע אנחנו מציגים טווח מספרים או את הרחוב הקרוב, שיכול להיות שגוי בפינות. שמות הרחובות באנגלית הם תעתיק משוער. גבולות השכונות נקבעו לפי האזורים הסטטיסטיים הרשמיים, ולכן רחוב ליד גבול עשוי להופיע בשכונה הסמוכה.',srcLink:'למקור, גרסאות לעם',pkSrc:'למקור, גרסאות לעם'});
 Object.assign(TYPES_HE,{'Residential (unspecified)':'מגורים','Cottage (terraced)':"קוטג' טורי",Penthouse:'דירת גג',Storage:'מחסן',Office:'משרד',Industrial:'תעשייה',Land:'קרקע','Whole building':'בניין שלם',Parking:'חניה','Shops and offices':'מסחר ומשרדים','Public building':'מבנה ציבור',Workshop:'מלאכה','Shops and homes':'מסחר ומגורים','Land swap with builder':'עסקת קומבינציה','Assisted living':'דיור מוגן',Option:'אופציה',Other:'אחר'});
-Object.assign(T.en,{bTag:'Israel open home prices',hmPick:'Choose your city',hmCover:'Sale prices from all over Israel.',plFindC:'City or neighborhood',plPh:'e.g. Ramot, Haifa, גילה',plBig:'Biggest cities',plCities:'Cities and towns',plHoodsQ:'Neighborhoods',plHoodsIn:c=>`Neighborhoods in ${c}`,plNoHit:'Nothing by that name. Try another spelling, or Hebrew.',plNs:n=>`${nf(n)} sales`,plM4:p=>`4 rooms: about ${p}`,
+Object.assign(T.en,{bTag:'Israel open home prices',hmPick:'Choose your city',hmCover:'Sale prices from all over Israel.',plFindC:'City or neighborhood',plPh:'e.g. Ramot, Haifa, גילה',plBig:'Biggest cities',plCities:'Cities and towns',plHoodsQ:'Neighborhoods',plHoodsIn:c=>`Neighborhoods in ${c}`,plNoHit:'Nothing by that name. Try another spelling, or Hebrew.',plNs:n=>`${nf(n)} sales since 2015`,plM4:p=>`4 rooms: about ${p}`,
 cmT:c=>`Compare neighborhoods in ${c}`,cmP:'Typical price of a second-hand 4-room apartment since January 2025, from cheapest to priciest. Areas with fewer than 8 such sales are left out.',cmMore:n=>`Show all ${n}`,cmLess:()=>'Show fewer',
 ilRent:'We do not have rents for this city yet. For now, rents cover Beit Shemesh only. Sale prices are here.',ilHood:'We do not have schools and nearby places for this city yet. Sale prices are here.',ilGo:'See sale prices',
 hmF1:'Sale prices are the ones reported to the government, not asking prices. They cover all of Israel from 2015 to 2026, and Beit Shemesh from 1998. Rents are official averages from the Central Bureau of Statistics: for 17 big cities, and by district for other towns.',
@@ -1291,7 +1309,7 @@ k2il:'The first time this apartment was sold, new from the kablan (the builder).
 about1:'Sale prices come from two government lists: the one reported to the Israel Tax Authority, and the sales list on GovMap, the government map site. We take both from Girsaot LaAm (over.org.il), an open archive of public records, and match them sale by sale. GovMap gives the address, floor and neighborhood. The Tax Authority list gives the year the building was built, and sales GovMap does not have. Beit Shemesh goes back to 1998 and the rest of Israel to 2015. The latest sales are from autumn 2026. Mechir LaMishtaken projects in Beit Shemesh are from the Housing Ministry on data.gov.il.',
 about2:'Each home sale is marked second-hand or first sale from the kablan. The sale record itself does not say this, so we work it out. A first sale is one in the years a building was new, with no earlier sale of that apartment. In Beit Shemesh we also mark Mechir LaMishtaken, when the Housing Ministry lists the lot in the program and the price is close to the price set for it. Elsewhere those sales are not marked yet, so they can pull down the price of new homes. Some labels may be wrong, and "likely" marks the less certain ones. Part-share sales, shops, land and unusual prices are listed but left out of the typical prices.',
 about3:'Sales in the last few weeks, which take time to be reported. An address or floor for some sales. Where the exact house is not known we show a range of numbers, or the nearest street, which can be wrong at a corner. A small number of sales whose town is not recorded. Rents for single neighborhoods and small towns. Schools and nearby places outside Beit Shemesh. Neighborhood names and borders are the ones GovMap uses, and the English names of streets and neighborhoods are approximate spellings.'});
-Object.assign(T.he,{bTag:'מחירי דירות פתוחים בישראל',hmPick:'בחירת עיר',hmCover:'מחירי מכירה מכל הארץ.',plFindC:'עיר או שכונה',plPh:'למשל רמות, חיפה, גילה',plBig:'הערים הגדולות',plCities:'ערים ויישובים',plHoodsQ:'שכונות',plHoodsIn:c=>`שכונות ב${c}`,plNoHit:'לא מצאנו שם כזה. נסו כתיב אחר.',plNs:n=>`${nf(n)} עסקאות`,plM4:p=>`4 חדרים: בערך ${p}`,
+Object.assign(T.he,{bTag:'מחירי דירות פתוחים בישראל',hmPick:'בחירת עיר',hmCover:'מחירי מכירה מכל הארץ.',plFindC:'עיר או שכונה',plPh:'למשל רמות, חיפה, גילה',plBig:'הערים הגדולות',plCities:'ערים ויישובים',plHoodsQ:'שכונות',plHoodsIn:c=>`שכונות ב${c}`,plNoHit:'לא מצאנו שם כזה. נסו כתיב אחר.',plNs:n=>`${nf(n)} עסקאות מאז 2015`,plM4:p=>`4 חדרים: בערך ${p}`,
 cmT:c=>`השוואת שכונות ב${c}`,cmP:'המחיר האופייני של דירת 4 חדרים יד שנייה מאז ינואר 2025, מהזול ליקר. אזורים עם פחות מ-8 עסקאות כאלה לא מוצגים.',cmMore:n=>`הצגת כל ה-${n}`,cmLess:()=>'הצגת פחות',
 ilRent:'עדיין אין לנו נתוני שכירות לעיר הזאת. כרגע נתוני השכירות הם מבית שמש בלבד. מחירי המכירה נמצאים כאן.',ilHood:'עדיין אין לנו בתי ספר ומקומות קרובים לעיר הזאת. מחירי המכירה נמצאים כאן.',ilGo:'למחירי המכירה',
 hmF1:'מחירי המכירה הם המחירים שדווחו לממשלה, לא מחירים מבוקשים. הם מכסים את כל הארץ מ-2015 עד 2026, ואת בית שמש מ-1998. נתוני השכירות הם ממוצעים רשמיים של הלשכה המרכזית לסטטיסטיקה: ל-17 ערים גדולות, ולפי מחוז ליישובים אחרים.',
@@ -1321,6 +1339,28 @@ Object.assign(T.he,{rcAll:'כל הארץ',rcAv:(n,k,q)=>`ממוצע: ${n}, ${k},
 rlT:n=>`שכר דירה ממוצע: ${n}`,rlHm:(n,k)=>`שכר דירה ממוצע: ${n}, ${k}`,rlNo:c=>`אין נתון רשמי ל${c} לבדה.`,rlYr:p=>p==0?'בערך כמו שנה קודם':`${Math.abs(p)}% ${p>0?'יותר':'פחות'} משנה קודם`,rlSrc:q=>`לחודש. הלשכה המרכזית לסטטיסטיקה, ${q}.`,rlHow:'לפי סקר של שכר דירה שאנשים באמת משלמים, לא מחירים מבוקשים.'});
 Object.assign(T.en,{sAr:'Area',sArC:'Change',sPhI:'Street name, English or Hebrew',sNoneA:a=>`No street or building by that name in ${a}. If it is somewhere else, change the area above.`});
 Object.assign(T.he,{sAr:'אזור',sArC:'החלפה',sPhI:'שם רחוב, בעברית או באנגלית',sNoneA:a=>`לא מצאנו רחוב או בניין בשם הזה ב${a}. אם הוא במקום אחר, החליפו את האזור למעלה.`});
+Object.assign(T.en,{abT:'What is Bayit Shakuf?',abL:'Bayit Shakuf means "transparent home". Our goal is to bring transparency to the housing market in Israel, so that people can make educated decisions.',abD:'What you can do here',abM:'About Bayit Shakuf',ab1:'See what homes really sold for',ab1s:'The prices people paid, not the prices sellers ask for.',ab2:'Check your rent',ab2s:'Compare what you pay with official averages.',ab3:'Learn to read a floor plan',ab3s:'What the size, the symbols and the small print mean.'});
+Object.assign(T.he,{abT:'מה זה בית שקוף?',abL:'המטרה שלנו היא להביא שקיפות לשוק הדיור בישראל, כדי שאנשים יוכלו לקבל החלטות מתוך ידע.',abD:'מה אפשר לעשות כאן',abM:'על בית שקוף',ab1:'לראות בכמה דירות באמת נמכרו',ab1s:'המחירים ששולמו בפועל, לא המחירים שהמוכרים מבקשים.',ab2:'לבדוק את שכר הדירה',ab2s:'להשוות את מה שאתם משלמים לממוצעים הרשמיים.',ab3:'ללמוד לקרוא תוכנית דירה',ab3s:'מה אומרים השטח, הסימנים והאותיות הקטנות.'});
+Object.assign(T.en,{chtL:'Chart type',cht:{bar:'Bars',line:'Line',area:'Area',dots:'Dots',side:'Rows',table:'Table'}});
+Object.assign(T.he,{chtL:'סוג התרשים',cht:{bar:'עמודות',line:'קו',area:'שטח',dots:'נקודות',side:'לרוחב',table:'טבלה'}});
+Object.assign(T.en,{askT:'Do these numbers look wrong to you?',askP:'This is what the official survey says people pay. If you really pay a lot more, it does not show here. Add your rent, so that people can see what homes really cost.',askB:'Add what I pay',askNo:'Adding rents is not open to everyone yet. This is still a preview.',
+rcHood:'Neighborhood (optional)',rcHdPh:'Type or pick a neighborhood',rcHdUnk:(h,c)=>`We could not find "${h}" in ${c}. Try part of the name, or try it in Hebrew.`,
+rcC2:'Compare with another city (optional)',rcC2Ph:'Where else would you live?',c2T:c=>`The same size in ${c}`,c2Unk:c=>`We could not find "${c}". Check the spelling, or try it in Hebrew.`,c2No:c=>`There is no official average for this size in ${c}.`,
+c2Av:(n,k)=>`Average in ${n}, ${k}`,c2You:d=>d?`you pay ${money(Math.abs(d))} ${d>0?'more':'less'}`:'the same as you pay',c2Same:'The official averages do not separate these two places, so we cannot compare them.',
+c2Gap:(n,a,d,p,x)=>`The average in ${n} is ${a}. ${p?`So homes this size rent for ${d} a month ${x>0?'more':'less'} there (${p}%).`:'That is about the same.'}`,
+c2Like:(v,n)=>`A home like yours might rent for about ${v} in ${n}.`,c2Rough:'This is a rough guess from the two averages.',c2Need:'Add your own city above to see how the two places compare.',
+rcShr:(n,k,c)=>`Shared by residents in ${n}, ${k} (${c} rents)`,rcShNo:n=>`Not enough people in ${n} have shared their rent yet. We show a figure once 3 people have.`,rlSh:c=>`Shared by residents in ${c}`,
+rStOpt:'Street (optional)',rStNo:'Not listed, or skip',rvS1c:(r,s)=>`Never your report on its own. Once at least 3 people have shared a rent for a home this size in the same area, everyone sees one line for the group, like this example:`,rvExC:(r,s)=>`${s}: typical rent ₪5,600, from 4 rents`,
+rcAdd:'Add this rent, so others can see it'});
+Object.assign(T.he,{askT:'המספרים האלה נראים לכם לא נכונים?',askP:'זה מה שאנשים משלמים לפי הסקר הרשמי. אם אתם משלמים הרבה יותר, זה לא מופיע כאן. הוסיפו את שכר הדירה שלכם, כדי שאנשים יראו כמה דירות באמת עולות.',askB:'להוסיף כמה אני משלם',askNo:'הוספת שכר דירה עדיין לא פתוחה לכולם. זו עדיין גרסת ניסיון.',
+rcHood:'שכונה (לא חובה)',rcHdPh:'הקלידו או בחרו שכונה',rcHdUnk:(h,c)=>`לא מצאנו את "${h}" ב${c}. נסו חלק מהשם.`,
+rcC2:'השוואה לעיר אחרת (לא חובה)',rcC2Ph:'איפה עוד הייתם גרים?',c2T:c=>`אותו גודל ב${c}`,c2Unk:c=>`לא מצאנו את "${c}". בדקו את האיות.`,c2No:c=>`אין ממוצע רשמי לגודל הזה ב${c}.`,
+c2Av:(n,k)=>`ממוצע: ${n}, ${k}`,c2You:d=>d?`אתם משלמים ${money(Math.abs(d))} ${d>0?'יותר':'פחות'}`:'כמו שאתם משלמים',c2Same:'הממוצעים הרשמיים לא מפרידים בין שני המקומות, ולכן אי אפשר להשוות ביניהם.',
+c2Gap:(n,a,d,p,x)=>`הממוצע באזור שלכם (${n}) הוא ${a}. ${p?`כלומר, שם שוכרים דירה בגודל הזה ב-${d} ${x>0?'יותר':'פחות'} לחודש (${p}%).`:'זה בערך אותו דבר.'}`,
+c2Like:(v,n)=>`דירה כמו שלכם עשויה לעלות בערך ${v} לחודש ב${n}.`,c2Rough:'זו הערכה גסה לפי שני הממוצעים.',c2Need:'הוסיפו למעלה את העיר שלכם כדי להשוות בין שני המקומות.',
+rcShr:(n,k,c)=>`שיתפו תושבים: ${n}, ${k} (${c} דיווחים)`,rcShNo:n=>`עוד לא מספיק אנשים ב${n} שיתפו את שכר הדירה. מציגים נתון אחרי 3 אנשים.`,rlSh:c=>`שיתפו תושבים ב${c}`,
+rStOpt:'רחוב (לא חובה)',rStNo:'לא ברשימה, או לדלג',rvS1c:(r,s)=>`אף פעם לא את הדיווח שלכם לבדו. אחרי שלפחות 3 אנשים ישתפו שכר דירה של דירה בגודל הזה באותו אזור, כולם יראו שורה אחת לכל הקבוצה, כמו בדוגמה הזאת:`,rvExC:(r,s)=>`${s}: שכר דירה אופייני 5,600 ₪, לפי 4 דיווחים`,
+rcAdd:'להוסיף את שכר הדירה הזה, כדי שאחרים יראו'});
 const PLACES=[
   {id:'beit-shemesh',en:'Beit Shemesh',he:'בית שמש',hoods:[
     {id:"alef",en:"RBS Alef",he:"רמת בית שמש א",data:true},
@@ -1337,7 +1377,7 @@ const PLACES=[
 ];
 let plC='beit-shemesh',plH='alef';
 let plWant=null;try{const v=(localStorage.getItem('place')||'').split('/'),c=PLACES.find(x=>x.id==v[0]);if(c&&c.hoods.some(x=>x.id==v[1])){plC=v[0];plH=v[1]}else if(/^\d+$/.test(v[0]))plWant=v}catch(e){}
-// il: a place from the nationwide files (places.json lists them). These have sales and a map, and no rents, schools or nearby places yet.
+// il: a place from the nationwide files (places.json lists them). These have sales, a map and shared rents, and no schools or nearby places yet.
 const isIL=()=>!!plCity().il;
 const plCity=()=>PLACES.find(c=>c.id==plC)||PLACES[0],plHood=()=>plCity().hoods.find(x=>x.id==plH)||plCity().hoods[0];
 // words written for RBS Alef read as the chosen neighborhood, except official Alef-only figures (T_ALEF)
@@ -1354,6 +1394,8 @@ const ils=n=>'₪'+(n>=1e6?(n/1e6).toFixed(2).replace(/0$/,'')+'M':nf(n));
 const ilsHe=n=>n>=1e6?(n/1e6).toFixed(2).replace(/0$/,'')+' מ\' ₪':nf(n)+' ₪';
 const money=n=>n==null?'':(lang=='he'?ilsHe(n):ils(n));
 const street=s=>lang=='he'?s:(STREETS[s]||s);
+// in English, the Hebrew name goes under the street name: it is what the signs say
+const heU=(s,x='')=>lang!='he'&&street(s)!=s?`<small class="heU" lang="he" dir="rtl">${esc(s+x)}</small>`:'';
 const addr=a=>{if(!a)return '';if(lang=='he')return a;const i=a.lastIndexOf(' ');return street(a.slice(0,i))+' '+a.slice(i+1)};
 const med=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:Math.round((s[m-1]+s[m])/2)};
 const fmtDate=d=>new Date(d+'T12:00').toLocaleDateString(t('scLoc'),{day:'numeric',month:'short',year:'numeric'});
@@ -1390,8 +1432,8 @@ function setText(){
 }
 let pxM=0,pxK='4';
 function ilRents(){const el=$('ilRents');if(!el||!isIL())return;const c=plCity(),r=rentRef(c),K=['1-2','2.5-3','3.5-4','4.5+'].filter(k=>r.d[k]);
-  el.innerHTML=`<h3>${esc(t('rlT')(r.n[lang]))}</h3>${r.lv=='city'?'':`<p>${esc(t('rlNo')(c[lang]))}</p>`}<ul class="rl">${K.map(k=>{const [v,,a]=r.d[k],p=a?Math.round((v/a-1)*100):null;return `<li><span>${esc(t('cbsRoomNames')[k])}</span><b>${esc(money(v))}</b><small>${esc(p==null?'':t('rlYr')(p))}</small></li>`}).join('')}</ul><p class="note" style="margin:12px 0 0">${esc(t('rlSrc')(t('cbsPeriod')(CBS_P[CBS_P.length-1])))} ${esc(t('rlHow'))} <a href="https://www.cbs.gov.il/he/publications/Madad/DocLib/2026/price11a/a4_9_e.xlsx">${esc(t('cbsLink'))}</a></p>`}
-function homeFigs(){ilRents();
+  el.innerHTML=`<h3>${esc(t('rlT')(r.n[lang]))}</h3>${r.lv=='city'?'':`<p>${esc(t('rlNo')(c[lang]))}</p>`}<ul class="rl">${K.map(k=>{const [v,,a]=r.d[k],p=a?Math.round((v/a-1)*100):null;return `<li><span>${esc(t('cbsRoomNames')[k])}</span><b>${esc(money(v))}</b><small>${esc(p==null?'':t('rlYr')(p))}</small></li>`}).join('')}</ul><p class="note" style="margin:12px 0 0">${esc(t('rlSrc')(t('cbsPeriod')(CBS_P[CBS_P.length-1])))} ${esc(t('rlHow'))} <a href="https://www.cbs.gov.il/he/publications/Madad/DocLib/2026/price11a/a4_9_e.xlsx">${esc(t('cbsLink'))}</a></p>${(X=>X.length?`<h4 style="margin:16px 0 0">${esc(t('rlSh')(c[lang]))}</h4><ul class="rl">${X.map(g=>`<li><span>${esc(t('cbsRoomNames')[g.k])}</span><b>${esc(money(g.med))}</b><small>${esc(t('resN')(g.n))}</small></li>`).join('')}</ul>`:'')(RST.ci.filter(g=>g.c==c.id&&!g.h))}<div class="askR">${askHTML()}</div>`}
+function homeFigs(){ilRents();$('askB').innerHTML=askHTML();$('rStL').textContent=t(isIL()?'rStOpt':'rStreet');
   cityCmp();
   const seg=(id,l,o,c)=>{$(id).setAttribute('aria-label',l);$(id).innerHTML=o.map(([v,x])=>`<button type="button" data-v="${v}" aria-pressed="${v==c}">${esc(x)}</button>`).join('')};
   seg('pxM',t('pxMl'),t('pxM').map((x,i)=>[i,x]),pxM);seg('pxRm',t('trendRooms'),['3','4','5'].map(k=>[k,t('trSz')(k)]),pxK);
@@ -1435,24 +1477,43 @@ function hero(){
 // ---- check your rent: compares one rent with the official figures and residents' reports, as neutral differences ----
 let rcLast=null,rcCs=null;
 // the city box is the visitor's own, not the place chosen at the top; names come from places.json
-const rcCities=()=>rcCs||(rcCs=fetch('places.json').then(r=>r.json()).then(d=>{const L=d.cities.map(c=>({id:String(c[0]),en:c[1],he:c[2],di:c[5]}));rcList(L);return L}).catch(()=>{rcCs=null;return []}));
+const rcCities=()=>rcCs||(rcCs=fetch('places.json').then(r=>r.json()).then(d=>{const L=d.cities.map(c=>({id:String(c[0]),en:c[1],he:c[2],di:c[5],hoods:c[4].map(h=>({id:h[0],en:h[1],he:h[2]}))}));rcList(L);return L}).catch(()=>{rcCs=null;return []}));
 const rcList=L=>{$('rcCiList').innerHTML=L.map(c=>`<option value="${esc(c[lang])}">`).join('')};
 $('rcCity').addEventListener('focus',()=>rcCities().then(rcList));
 function rcFind(v,L){const n=x=>String(x||'').toLowerCase().replace(/[\s'"\-–.,()׳״]/g,''),q=n(v);if(q.length<2)return null;
   if(/^(rbs|ramatb(ei|e)tshemesh|b(ei|e)tshemesh|רמתביתשמש|רמבש|ביתשמש)/.test(q))return {id:'beit-shemesh',en:'Beit Shemesh',he:'בית שמש',alef:/(alef|aleph|שמשא|רמבשא)$/.test(q)};
   return L.find(c=>n(c.en)==q||n(c.he)==q)||(q.length>2&&L.find(c=>n(c.en).startsWith(q)||n(c.he).startsWith(q)))||null}
+const rcNorm=x=>String(x||'').toLowerCase().replace(/[\s'"\-–.,()׳״]/g,'');
+async function rcSide(){const v=$('rcCity').value.trim(),c=v?rcFind(v,[])||rcFind(v,await rcCities()):null,bs=c?.id=='beit-shemesh',H=!bs&&c?.hoods?.length>1?c.hoods:[];
+  $('rcStL').hidden=!bs;$('rcHoodL').hidden=!H.length;$('rcHdList').innerHTML=H.map(h=>`<option value="${esc(h[lang])}">`).join('')}
+$('rcCity').addEventListener('input',rcSide);$('rcCity').addEventListener('change',rcSide);
 async function rcRun(){
   const rooms=$('rcRooms').value,rent=parseInt($('rcRent').value.replace(/\D/g,''),10),now=parseInt(($('rcNow').value||'').replace(/\D/g,''),10);
   if(!rooms||!(rent>=500&&rent<=50000)){rcLast=null;$('rcOut').innerHTML=`<p class="msg">${esc(t('rcNeed'))}</p>`;return}
   const stTxt=$('rcStreet').value.trim();
   const ciTxt=$('rcCity').value.trim(),city=ciTxt?rcFind(ciTxt,[])||rcFind(ciTxt,await rcCities()):null,bs=city?.id=='beit-shemesh',st=bs?stKey(stTxt,city.alef):'';
-  rcLast={rooms,rent,ciTxt,city,bs,alef:bs&&(st?BSST.alef.includes(st):!!city.alef),st,stTxt,now:now>=500&&now<=50000?now:0};rcDraw();
+  await rcSide();const hq=rcNorm($('rcHood').value),H=!bs&&city?.hoods||[],hood=hq&&(H.find(h=>rcNorm(h.en)==hq||rcNorm(h.he)==hq)||(hq.length>2&&H.find(h=>rcNorm(h.en).includes(hq)||rcNorm(h.he).includes(hq))))||null;
+  const c2T=$('rcCity2').value.trim(),c2=c2T?rcFind(c2T,[])||rcFind(c2T,await rcCities()):null;
+  rcLast={hood,hoodT:H.length>1?$('rcHood').value.trim():'',c2T,c2,rooms,rent,ciTxt,city,bs,alef:bs&&(st?BSST.alef.includes(st):!!city.alef),st,stTxt,now:now>=500&&now<=50000?now:0};rcDraw();
 }
 // a typed street: exact name in either language first, then the one street whose name contains what was typed
 function stKey(v,al){const n=x=>String(x||'').toLowerCase().replace(/[\s'"\-–.]/g,''),q=n(v);if(!q)return '';
   const ks=Object.keys(STREETS),ex=ks.find(k=>n(k)==q||n(STREETS[k])==q);if(ex)return ex;
   const part=ks.filter(k=>n(k).includes(q)||n(STREETS[k]).includes(q));if(part.length==1)return part[0];const here=part.filter(k=>BSST.alef.includes(k));return here.length==1&&(al||!part.some(k=>!here.includes(k)&&n(STREETS[k])==q))?here[0]:''}
 function rcDiff(you,ref){const d=Math.round((you/ref-1)*100),a=money(Math.abs(Math.round((you-ref)/10)*10));return Math.abs(d)<5?t('rcSame'):d>0?t('rcHi')(d,a):t('rcLo')(-d,a)}
+// the same size somewhere else: the official averages side by side, and what this rent would be if it moved the same way
+function rcCmp(o){if(!o.c2)return `<div class="rcCmp"><p>${esc(t('c2Unk')(o.c2T))}</p></div>`;
+  const k=rBucket(o.rooms),A=rentRef(o.city),B2=rentRef(o.c2),a=A.d[k]?.[0],b=B2.d[k]?.[0],nm=o.c2[lang],sz=t('cbsRoomNames')[k],L=[`<h4>${esc(t('c2T')(nm))}</h4>`];
+  if(!b)return `<div class="rcCmp">${L[0]}<p>${esc(t('c2No')(nm))}</p></div>`;
+  L.push(`<div class="rcRows"><div><span>${esc(t('c2Av')(B2.n[lang],sz))}</span><b>${esc(money(b))}</b><span class="pill">${esc(t('c2You')(Math.round((o.rent-b)/10)*10))}</span></div></div>`);
+  if(B2.lv=='dist')L.push(`<p class="note">${esc(t('rlNo')(nm))}</p>`);
+  if(o.city&&a){if(A.d==B2.d)L.push(`<p>${esc(t('c2Same'))}</p>`);
+    else{const d=b-a,p=Math.round((b/a-1)*100);L.push(`<p>${esc(t('c2Gap')(A.n[lang],money(a),money(Math.abs(d)),Math.abs(p),d))}</p>`);
+      if(p)L.push(`<p><b>${esc(t('c2Like')(money(r50(o.rent*b/a)),nm))}</b> <span class="note">${esc(t('c2Rough'))}</span></p>`)}}
+  else if(!o.city)L.push(`<p class="note">${esc(t('c2Need'))}</p>`);
+  return `<div class="rcCmp">${L.join('')}</div>`}
+const askHTML=()=>`<h4>${esc(t('askT'))}</h4><p>${esc(t('askP'))}</p><button type="button" class="primary" data-askr>${esc(t('askB'))}</button><p class="note noAdd">${esc(t('askNo'))}</p>`;
+document.addEventListener('click',e=>{if(!e.target.closest('[data-askr]'))return;$('sArea3').scrollIntoView({block:'center'});$('rStreet').focus({preventScroll:true})});
 function rcQ(k){const [y,m]=k.split('-');return t('rqQ')(y,Math.ceil(+m/3))}
 function rcDraw(){
   const o=rcLast,out=$('rcOut');if(!out)return;if(!o){if(!out.querySelector('.msg'))out.innerHTML='';return}
@@ -1472,13 +1533,18 @@ function rcDraw(){
   else if(!same.med)L.push(`<p class="note">${esc(t('rcFewRep')(same.n,o.rooms))}</p>`);
   if(o.st&&repState=='ok')L.push(RST.st.some(g=>g.s==o.st)?`<p class="note" style="margin-bottom:0">${esc(t('rcStRep')(street(o.st)))}</p>${grpHTML(o.st,1)}`:`<p class="note">${esc(t('rcStNone')(street(o.st)))}</p>`);
   else if(o.bs&&o.stTxt&&!o.st)L.push(`<p class="note">${esc(t('rcStUnk')(o.stTxt))}</p>`);
+  if(!o.bs&&o.city&&repState=='ok'){const g=h=>RST.ci.find(g=>g.c==o.city.id&&g.h==h&&g.k==rBucket(o.rooms)),nm=o.hood?o.hood[lang]:o.city[lang],x=o.hood?g(o.hood.id):null,y=g('');
+    if(x||y)L.push('<div class="rcRows">'+[[x,nm],[y,o.city[lang]]].filter(a=>a[0]).map(([v,n])=>`<div><span>${esc(t('rcShr')(n,t('cbsRoomNames')[v.k],v.n))}</span><b>${esc(money(v.med))}</b><span class="pill">${esc(rcDiff(o.rent,v.med))}</span></div>`).join('')+'</div>');
+    if(!x&&(o.hood||!y))L.push(`<p>${esc(t('rcShNo')(nm))}</p>`)}
+  if(o.hoodT&&!o.hood)L.push(`<p class="note">${esc(t('rcHdUnk')(o.hoodT,o.city[lang]))}</p>`);
+  if(o.c2T)L.push(rcCmp(o));
   if(o.now){const inc=Math.round((o.rent/o.now-1)*1000)/10,R=[`<p><b>${esc(t('rcInc')(money(o.now),money(o.rent),inc))}</b></p>`];
     const ya=String(+nq[0].slice(0,4)-1)+nq[0].slice(4),pq=RENTQ.find(q=>q[0]==ya);
     if(pq&&o.alef)R.push(`<p>${esc(t('rcNadYr')(money(pq[1]),rcQ(pq[0]),money(nq[1]),rcQ(nq[0]),Math.round((nq[1]/pq[1]-1)*1000)/10))}</p>`);
     const ck=bk||'all',d=CBS[ck],n=CBS_P.length-1,pi=CBS_P.findIndex(p=>p[0]==CBS_P[n][0]-1&&p[1]==CBS_P[n][1]);
     if(pi>=0&&o.bs)R.push(`<p>${esc(t('rcCbsYr')(t('cbsRoomNames')[ck],money(d[pi][0]),t('cbsPeriod')(CBS_P[pi]),money(d[n][0]),t('cbsPeriod')(CBS_P[n]),Math.round((d[n][0]/d[pi][0]-1)*1000)/10))}</p>`);
     L.push(`<div class="rcRenew">${R.join('')}</div>`)}
-  L.push(`<p class="note">${esc(t('rcCaveat'))}</p>`,o.bs?`<button type="button" class="linkb" id="rcAdd">${esc(t('rcAdd'))}</button>`:'');
+  L.push(`<p class="note">${esc(t('rcCaveat'))}</p>`,(o.city||o.bs)?`<button type="button" class="linkb" id="rcAdd">${esc(t('rcAdd'))}</button>`:'');
   out.innerHTML=L.join('');
 }
 // ---- typical rent by size: residents' reports (live), nadlan.gov.il (RBS Alef), CBS (Beit Shemesh, Israel) ----
@@ -1514,7 +1580,7 @@ function opts(el,list,keep){const v=el.value;el.innerHTML=list.map(([val,lab])=>
 function controls(){
   const streets=[...new Set(S.map(r=>r[2]).filter(Boolean))].sort((a,b)=>street(a).localeCompare(street(b),lang));
   opts($('fRooms'),[['',t('all')],['2','2'],['3','3'],['4','4'],['5','5'],['6+','6+']],1);
-  opts($('fStreet'),[['',t('slAllSt')],...streets.map(s=>[s,street(s)])],1);
+  opts($('fStreet'),[['',t('slAllSt')],...streets.map(s=>[s,street(s)+(heU(s)?' · '+s:'')])],1);
   opts($('fYear'),[['',t('all')],...[...new Set(S.map(r=>r[0].slice(0,4)))].sort().reverse().map(y=>[y,y])],1);
   opts($('fSort'),[['new',t('sortNew')],['old',t('sortOld')],['hi',t('sortHi')],['lo',t('sortLo')],['psm',t('sortPsm')]],1);
   opts($('fFlag'),[['all',t('flagAll')],['clean',t('flagClean')],['new',t('flagNew')],...(S.some(r=>r[12]>3)?[['mish',t('flagMish')]]:[]),['flag',t('flagOnly')],...(S.some(r=>!conf(r))?[['unc',t('flagUnc')]]:[])],1);
@@ -1609,10 +1675,10 @@ let pkP='';
 // the chosen place applies to every screen in PL_SCR; a place without data shows #plEmpty there instead of another place's numbers
 const PL_SCR=['home','prices','map','street','rent','hood'];
 const plFull=()=>plHood().whole?plCity()[lang]:plHood()[lang]+' · '+plCity()[lang];
-function plSet(c,x){plC=c;plH=x;try{localStorage.setItem('place',c+'/'+x)}catch(e){}curStreet='';stCmp='';pkP='';hoodTab='';mSel=null;$('q').value='';if($('card').open)$('card').close();S=[];B={};YM=null;MAP=null;mvb=null;mbDone=0;slKey='';shown=20;SCA=[];SCH=null;$('mapSvg').innerHTML='';document.body.classList.add('nodata');$('streetDetail').innerHTML='';$('streetGrid').innerHTML='';$('mb').hidden=true;$('lsS').hidden=true;plApply();setText();homeFigs();rentBars();dataLoad();mapLoad();schLoad();scrollTo(0,0)}
+function plSet(c,x){plC=c;plH=x;try{localStorage.setItem('place',c+'/'+x)}catch(e){}curStreet='';stCmp='';pkP='';hoodTab='';mSel=null;$('q').value=$('q2').value='';if($('card').open)$('card').close();S=[];B={};YM=null;MAP=null;mvb=null;mbDone=0;slKey='';shown=20;SCA=[];SCH=null;$('mapSvg').innerHTML='';document.body.classList.add('nodata');$('streetDetail').innerHTML='';$('streetGrid').innerHTML='';$('mb').hidden=true;$('lsS').hidden=true;plApply();setText();homeFigs();rentBars();dataLoad();mapLoad();schLoad();scrollTo(0,0)}
 function plApply(){document.body.classList.toggle('il',isIL());
   const on=PL_SCR.includes(curScreen),il=isIL(),lock=on&&(!plHood().data||!!plHood().nomap&&['map','street','hood'].includes(curScreen)||il&&curScreen=='hood'),scr=document.querySelector(`[data-screen="${curScreen}"]`);
-  $('plBar').hidden=!on||curScreen=='home';$('plName').textContent=$('whP').textContent=$('sArN').textContent=plFull();$('q').placeholder=t(isIL()?'sPhI':'sPh');{let ch=0;try{ch=!!localStorage.getItem('place')}catch(e){}$('whK').textContent=t(ch?'whNow':'whEx')}$('plEmpty').hidden=!lock;if(scr)scr.hidden=lock;
+  $('plBar').hidden=!on||curScreen=='home';$('plName').textContent=$('whP').textContent=$('sArN').textContent=$('sArN2').textContent=$('sArN3').textContent=plFull();$('q').placeholder=$('q2').placeholder=t(isIL()?'sPhI':'sPh');{let ch=0;try{ch=!!localStorage.getItem('place')}catch(e){}$('whK').textContent=t(ch?'whNow':'whEx')}$('plEmpty').hidden=!lock;if(scr)scr.hidden=lock;
   document.querySelector('.search').hidden=lock||['home','street','plans','rent','hood','about'].includes(curScreen);if(lock)$('jumpBar').hidden=true;
   if(lock){$('plEmptyT').textContent=plHood()[lang];document.querySelector('#plEmpty [data-t=pkSrc]').hidden=il;$('plEmptyP').textContent=t(il?curScreen=='rent'?'ilRent':'ilHood':'plOld');$('plGoData').textContent=t(il?'ilGo':'plOldGo');$('plGoData').onclick=()=>go('prices')}
   else if(curScreen=='map')requestAnimationFrame(mapView);
@@ -1652,7 +1718,7 @@ function streetGrid(){
   const cnt=a=>a.reduce((n,s)=>n+g[s].length,0),btn=(at,k,on,l,sm)=>`<button type="button" ${at}="${k}" aria-pressed="${on}">${esc(l)}<small>${esc(sm)}</small></button>`;
   let o='';
   if(!isA())pkP='other';else o+=`<div class="pk" id="pkParts"><h3>${esc(t('pkPart'))}</h3><div class="pkA">${Object.entries(t('pkParts')).filter(([k])=>by[k]).map(([k,l])=>btn('data-pkp',k,k==pkP,l,t('pkN')(cnt(by[k])))).join('')}</div></div>`;
-  if(by[pkP])o+=`<div class="pk" id="pkStreets"><h3>${esc(t('pkStreet'))}</h3><div class="chips">${by[pkP].sort((a,b)=>street(a).localeCompare(street(b),lang)).map(s=>`<button type="button" data-st="${esc(s)}">${esc(street(s))} · ${g[s].length}</button>`).join('')}</div></div>`;
+  if(by[pkP])o+=`<div class="pk" id="pkStreets"><h3>${esc(t('pkStreet'))}</h3><div class="chips">${by[pkP].sort((a,b)=>street(a).localeCompare(street(b),lang)).map(s=>`<button type="button" data-st="${esc(s)}"><span>${esc(street(s))} · ${g[s].length}</span>${heU(s)}</button>`).join('')}</div></div>`;
   el.innerHTML=o;
 }
 // one line per group of at least 3 people: never a single report
@@ -1664,7 +1730,7 @@ function streetDetail(){
   const rs=S.filter(r=>r[2]==curStreet),c=rs.filter(counts),unc=rs.length&&!rs.some(conf);
   const reps=grpHTML(curStreet,1);
   const last=rs[0];
-  el.innerHTML=`<div class="chart"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h3>${esc(street(curStreet))}</h3>${folBtn(curStreet)}</div>${unc?`<p class="note" style="margin:6px 0 0">${esc(t('uncSt'))}</p>`:''}
+  el.innerHTML=`<div class="chart"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h3>${esc(street(curStreet))}${heU(curStreet)}</h3>${folBtn(curStreet)}</div>${unc?`<p class="note" style="margin:6px 0 0">${esc(t('uncSt'))}</p>`:''}
   <div class="figs" style="margin:14px 0 18px">
    ${typFig(typical(rs,7),t('stMed'),'tipTyp')}
    ${typFig(typical(rs,8),t('stPsm'),'tipPsm')}
@@ -1804,7 +1870,7 @@ function renderResults(){
   const q=$('q'),ul=$('sResults'),all=search(q.value);
   if(!all){ul.hidden=true;q.setAttribute('aria-expanded','false');sItems=[];return}
   sItems=all.slice(0,MAXR);if(sActive>=sItems.length)sActive=sItems.length-1;
-  ul.innerHTML=sItems.length?sItems.map((it,i)=>`<li role="option" id="sr${i}" data-i="${i}" aria-selected="${i==sActive}"><span>${esc(it.k=='s'?street(it.s):bName(it.b))}</span><small>${esc(it.k=='s'?t('sStreetN')(it.n):t('sBldgN')(it.b.rows.length))}</small></li>`).join('')+(all.length>MAXR?`<li class="none" aria-disabled="true">${esc(t('sMore')(all.length-MAXR))}</li>`:''):`<li class="none" aria-disabled="true">${esc(S.length?t('sNoneA')(plFull()):t(dataSt=='err'?'dErr':'dLoad'))}</li>`;
+  ul.innerHTML=sItems.length?sItems.map((it,i)=>`<li role="option" id="sr${i}" data-i="${i}" aria-selected="${i==sActive}"><span>${esc(it.k=='s'?street(it.s):bName(it.b))}${it.k=='s'?heU(it.s):heU(it.b.st,' '+it.b.num)}</span><small>${esc(it.k=='s'?t('sStreetN')(it.n):t('sBldgN')(it.b.rows.length))}</small></li>`).join('')+(all.length>MAXR?`<li class="none" aria-disabled="true">${esc(t('sMore')(all.length-MAXR))}</li>`:''):`<li class="none" aria-disabled="true">${esc(S.length?t('sNoneA')(plFull()):t(dataSt=='err'?'dErr':'dLoad'))}</li>`;
   ul.hidden=false;q.setAttribute('aria-expanded','true');
   if(sActive>=0){q.setAttribute('aria-activedescendant','sr'+sActive);$('sr'+sActive)?.scrollIntoView({block:'nearest'})}else q.removeAttribute('aria-activedescendant');
 }
@@ -1995,7 +2061,11 @@ function route(){
   const k=h.slice(1);
   if(SCREENS.includes(k))showScreen(k);else if(SALIAS[k]){if(k=='schools'){hoodTab='schools';if(NB)hood();else $('schools').hidden=false}showScreen(SALIAS[k],k)}else showScreen(curScreen||'home');
 }
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-s]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if('close' in a.dataset&&$('card').open)$('card').close();
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-s]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
+  // the logo goes home, and from home it opens the page about the site
+  if(a.classList.contains('brand')&&curScreen=='home'){go('about');scrollTo(0,0);return}
+  if(a.dataset.t=='hmFL'){go('about');$('jaData').scrollIntoView();return}
+ if('close' in a.dataset&&$('card').open)$('card').close();
   if(a.dataset.s==curScreen&&location.hash=='#'+curScreen){scrollTo({top:0,behavior:'smooth'});return}go(a.dataset.s)});
 addEventListener('popstate',route);
 const NAMEISH=/@|0\d{1,2}[- ]?\d{3}[- ]?\d{4}|\b(mr|mrs|ms|miss|dr|rabbi|rav|reb)\b|(^|\s)(מר|גב'|גברת|הרב|ר')(\s|$)/i;
@@ -2125,7 +2195,7 @@ function folBtn(s,cls){const on=fol()[fk(s)]!=null;return `<button type="button"
 function followsDraw(){
   const el=$('follows');if(!el)return;const o=Object.fromEntries(Object.entries(fol()).filter(([k])=>isIL()?k.startsWith(plC+'/'):!/^\d+\//.test(k)).map(([k,v])=>[isIL()?k.slice(plC.length+1):k,v])),ks=Object.keys(o).filter(s=>S.some(r=>r[2]==s));
   if(!ks.length){el.innerHTML='';return}
-  el.innerHTML=`<h3 style="font-size:var(--t2)">${esc(t('folTitle'))}</h3>`+(ks.length?`<div class="chips">${ks.sort((a,b)=>street(a).localeCompare(street(b),lang)).map(s=>{const n=S.filter(r=>r[2]==s&&r[0]>o[s]).length;return `<button type="button" data-st-open="${esc(s)}">${esc(street(s))}${n?`<b class="newb">${esc(t('folNew')(n))}</b>`:''}</button>`}).join('')}</div><p class="note" style="margin:0">${esc(t('folNote'))}</p>`:`<p class="note" style="margin:0">${esc(t('folNone'))}</p>`);
+  el.innerHTML=`<h3 style="font-size:var(--t2)">${esc(t('folTitle'))}</h3>`+(ks.length?`<div class="chips">${ks.sort((a,b)=>street(a).localeCompare(street(b),lang)).map(s=>{const n=S.filter(r=>r[2]==s&&r[0]>o[s]).length;return `<button type="button" data-st-open="${esc(s)}"><span>${esc(street(s))}${n?`<b class="newb">${esc(t('folNew')(n))}</b>`:''}</span>${heU(s)}</button>`}).join('')}</div><p class="note" style="margin:0">${esc(t('folNote'))}</p>`:`<p class="note" style="margin:0">${esc(t('folNone'))}</p>`);
 }
 // ---- schools section (schools.json, Education Ministry open data; kindergarten and daycare names are not in the file) ----
 let SCA=[],schSub='all',schStream='';
@@ -2152,11 +2222,17 @@ function niceTicks(a,b,n){if(a==b){a=a*.9;b=b*1.1||1}const r=(b-a)/n,p=Math.pow(
 const trunc=(x,n=14)=>x.length>n?x.slice(0,n-1)+'…':x;
 const chCx=document.createElement('canvas').getContext('2d');
 const chLab=(c,v)=>lang=='he'&&v>=1e6?(v/1e6).toFixed(2).replace(/0$/,'')+" מ'":c.fmt(v);
+// one choice of chart type for every chart, remembered for the next visit
+const CHT={bar:'<path d="M4 20V11h4v9M10 20V5h4v15M16 20v-6h4v6"/>',line:'<path d="m3 17 6-6 4 4 8-9"/>',area:'<path d="m3 14 6-6 4 4 8-7v15H3z" fill="currentColor" fill-opacity=".3"/>',dots:'<g fill="currentColor" stroke="none"><circle cx="5" cy="16" r="2.4"/><circle cx="10" cy="9" r="2.4"/><circle cx="15" cy="13" r="2.4"/><circle cx="20" cy="6" r="2.4"/></g>',side:'<path d="M4 4h9v4H4M4 10h15v4H4M4 16h6v4H4"/>',table:'<path d="M4 5h16v14H4zM4 10h16M4 14.500h16M11 5v14"/>'};
+let chType='bar';try{const v=localStorage.getItem('chart');if(CHT[v])chType=v}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cht]');if(!b)return;chType=b.dataset.cht;try{localStorage.setItem('chart',chType)}catch(x){}const h=b.closest('.lc');Object.keys(CH).forEach(chDraw);h.querySelector(`[data-cht=${chType}]`).focus({preventScroll:true})});
 function chDraw(id){
   const host=$(id),c=CH[id];if(!host||!c)return;const W=host.clientWidth;if(!W)return;
-  if(!host.querySelector('svg'))host.innerHTML='<p class="sum"></p><div class="lg"></div><svg tabindex="0" role="img"></svg><div class="tip" hidden></div><details><summary></summary><div class="scroll"><table></table></div></details>';
-  const svg=host.querySelector('svg'),xs=c.xs,S2=c.series.filter(q=>q.pts.some(p=>p&&p.y!=null)),n=xs.length;
+  if(!host.querySelector('svg.cv'))host.innerHTML='<p class="sum"></p><div class="cht" role="group"></div><div class="lg"></div><svg class="cv" tabindex="0" role="img"></svg><div class="tip" hidden></div><details><summary></summary><div class="scroll"><table></table></div></details>';
+  const svg=host.querySelector('svg.cv'),xs=c.xs,S2=c.series.filter(q=>q.pts.some(p=>p&&p.y!=null)),n=xs.length;
   host.querySelector('summary').textContent=t('chTable');
+  const ty=chType,cb=host.querySelector('.cht');cb.hidden=!S2.length;cb.setAttribute('aria-label',t('chtL'));cb.innerHTML=Object.keys(CHT).map(k=>`<button type="button" data-cht="${k}" aria-pressed="${k==ty}" aria-label="${esc(t('cht')[k])}" title="${esc(t('cht')[k])}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${CHT[k]}</svg>${k==ty?`<span>${esc(t('cht')[k])}</span>`:''}</button>`).join('');
+  {const d=host.querySelector('details'),was=host.dataset.ty;if(ty=='table')d.open=true;else if(was=='table')d.open=false;host.dataset.ty=ty}
   host.querySelector('.lg').innerHTML=S2.length>1?S2.map(q=>`<span><i style="background:${q.color}"></i>${esc(q.name)}</span>`).join(''):'';
   host.querySelector('table').innerHTML=`<thead><tr><th>${esc(c.xName||'')}</th>${S2.map(q=>`<th>${esc(q.name)}</th>`).join('')}</tr></thead><tbody>${xs.map((x,i)=>`<tr><td>${esc(c.xLab(x))}</td>${S2.map(q=>{const p=q.pts[i];return `<td class="n">${p&&p.y!=null?esc(c.fmt(p.y))+(p.n!=null?` <small class="note">(${esc((c.nLab||t('trendN'))(p.n))})</small>`:'')+(p.e!=null?` <small class="note">± ${esc(nf(p.e))}</small>`:''):'–'}</td>`}).join('')}</tr>`).join('')}</tbody>`;
   host.querySelector('details').hidden=!S2.length;
@@ -2166,7 +2242,8 @@ function chDraw(id){
     // a long flat stretch is the story, even when the first year was very different
     if(c.steady&&ix.length>2){const v=i=>S2[0].pts[i].y;let k=ix.length-1;while(k>0&&Math.abs(v(ix[k-1])/v(b)-1)<=.1)k--;if(ix.length-1-k>=2){const q=k?ix[k-1]:null;sum=t('chSt')({y:c.xLab(xs[ix[k]]),p:q==null?0:v(b)-v(q),a:q==null?'':c.fmt(v(q)),pa:q==null?'':c.xLab(xs[q])})}}}
   host.querySelector('.sum').textContent=sum;svg.setAttribute('aria-label',[c.label,sum].filter(Boolean).join('. '));
-  if(!S2.length){svg.innerHTML='';svg.style.height='0';c._g=null;return}
+  if(!S2.length||ty=='table'){svg.innerHTML='';svg.style.height='0';c._g=null;host.querySelector('.tip').hidden=true;return}
+  if(ty=='side'){chSide(host,svg,c,S2,W);return}
   const narrow=W<520,H=narrow?250:290,max=Math.max(...S2.flatMap(q=>q.pts.map(p=>p&&p.y!=null?p.y:0))),fs=15,lw=s=>{chCx.font=`500 ${fs}px Assistant,system-ui,sans-serif`;return chCx.measureText(s).width+4},wide=Math.max(...S2.flatMap(q=>q.pts.map(p=>p&&p.y!=null?lw(chLab(c,p.y)):0)));
   // bars start at zero. When every price fits over its bar there is no price axis to read across to
   const geo=l=>{const iw=W-l-4,gw=iw/n,bw=Math.min(S2.length>1?56:72,(gw*(n>8?.8:.74)-2*(S2.length-1))/S2.length);return {l,iw,gw,bw}};
@@ -2179,6 +2256,14 @@ function chDraw(id){
   const tw=S2.length*g.bw+2*(S2.length-1);
   // too many bars to label each one: label the first, the last and the highest, where they do not collide
   let pick=null;if(!all&&S2.length==1){const v=S2[0].pts.map((p,i)=>p&&p.y!=null?i:-1).filter(i=>i>=0),mx=v.reduce((a,i)=>S2[0].pts[i].y>S2[0].pts[a].y?i:a,v[0]);pick=[];[v[v.length-1],v[0],mx].forEach(i=>{if(pick.every(k=>Math.abs(X(k)-X(i))>=wide))pick.push(i)})}
+  if(ty!='bar'){ // line, area and dots: same zero-based scale as the bars
+    const lb=[];S2.forEach(q=>{const P=q.pts.map((p,i)=>p&&p.y!=null?{x:X(i),y:Y(p.y),p,i}:null).filter(Boolean);
+      if(ty=='area'&&P.length>1)o.push(`<path d="M${P[0].x} ${top+ih}L${P.map(a=>a.x+' '+a.y).join('L')}L${P[P.length-1].x} ${top+ih}Z" style="fill:${q.color};fill-opacity:.2"/>`);
+      if(ty!='dots')P.slice(1).forEach((a,k)=>{const z=P[k];o.push(`<path d="M${z.x} ${z.y}L${a.x} ${a.y}" style="fill:none;stroke:${q.color};stroke-width:3;stroke-linecap:round${a.i-z.i>1?';stroke-dasharray:2 7':''}"/>`)});
+      P.forEach(a=>{o.push(`<circle cx="${a.x}" cy="${a.y}" r="${ty=='dots'?7:n>12?3.5:5}" style="fill:${a.p.thin?'var(--chsurf)':q.color};stroke:${q.color};stroke-width:2"/>`);
+        if(S2.length==1&&(all||pick&&pick.includes(a.i))){const s=chLab(c,a.p.y),hw=lw(s)/2;lb.push(`<text class="el" style="font-size:${fs}px" x="${Math.min(W-hw,Math.max(hw,a.x))}" y="${a.y-12}" text-anchor="middle">${esc(s)}</text>`)}})});
+    o.push(`<line class="bs" x1="${g.l}" x2="${W-4}" y1="${top+ih}" y2="${top+ih}"/>`,...lb);
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';svg.innerHTML=o.join('');c._g={X,l:g.l,gw:g.gw,W,S2};if(c._i!=null)chShow(id,c._i);return}
   const lb=[];S2.forEach((q,k)=>q.pts.forEach((p,i)=>{if(!p||p.y==null)return;const x=X(i)-tw/2+k*(g.bw+2),y=Y(p.y),b=top+ih,r=Math.min(4,g.bw/2,b-y);
     o.push(`<path d="M${x} ${b}V${y+r}Q${x} ${y} ${x+r} ${y}H${x+g.bw-r}Q${x+g.bw} ${y} ${x+g.bw} ${y+r}V${b}Z" style="fill:${q.color};fill-opacity:${p.thin?.32:1}"/>`);
     if(all||pick&&pick.includes(i)){const s=chLab(c,p.y),hw=lw(s)/2;lb.push(`<text class="el" style="font-size:${fs}px" x="${Math.min(W-hw,Math.max(hw,x+g.bw/2))}" y="${y-7}" text-anchor="middle">${esc(s)}</text>`)}}));
@@ -2186,8 +2271,15 @@ function chDraw(id){
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';svg.innerHTML=o.join('');
   c._g={X,l:g.l,gw:g.gw,W,S2};if(c._i!=null)chShow(id,c._i);
 }
+// bars lying on their side: one row for each period, with its price at the end
+function chSide(host,svg,c,S2,W){
+  const f='500 15px Assistant,system-ui,sans-serif',w=x=>{chCx.font=f;return chCx.measureText(x).width+6},rtl=lang=='he',L=Math.max(...c.xs.map(x=>w(c.xLab(x))))+6,V=Math.max(...S2.flatMap(q=>q.pts.map(p=>p&&p.y!=null?w(chLab(c,p.y)):0)))+6,mx=Math.max(...S2.flatMap(q=>q.pts.map(p=>p&&p.y!=null?p.y:0))),iw=Math.max(40,W-L-V),bh=S2.length>1?16:22,o=[];let y=4;
+  c.xs.forEach((x,i)=>{if(!S2.some(q=>q.pts[i]&&q.pts[i].y!=null))return;const h=S2.length*(bh+2),fx=a=>rtl?W-a:a;
+    o.push(`<text class="ax" x="${fx(0)}" y="${y+h/2+4}" text-anchor="${rtl?'end':'start'}">${esc(c.xLab(x))}</text>`);
+    S2.forEach((q,k)=>{const p=q.pts[i];if(!p||p.y==null)return;const b=p.y/mx*iw,yy=y+k*(bh+2);o.push(`<rect x="${rtl?W-L-b:L}" y="${yy}" width="${b}" height="${bh}" rx="4" style="fill:${q.color};fill-opacity:${p.thin?.32:1}"/><text class="el" x="${fx(L+b+6)}" y="${yy+bh/2+5}" text-anchor="${rtl?'end':'start'}">${esc(chLab(c,p.y))}</text>`)});y+=h+10});
+  svg.setAttribute('viewBox',`0 0 ${W} ${y}`);svg.style.height=y+'px';svg.innerHTML=o.join('');c._g=null;host.querySelector('.tip').hidden=true}
 function chShow(id,i){
-  const host=$(id),c=CH[id],g=c&&c._g;if(!g)return;const svg=host.querySelector('svg'),tip=host.querySelector('.tip'),xh=svg.querySelector('.xh');
+  const host=$(id),c=CH[id],g=c&&c._g;if(!g)return;const svg=host.querySelector('svg.cv'),tip=host.querySelector('.tip'),xh=svg.querySelector('.xh');
   if(i==null){c._i=null;tip.hidden=true;xh.setAttribute('visibility','hidden');return}
   i=Math.max(0,Math.min(c.xs.length-1,i));c._i=i;const x=g.X(i);
   xh.setAttribute('x',x-g.gw/2);xh.setAttribute('visibility','visible');
@@ -2195,13 +2287,13 @@ function chShow(id,i){
     return `<div><i style="background:${q.color}"></i><b>${ok?esc(c.fmt(p.y)):'–'}</b>${g.S2.length>1?` <span class="note">${esc(q.name)}</span>`:''}${ok&&p.n!=null?`<div class="note">${esc((c.nLab||t('trendN'))(p.n))}${p.thin?' · '+esc(t('chFew')):''}</div>`:''}${ok&&p.e!=null?`<div class="note">± ${esc(money(p.e))}</div>`:''}</div>`}).join('');
   tip.hidden=false;const hr=host.getBoundingClientRect(),sr=svg.getBoundingClientRect(),tw=tip.offsetWidth,sx=sr.left-hr.left+x*sr.width/g.W;let L=sx+14;if(L+tw>hr.width)L=sx-14-tw;tip.style.left=Math.max(0,L)+'px';tip.style.top=(sr.top-hr.top+6)+'px';
 }
-{const at=e=>{const s=e.target.closest&&e.target.closest('.lc svg');if(!s)return null;const id=s.closest('.lc').dataset.ch,c=CH[id];if(!c||!c._g)return null;const r=s.getBoundingClientRect(),x=(e.clientX-r.left)*c._g.W/r.width,n=c.xs.length;return [id,Math.max(0,Math.min(n-1,Math.floor((x-c._g.l)/c._g.gw)))]};
+{const at=e=>{const s=e.target.closest&&e.target.closest('.lc svg.cv');if(!s)return null;const id=s.closest('.lc').dataset.ch,c=CH[id];if(!c||!c._g)return null;const r=s.getBoundingClientRect(),x=(e.clientX-r.left)*c._g.W/r.width,n=c.xs.length;return [id,Math.max(0,Math.min(n-1,Math.floor((x-c._g.l)/c._g.gw)))]};
 document.addEventListener('pointermove',e=>{const a=at(e);if(a&&CH[a[0]]._i!=a[1])chShow(...a)});
 document.addEventListener('pointerdown',e=>{const a=at(e);Object.keys(CH).forEach(id=>{if(CH[id]._i!=null&&(!a||a[0]!=id))chShow(id,null)});if(a)chShow(...a)});
-document.addEventListener('pointerout',e=>{if(e.pointerType!='mouse')return;const s=e.target.closest&&e.target.closest('.lc svg');if(s&&!s.contains(e.relatedTarget)&&document.activeElement!==s)chShow(s.closest('.lc').dataset.ch,null)});
-document.addEventListener('keydown',e=>{const s=e.target.closest&&e.target.closest('.lc svg');if(!s)return;const id=s.closest('.lc').dataset.ch,c=CH[id];if(!c)return;
+document.addEventListener('pointerout',e=>{if(e.pointerType!='mouse')return;const s=e.target.closest&&e.target.closest('.lc svg.cv');if(s&&!s.contains(e.relatedTarget)&&document.activeElement!==s)chShow(s.closest('.lc').dataset.ch,null)});
+document.addEventListener('keydown',e=>{const s=e.target.closest&&e.target.closest('.lc svg.cv');if(!s)return;const id=s.closest('.lc').dataset.ch,c=CH[id];if(!c)return;
   if(e.key=='Escape'){chShow(id,null);return}const d={ArrowRight:1,ArrowLeft:-1,Home:-1e6,End:1e6}[e.key];if(d==null)return;e.preventDefault();chShow(id,(c._i??(d>0?-1:c.xs.length))+d)});
-document.addEventListener('focusout',e=>{const s=e.target.closest&&e.target.closest('.lc svg');if(s)chShow(s.closest('.lc').dataset.ch,null)});}
+document.addEventListener('focusout',e=>{const s=e.target.closest&&e.target.closest('.lc svg.cv');if(s)chShow(s.closest('.lc').dataset.ch,null)});}
 // series helpers: yearly median ₪ per m² of normal sales
 const yrPts=(st,thinAt)=>YRS.map(y=>{const a=clean().filter(r=>r[8]&&r[0].startsWith(y)&&(!st||r[2]==st)).map(r=>r[8]);return a.length?{y:med(a),n:a.length,thin:thinAt?a.length<thinAt:false}:null});
 const hoodSer=()=>({name:t('cmpHood'),short:t('cmpHoodS'),color:'var(--mute)',dash:1,pts:yrPts(null)});
@@ -2225,6 +2317,20 @@ $('streetGrid').addEventListener('click',e=>{const b=e.target.closest('button');
 
 
 // search events
+// the same search again beside the list of sales: a street narrows the list, a building opens its card
+{const q=$('q2'),ul=$('sResults2');let it=[],on=-1;
+ const shut=()=>{ul.hidden=true;on=-1;q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant')};
+ const draw=()=>{const a=search(q.value);if(!a){shut();return}it=a.slice(0,MAXR);
+  ul.innerHTML=it.map((x,i)=>`<li role="option" id="ss${i}" data-i="${i}" aria-selected="${i==on}"><span>${esc(x.k=='s'?street(x.s):bName(x.b))}${x.k=='s'?heU(x.s):heU(x.b.st,' '+x.b.num)}</span><small>${esc(x.k=='s'?t('sStreetN')(x.n):t('sBldgN')(x.b.rows.length))}</small></li>`).join('')||`<li class="none" aria-disabled="true">${esc(S.length?t('sNoneA')(plFull()):t(dataSt=='err'?'dErr':'dLoad'))}</li>`;
+  ul.hidden=false;q.setAttribute('aria-expanded','true');if(on>=0){q.setAttribute('aria-activedescendant','ss'+on);$('ss'+on).scrollIntoView({block:'nearest'})}else q.removeAttribute('aria-activedescendant')};
+ const set=v=>{$('fStreet').value=v;$('fStreet').dispatchEvent(new Event('change'))};
+ const pick=x=>{if(!x)return;shut();if(x.k=='s'){q.value=street(x.s);set(x.s)}else{q.value=bName(x.b);set(x.b.st);openBuilding(x.b.id)}};
+ q.addEventListener('input',()=>{on=-1;draw();if(!q.value.trim()&&$('fStreet').value)set('')});
+ q.addEventListener('focus',()=>{if(q.value)draw()});q.addEventListener('blur',()=>setTimeout(shut,150));
+ q.addEventListener('keydown',e=>{if(e.key=='Escape'){shut();return}if(e.key=='Enter'){e.preventDefault();pick(it[on<0?0:on]);return}
+  const d={ArrowDown:1,ArrowUp:-1}[e.key];if(!d||ul.hidden||!it.length)return;e.preventDefault();on=(on+d+it.length)%it.length;draw()});
+ ul.addEventListener('mousedown',e=>e.preventDefault());ul.addEventListener('click',e=>{const l=e.target.closest('[data-i]');if(l)pick(it[+l.dataset.i])});
+ $('fStreet').addEventListener('change',()=>{const v=$('fStreet').value;if(document.activeElement!=q)q.value=v?street(v):''})}
 $('q').addEventListener('input',()=>{sActive=-1;renderResults()});
 $('q').addEventListener('focus',()=>{if($('q').value)renderResults()});
 $('q').addEventListener('keydown',e=>{
@@ -2236,12 +2342,13 @@ $('q').addEventListener('blur',()=>setTimeout(closeResults,150));
 $('sResults').addEventListener('mousedown',e=>e.preventDefault());
 $('sResults').addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(li)choose(sItems[+li.dataset.i])});
 // building links in the sales table and the street view
-document.addEventListener('click',e=>{const x=e.target.closest('[data-b]');if(x&&!x.closest('#sResults'))openBuilding(x.dataset.b)});
+document.addEventListener('click',e=>{const x=e.target.closest('[data-b]');if(x&&!x.closest('.sRes'))openBuilding(x.dataset.b)});
 addEventListener('hashchange',route);
 $('rcForm').addEventListener('submit',e=>{e.preventDefault();rcRun()});
 $('rcOut').addEventListener('click',e=>{if(e.target.id!='rcAdd'||!rcLast)return;const o=rcLast;
+  if(o.bs?isIL():o.city&&(o.city.id!=plC||o.hood&&o.hood.id!=plH)){const c=PLACES.find(x=>x.id==o.city.id);if(c)plSet(c.id,o.bs?'alef':o.hood?.id||c.hoods[0].id)}
   if(o.st)$('rStreet').value=o.st;$('rRooms').value=o.rooms;$('rRent').value=o.rent;
-  $('reportForm').scrollIntoView({block:'start'});rvShow(null);(o.st?$('rSince'):$('rStreet')).focus({preventScroll:true})});
+  $('reportForm').scrollIntoView({block:'start'});rvShow(null);(o.st||isIL()?$('rSince'):$('rStreet')).focus({preventScroll:true})});
 $('rbRooms').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;rbRooms=b.dataset.r;rentBars()});
 $('cbsRooms').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;cbsRooms=b.dataset.r;cbsChart()});
 $('trRooms').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;trRooms=b.dataset.v;trend()});
@@ -2298,8 +2405,8 @@ const msg=(k,ok)=>{const m=$('formMsg');m.hidden=false;m.textContent=t(k)};
 let canW=null,uid=null,isAdm=false,mine={},draft=null,delAsk='',aR=null,aV=null,stLoaded=false,stBusy=false;
 // every street in Beit Shemesh, so that a past apartment in another neighborhood can be added too
 const BSST={"alef":["באר שבע","בעל התניא","הגאון מוילנא","הגיחון","החוזה מלובלין","המגיד ממעזריטש","הרב אברהם שפירא","הרב איידלשטיין","הרב אלישיב","הרב ישראל גרוסמן","הרב מנחם פרוש","הרב מרדכי אליהו","הרב קוק","הרב שלמה זלמן","הרש\"ר הירש","חברון","חלקת יהושע","טבריה","יבנה","נהר הירדן","נהר הירקון","נחל אורייה","נחל איילון","נחל אכזיב","נחל אל-על","נחל אלכסנדר","נחל גילה","נחל דולב","נחל הבשור","נחל הקישון","נחל יעלה","נחל לוז","נחל לכיש","נחל מאור","נחל מטע","נחל מיכה","נחל נועם","נחל נחשון","נחל ניצנים","נחל עין גדי","נחל ערוגות","נחל פולג","נחל פרת","נחל צאלים","נחל קדרון","נחל קטלב","נחל רביבים","נחל רזיאל","נחל רמות","נחל רפאים","נחל שורק","נחל שחם","נחל שמשון","נחל שניר","נחל תמנע","נחל תמר","צפת","קריית ארבע"],"beis":["אוהל יהושע","דובר שלום","האדמו\"ר מבעלזא","הלל","הרב הרצוג","מחזיקי הדת","מצפה הרש\"פ","נהר הירדן","קדושת אהרון","רבי אלעזר","רבי טרפון","רבי יהודה הנשיא","רבי יהושע","רבי ינאי","רבי עקיבא","רבי פנחס בן יאיר","רבי צדוק","רבן יוחנן בן זכאי","ריב\"ל","רשב\"ג","רשב\"י","תכלת מרדכי"],"gimel":["אהבת שלום","אחיה השילוני","אלישע הנביא","אמרי נועם","אסתר","דבורה הנביאה","דניאל","המלך דוד","הנביא עובדיה","הנביא עמוס","הנביא צפניה","חבקוק הנביא","חגי הנביא","חולדה הנביאה","יואל הנביא","יוכבד","יונה בן אמיתי","יחזקאל הנביא","ירמיהו הנביא","ישעיהו הנביא","מלאכי הנביא","מרים הנביאה","משה רבנו","נחום הנביא","נחל שחם","נחמיה","נריה הנביא","נתן הנביא","עזרא","עידו הנביא","רות","שאול המלך","שלמה המלך","שמואל הנביא","תמר"],"dalet":["אביי","אילפא","בר קפרא","האמוראים","מר עוקבא","נהרדעא","פומפדיתא","רב אבדימי","רב אמימר","רב אשי","רב המנונא","רב זירא","רב חלקיה בר טובי","רב חנן","רב ייבא סבא","רב יצחק נפחא","רב כהנא","רב עולא","רב עמרם","רב פפא","רב שילא","רבא","רבי ברכיה","רבי חנינא","רבינא","ריש לקיש","תלמוד בבלי","תלמוד ירושלמי"],"hey":["אהרון שמי","אהרונסון","האחים","העונות","השלושה","חגואל","טרומפלדור","יונתן","כסליו","פרנק","פרנקל","רועי קליין"],"center":["אביטל","אבן גבירול","אורטל","אליכין","ארלוזורוב","ביאליק","בן גרא","בן צבי","בני דן","גור אריה","דוד","דליה","דם המכבים","האלה","האצ\"ל","הארבל","האשל","הגולן","הגליל","הגפן","הוותיקים","החלוצים","החרמון","הל\"ה","המורה יעקב","המכתש","המעפילים","המשלט","הנשיא","העלייה","הר גבנונים","הר המוריה","הר מירון","הרטוב","הרצל","השבעה","התבור","התמרים","ויצ\"ו","ז'בוטינסקי","יהודה הלוי","יהודה המכבי","יוסי בנאי","יצחק רבין","ככר נוימן","מאיר","מיטל","מנוח","מצדה","נוימן","נעמי שמר","נתיב מאיר","סיני","סמ ויצ\"ו","סמדר","עליית הנוער","עלית הנוער","עמק הזיתים","פרס ראובן","קרן היסוד","רויטל","רימון","רמב\"ם","רפאל אלנקווה","שביל האשל","שביל הל\"ה","שביל התמרים","שועלי שמשון","תפארת משה"],"sheinfeld":["אהבת ישראל","אלברט מנדלר","אריה לוין","אשר","בן אליעזר","בנימין","בר אילן","גד","דוד רזיאל","דן לנר","האגס","האורן","האיריס","האפרסק","הארז","הארזים","האתרוג","הברוש","הדובדבן","הדולב","הדקל","ההדס","ההדר","החבצלת","החרובים","החרצית","היסמין","הכלנית","הנורית","הנרקיס","הסביון","הסיגלית","הערמון","הצאלה","הציפורן","הרקפת","השושן","השיזף","השיטה","התאנה","התפוח","חיים לסקוב","יגאל ידין","יעקב דורי","יצחק שדה","יקותיאל אדם","מעפילי אגוז","מרדכי מקלף","נפתלי","סיתוונית","פולה בן גוריון","קלמן מגן","ראובן","רש\"י","שמואל גונן","שמעון","תאשור","תדהר"],"nachala":["אור החיים","אור שמח","אחיעזר","אמרי אמת","בית ישראל","בן עזאי","ברכת אברהם","המהרי\"ל דיסקין","הרב מבריסק","זיכרון יעקב","חזון איש","לב שמחה","לוי אשכול","מנחת יצחק","מעשי חייא","עקביא בן מהללאל","קהילת יעקב","רבי יוסי בן קיסמא","רבנו חיים הלוי","שער השמים","שפת אמת"],"kneh":["בן איש חי","בן ציון אבא שאול","הבנאי","החפץ חיים","החרש","המסגר","הצבע","חיד\"א","יגאל אלון","יוסף קארו","רבי יהודה צדקה","תפארת משה"]};
-function rStOpts(here){const el=$('rStreet'),v=el.value,by=a=>[...new Set(a)].sort((x,y)=>street(x).localeCompare(street(y),lang)),op=a=>by(a).map(s=>`<option value="${esc(s)}">${esc(street(s))}</option>`).join(''),bs=plC=='beit-shemesh',in0=new Set(here);
-  el.innerHTML=`<option value="">${esc(t('choose'))}</option>`+(here.length?`<optgroup label="${esc(plHood()[lang])}">${op(here)}</optgroup>`:'')+(bs?Object.entries(BSST).filter(([h])=>h!=plH).map(([h,a])=>[PLACES[0].hoods.find(x=>x.id==h),a.filter(s=>!in0.has(s))]).filter(x=>x[0]&&x[1].length).map(([x,a])=>`<optgroup label="${esc(x[lang])}">${op(a)}</optgroup>`).join(''):'');
+function rStOpts(here){const el=$('rStreet'),v=el.value,by=a=>[...new Set(a)].sort((x,y)=>street(x).localeCompare(street(y),lang)),op=a=>by(a).map(s=>`<option value="${esc(s)}">${esc(street(s)+(heU(s)?' · '+s:''))}</option>`).join(''),bs=plC=='beit-shemesh',in0=new Set(here);
+  el.innerHTML=`<option value="">${esc(t(isIL()?'rStNo':'choose'))}</option>`+(here.length?`<optgroup label="${esc(plHood()[lang])}">${op(here)}</optgroup>`:'')+(bs?Object.entries(BSST).filter(([h])=>h!=plH).map(([h,a])=>[PLACES[0].hoods.find(x=>x.id==h),a.filter(s=>!in0.has(s))]).filter(x=>x[0]&&x[1].length).map(([x,a])=>`<optgroup label="${esc(x[lang])}">${op(a)}</optgroup>`).join(''):'');
   el.value=v;if(el.value!=v)el.value=''}
 // earlier years of the same apartment: [{y,v}] while the form is open; each is saved as its own report
 let rHist=[];
@@ -2313,19 +2420,21 @@ $('rSince').addEventListener('change',()=>histDraw());
 // one line per year with its rent, then how much it rose
 const riseTxt=a=>{if(a.length<2)return '';const x=a[0],y=a[a.length-1],d=y.rent-x.rent,n=+y.since.slice(0,4)-+x.since.slice(0,4);return t('rhRise')({a:x.since.slice(0,4),b:y.since.slice(0,4),d,m:money(Math.abs(d)),p:Math.abs(Math.round(d/x.rent*1000)/10),n,py:n>1&&d>0?Math.round((Math.pow(y.rent/x.rent,1/n)-1)*1000)/10:0})};
 const yearsHTML=(a,del)=>{const m=Math.max(...a.map(r=>r.rent));return `<ul class="hy">${a.map(r=>`<li><span>${esc(r.since.slice(0,4))}</span><i style="--w:${Math.round(r.rent/m*100)}%"></i><b>${esc(money(r.rent))}</b></li>`).join('')}</ul>${a.length>1?`<p style="margin:12px 0 0"><b>${esc(riseTxt(a))}</b></p>`:''}`};
-const homeKey=r=>[r.street,r.rooms,r.num||''].join('|');
+const homeKey=r=>[r.city||'',r.hood||'',r.street,r.rooms,r.num||''].join('|');
+// a report from outside Beit Shemesh carries the town and neighborhood ids; its street may be left out
+const rPl=r=>{const c=r.city&&PLACES.find(x=>x.id==r.city),h=c&&c.hoods.find(x=>x.id==r.hood);return c?(h&&c.hoods.length>1?h[lang]+' · ':'')+c[lang]:r.city?'?':''};
 const PPL=3,okRent=n=>typeof n=='number'&&n>=1000&&n<=30000,r50=n=>Math.round(n/50)*50;
-const clean1=r=>r&&typeof r.street=='string'&&okRent(r.rent)&&/^\d{4}-\d{2}$/.test(r.since||'')&&rBucket(r.rooms);
+const clean1=r=>r&&typeof r.street=='string'&&(r.street||r.city)&&(r.city==null||typeof r.city=='string'&&typeof r.hood=='string')&&okRent(r.rent)&&/^\d{4}-\d{2}$/.test(r.since||'')&&rBucket(r.rooms);
 function saveUI(){document.body.classList.toggle('canadd',canW===true);pickDraw();mineDraw();admDraw();repList();refreshCard()}
 function pickDraw(){const g=(id,o,type)=>{const el=$(id),on=[...el.querySelectorAll('input:checked')].map(x=>x.value);el.innerHTML=Object.entries(o).map(([k,l])=>`<label><input type="${type}" name="${id}" value="${k}"${on.includes(k)?' checked':''}>${esc(l)}</label>`).join('')};g('rSize',t('rSizes'),'checkbox');g('rFloor',t('rFloors'),'checkbox');g('rExtra',t('rExtras'),'checkbox')}
 // size and floor take one answer, but tapping it again clears it
 $('reportForm').addEventListener('change',e=>{if((e.target.name=='rSize'||e.target.name=='rFloor')&&e.target.checked)document.querySelectorAll(`input[name=${e.target.name}]`).forEach(x=>{if(x!=e.target)x.checked=false})});
 const mon=m=>new Date(m+'-15T12:00').toLocaleDateString(t('scLoc'),{month:'long',year:'numeric'});
-function repKV(r){const L=[[t('kStreet'),street(r.street)],[t('kRooms'),r.rooms],[t('kRent'),money(r.rent)],[t('kSince'),mon(r.since)]];
+function repKV(r){const L=[...(r.city?[[t('sAr'),rPl(r)]]:[]),...(r.street?[[t('kStreet'),street(r.street)]]:[]),[t('kRooms'),r.rooms],[t('kRent'),money(r.rent)],[t('kSince'),mon(r.since)]];
   if(t('rSizes')[r.size])L.push([t('rSize'),t('rSizes')[r.size]]);if(t('rFloors')[r.floor])L.push([t('rFloor'),t('rFloors')[r.floor]]);const x=(Array.isArray(r.extras)?r.extras:[]).map(k=>t('rExtras')[k]).filter(Boolean);if(x.length)L.push([t('rExtra'),x.join(', ')]);if(r.num)L.push([t('kNum'),r.num]);
   return `<dl class="kv">${L.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`}
-function rvShow(r){draft=r;$('reportForm').hidden=!!r;$('rvBox').hidden=!r;if(!r)return;const s=street(r.street);
-  $('rvBox').innerHTML=`<h3 id="rvH" tabindex="-1">${esc(t('rvT'))}</h3>${mine[r.since]?`<p><b>${esc(t('rvRepl'))}</b></p>`:''}<h4>${esc(t('rvYou'))}</h4>${repKV(r)}${r.hist?.length?`<h4>${esc(t('rhYou'))}</h4>${yearsHTML([...r.hist,r].sort((a,b)=>a.since.localeCompare(b.since)))}${r.hist.some(h=>mine[h.since])?`<p>${esc(t('rhRepl')(r.hist.filter(h=>mine[h.since]).map(h=>h.since.slice(0,4)).join(', ')))}</p>`:''}`:''}<h4>${esc(t('rvSee'))}</h4><p>${esc(t('rvS1')(r.rooms,s))}</p><div class="one-rep">${esc(t('rvEx')(r.rooms,s))}</div><h4>${esc(t('rvOwn'))}</h4><ul><li>${esc(t('rvO1'))}</li><li>${esc(t('rvO2'))}</li><li>${esc(t('rvO3'))}</li></ul><div class="btns"><button type="button" class="primary" id="rvSend">${esc(t('rvSend'))}</button><button type="button" class="ghost" id="rvEdit">${esc(t('rvEdit'))}</button></div><p class="msg" id="rvErr" role="alert"></p>`}
+function rvShow(r){draft=r;$('reportForm').hidden=!!r;$('rvBox').hidden=!r;if(!r)return;const s=r.city?rPl(r):street(r.street);
+  $('rvBox').innerHTML=`<h3 id="rvH" tabindex="-1">${esc(t('rvT'))}</h3>${mine[r.since]?`<p><b>${esc(t('rvRepl'))}</b></p>`:''}<h4>${esc(t('rvYou'))}</h4>${repKV(r)}${r.hist?.length?`<h4>${esc(t('rhYou'))}</h4>${yearsHTML([...r.hist,r].sort((a,b)=>a.since.localeCompare(b.since)))}${r.hist.some(h=>mine[h.since])?`<p>${esc(t('rhRepl')(r.hist.filter(h=>mine[h.since]).map(h=>h.since.slice(0,4)).join(', ')))}</p>`:''}`:''}<h4>${esc(t('rvSee'))}</h4><p>${esc(t(r.city?'rvS1c':'rvS1')(r.rooms,s))}</p><div class="one-rep">${esc(t(r.city?'rvExC':'rvEx')(r.rooms,s))}</div><h4>${esc(t('rvOwn'))}</h4><ul><li>${esc(t('rvO1'))}</li><li>${esc(t('rvO2'))}</li><li>${esc(t('rvO3'))}</li></ul><div class="btns"><button type="button" class="primary" id="rvSend">${esc(t('rvSend'))}</button><button type="button" class="ghost" id="rvEdit">${esc(t('rvEdit'))}</button></div><p class="msg" id="rvErr" role="alert"></p>`}
 $('rvBox').addEventListener('click',async e=>{
   if(e.target.id=='rvEdit'){rvShow(null);$('rStreet').focus();return}
   if(e.target.id!='rvSend'||!draft)return;
@@ -2347,7 +2456,7 @@ $('myReps').addEventListener('click',async e=>{const b=e.target.closest('[data-d
 // ---- owner and editors: check reports, then work out the group figures ----
 function admList(){return aR?Object.entries(aR).flatMap(([u,it])=>Object.entries(it||{}).filter(([,r])=>clean1(r)).map(([k,r])=>{const v=aV?.[u]?.[k];return {u,k,r,v:v&&v.rev===r.created?(v.ok?1:-1):0}})).sort((a,b)=>(b.r.created||0)-(a.r.created||0)):[]}
 function admDraw(){const el=$('admBox');el.hidden=!(isAdm&&aR&&aV);if(el.hidden)return;const L=admList(),w=L.filter(x=>!x.v),d=L.filter(x=>x.v);
-  const far=r=>{const b=rBucket(r.rooms),c=CBS[b],o=r.rooms=='4'?RENTQ[RENTQ.length-1][1]:c?c[c.length-1][0]:0;return o&&Math.abs(r.rent/o-1)>.4};
+  const far=r=>{const b=rBucket(r.rooms),c=CBS[b],o=r.city?(rentRef(PLACES.find(x=>x.id==r.city)).d[b]||[0])[0]:r.rooms=='4'?RENTQ[RENTQ.length-1][1]:c?c[c.length-1][0]:0;return o&&Math.abs(r.rent/o-1)>.4};
   const one=x=>`<div class="one-rep">${repKV(x.r)}${!x.v&&far(x.r)?`<p class="msg">${esc(t('admFar'))}</p>`:''}<div class="btns">${x.v?`<button type="button" class="ghost" data-adm="0" data-u="${esc(x.u)}" data-k="${esc(x.k)}">${esc(t('admUndo'))}</button>`:`<button type="button" class="primary" data-adm="1" data-u="${esc(x.u)}" data-k="${esc(x.k)}">${esc(t('admOk'))}</button><button type="button" class="ghost" data-adm="-1" data-u="${esc(x.u)}" data-k="${esc(x.k)}">${esc(t('admNo'))}</button>`}</div></div>`;
   const op=el.querySelector('details')?.open;
   el.innerHTML=`<div class="chart"><h3>${esc(t('admT'))}${w.length?` (${w.length})`:''}</h3><p>${esc(t('admS'))}</p>${w.length?w.map(one).join(''):`<p>${esc(t('admNone'))}</p>`}${d.length?`<details class="how"${op?' open':''}><summary>${esc(t('admDone')(d.filter(x=>x.v>0).length,d.filter(x=>x.v<0).length))}</summary>${d.map(one).join('')}</details>`:''}<p class="msg" id="admMsg" role="alert"></p></div>`}
@@ -2356,21 +2465,25 @@ $('admBox').addEventListener('click',async e=>{const b=e.target.closest('[data-a
   const it={...(aV[u]||{})};if(adm=='0')delete it[k];else it[k]={ok:adm=='1',rev:r.created};
   try{await db.doc('rentreview/'+u).set({items:it})}catch(x){admDraw();$('admMsg').textContent=t('saveFail')}});
 // group figures: nothing is worked out for fewer than 3 different people, and small street groups are left out altogether
-function rentStats(L){
+function rentStats(All){const L=All.filter(x=>!x.r.city);
   const cut=(new Date().getFullYear()-2)+'-01',ppl=a=>new Set(a.map(x=>x.u)).size,rents=a=>a.map(x=>x.r.rent),g=a=>ppl(a)>=PPL?{n:a.length,med:r50(med(rents(a)))}:{n:a.length};
   const last={};L.forEach(x=>{const k=x.u+'|'+homeKey(x.r);if(!last[k]||x.r.since>last[k].r.since)last[k]=x});const now=Object.values(last).filter(x=>x.r.since>=cut),BK=['all','1-2','2.5-3','3.5-4','4.5+'],inB=(a,k)=>k=='all'?a:a.filter(x=>rBucket(x.r.rooms)==k),by=[],y=[],det=[],st=[],rooms=[];
   BK.forEach(k=>{const a=inB(now,k);by.push({k,...g(a)});[...new Set(inB(L,k).map(x=>x.r.since.slice(0,4)))].sort().forEach(yr=>{const v=g(inB(L,k).filter(x=>x.r.since.startsWith(yr)));if(v.med)y.push({k,y:+yr,...v})});
     if(k!='all')[...['s','m','l','x'].map(v=>['s:'+v,x=>x.r.size==v]),...['g','a','b'].map(v=>['f:'+v,x=>x.r.floor==v]),...['out','lift','park','reno','furn'].map(v=>['e:'+v,x=>(x.r.extras||[]).includes(v)])].forEach(([d,f])=>{const v=g(a.filter(f));if(v.med)det.push({k,d,...v})})});
   [...new Set(now.map(x=>String(x.r.rooms)))].sort().forEach(k=>rooms.push({k,...g(now.filter(x=>String(x.r.rooms)==k))}));
   [...new Set(now.map(x=>x.r.street))].sort().forEach(s=>[...new Set(now.map(x=>String(x.r.rooms)))].sort().forEach(k=>{const a=now.filter(x=>x.r.street==s&&String(x.r.rooms)==k),v=g(a);if(v.med){const q=rents(a);st.push({s,k,...v,lo:Math.round(Math.min(...q)/100)*100,hi:Math.round(Math.max(...q)/100)*100})}}));
-  return {n:L.length,by,rooms,st,y,det}}
-const stStr=o=>JSON.stringify([o.n,...['by','rooms','st','y','det'].map(k=>(o[k]||[]).map(g=>['k','s','y','d','n','med','lo','hi'].map(f=>g[f]??null)))]);
+  // other towns: one figure for a size in the town, and in the neighborhood, once 3 people shared
+  const lo={},ci=[];All.filter(x=>x.r.city).forEach(x=>{const k=x.u+'|'+homeKey(x.r);if(!lo[k]||x.r.since>lo[k].r.since)lo[k]=x});
+  const nc=Object.values(lo).filter(x=>x.r.since>=cut),G={};nc.forEach(x=>[...new Set(['',x.r.hood])].forEach(h=>{const k=[x.r.city,h,rBucket(x.r.rooms)].join('|');(G[k]=G[k]||[]).push(x)}));
+  Object.keys(G).sort().forEach(q=>{const v=g(G[q]),[c,h,k]=q.split('|');if(v.med)ci.push({c,h,k,...v})});
+  return {n:L.length,by,rooms,st,y,det,ci}}
+const stStr=o=>JSON.stringify([o.n,...['by','rooms','st','y','det','ci'].map(k=>(o[k]||[]).map(g=>['k','s','y','d','c','h','n','med','lo','hi'].map(f=>g[f]??null)))]);
 async function admSync(){if(!isAdm||!db||!aR||!aV||!stLoaded||stBusy)return;const o=rentStats(admList().filter(x=>x.v>0));if(stStr(o)==stStr(RST))return;
-  stBusy=true;let ok=true;try{await db.doc('rentstats/now').set({...o,updated:Date.now()});RST=o;repList();streetDetail();refreshCard();rcDraw()}catch(x){ok=false;if($('admMsg'))$('admMsg').textContent=t('saveFail')}stBusy=false;if(ok)admSync()}
+  stBusy=true;let ok=true;try{await db.doc('rentstats/now').set({...o,updated:Date.now()});RST=o;ilRents();repList();streetDetail();refreshCard();rcDraw()}catch(x){ok=false;if($('admMsg'))$('admMsg').textContent=t('saveFail')}stBusy=false;if(ok)admSync()}
 $('reportForm').addEventListener('submit',e=>{
   e.preventDefault();const pick=n=>[...document.querySelectorAll(`input[name=${n}]:checked`)].map(x=>x.value),d=new Date(),now=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
-  const v={street:$('rStreet').value,rooms:$('rRooms').value,rent:parseInt($('rRent').value.replace(/\D/g,''),10),since:$('rSince').value,size:pick('rSize')[0]||'',floor:pick('rFloor')[0]||'',extras:pick('rExtra'),num:$('rNum').value.replace(/\D/g,'')};
-  const err=!v.street?['errStreet','rStreet']:!v.rooms?['errRooms','rRooms']:!okRent(v.rent)?['errRent','rRent']:!/^\d{4}-\d{2}$/.test(v.since)||v.since>now||v.since<'1990-01'?['errSince','rSince']:null;
+  const v={...(isIL()?{city:String(plC),hood:String(plH)}:{}),street:$('rStreet').value,rooms:$('rRooms').value,rent:parseInt($('rRent').value.replace(/\D/g,''),10),since:$('rSince').value,size:pick('rSize')[0]||'',floor:pick('rFloor')[0]||'',extras:pick('rExtra'),num:$('rNum').value.replace(/\D/g,'')};
+  const err=!v.street&&!v.city?['errStreet','rStreet']:!v.rooms?['errRooms','rRooms']:!okRent(v.rent)?['errRent','rRent']:!/^\d{4}-\d{2}$/.test(v.since)||v.since>now||v.since<'1990-01'?['errSince','rSince']:null;
   const hs=rHist.map((h,i)=>({i,y:+h.y,rent:parseInt(String(h.v).replace(/\D/g,''),10)})).filter(h=>h.rent),hb=!err&&(hs.find(h=>!okRent(h.rent))||hs.find((h,i)=>h.y>=+v.since.slice(0,4)||hs.findIndex(q=>q.y==h.y)!=i));
   if(!err)v.hist=hs.map(h=>({since:h.y+v.since.slice(4),rent:h.rent}));
   $('rvMsg').hidden=true;if(hb){msg(okRent(hb.rent)?'rhErr':'errRent');$('rHist').querySelector(`[data-hv="${hb.i}"]`).focus();return}
@@ -2630,7 +2743,7 @@ $('hoodTabs').addEventListener('click',e=>{const k=e.target.closest('button[data
   if(hoodTab)$(hoodTab=='schools'?'schools':'hoodPanel').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 $('hoodFind').addEventListener('input',hoodDraw);$('schFind').addEventListener('input',schoolsDraw);
 $('hoodMap').addEventListener('click',hoodToMap);$('schMap').addEventListener('click',hoodToMap);
-$('plBtn').addEventListener('click',plOpen);let plFrom=null;$('sArea').addEventListener('click',()=>{plOpen();plFrom=$('sArea');$('plQ').focus()});$('plDlg').addEventListener('close',()=>setTimeout(()=>{plFrom=null}));$('plOther').addEventListener('click',plOpen);$('plX').addEventListener('click',()=>$('plDlg').close());
+$('plBtn').addEventListener('click',plOpen);let plFrom=null;['sArea','sArea2','sArea3'].forEach(id=>$(id).addEventListener('click',()=>{plOpen();plFrom=$(id);$('plQ').focus()}));$('plDlg').addEventListener('close',()=>setTimeout(()=>{plFrom=null}));$('plOther').addEventListener('click',plOpen);$('plX').addEventListener('click',()=>$('plDlg').close());
 $('plDlg').addEventListener('click',e=>{if(e.target===$('plDlg'))$('plDlg').close()});
 $('plQ').addEventListener('input',()=>plDraw());$('hmPick').addEventListener('click',()=>{plOpen();$('plQ').focus()});
 $('plCities').addEventListener('click',e=>{const b=e.target.closest('[data-plcity]');if(!b)return;const c=PLACES.find(x=>x.id==b.dataset.plcity);$('plQ').value='';if(c.hoods.length==1){plGo(c.id,c.hoods[0].id);return}plDraw(c.id);$('plHoodT').tabIndex=-1;$('plHoodT').focus({preventScroll:true});$('plHoodT').scrollIntoView({block:'start'})});
@@ -2655,8 +2768,8 @@ window.claude?.use?.('db').then(d=>{
   db=d;
   db.doc('rentstats/now').onSnapshot(x=>{
     clearTimeout(timer);repState='ok';stLoaded=!x.metadata?.fromCache;const d=x.exists?x.data():{},ar=k=>(Array.isArray(d[k])?d[k]:[]).filter(g=>g&&typeof g.n=='number'&&(g.med==null||okRent(g.med)));
-    RST={n:+d.n||0,by:ar('by'),rooms:ar('rooms'),st:ar('st').filter(g=>typeof g.s=='string'&&g.med&&okRent(g.lo)&&okRent(g.hi)),y:ar('y'),det:ar('det').filter(g=>typeof g.d=='string'&&g.med)};
-    repList();streetDetail();refreshCard();rcDraw();admSync();
+    RST={n:+d.n||0,by:ar('by'),rooms:ar('rooms'),st:ar('st').filter(g=>typeof g.s=='string'&&g.med&&okRent(g.lo)&&okRent(g.hi)),y:ar('y'),det:ar('det').filter(g=>typeof g.d=='string'&&g.med),ci:ar('ci').filter(g=>typeof g.c=='string'&&typeof g.h=='string'&&g.med)};
+    ilRents();repList();streetDetail();refreshCard();rcDraw();admSync();
   },()=>{clearTimeout(timer);repState='slow';repList();refreshCard();rcDraw()});
   rentLive();
   const ft=setTimeout(()=>{if(factState=='loading'){factState='slow';refreshCard()}},10000);

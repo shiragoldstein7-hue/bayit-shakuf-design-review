@@ -40,7 +40,7 @@ for sid,n,items in small:
 if b[1]: write(f's{k}',b[1])
 bs=[];SITE=os.environ.get('SITE',os.path.dirname(os.path.abspath(__file__))+'/../../site')
 for p in sorted(glob.glob(SITE+'/sales-*.json')):
-    R=json.load(open(p))['rows'];v=[r[6] for r in R if r[7] in(1,3) and r[4]==4 and r[0]>=20250101];h=os.path.basename(p)[6:-5];bs.append([h,'','',len(R),'',int(st.median(v)) if len(v)>=8 and h!='other' else 0])
+    R=json.load(open(p))['rows'];v=[r[6] for r in R if r[7] in(1,3) and r[4]==4 and r[0]>=20250101];h=os.path.basename(p)[6:-5];bs.append([h,'','',sum(r[0]>=20150101 for r in R),'',int(st.median(v)) if len(v)>=8 and h!='other' else 0])
 cities.append(['beit-shemesh','Beit Shemesh','בית שמש',sum(x[3] for x in bs),bs]);cities.sort(key=lambda c:-c[3])
 DI=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/dist.json'))  # district (1-6) from tools/rents/build.py, for the rent averages
 for c in cities: c.append(DI.get(c[0],0))
