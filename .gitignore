@@ -1,0 +1,12 @@
+.env*
+node_modules/
+__pycache__/
+*.png
+tools/bs/cells/
+tools/bs/own/
+tools/bs/out/
+tools/bs/adr.json
+tools/nat/bs.csv
+tools/mm/zip/
+tools/mm/mm.zip
+tools/hey/

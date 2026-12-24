@@ -1,1 +1,30 @@
-# bayit-shakuf-design-review
+# Bayit Shakuf (בית שקוף)
+
+A free, non-profit site that makes housing prices in Beit Shemesh open to everyone, in English and Hebrew. Live preview: https://claude.ai/artifact/UoDgwYeSUsojzszvMnyJeK
+
+## What is here
+
+- `site/`: the site itself. `index.html` is the whole page; the JSON files are its data (sales, map and schools per neighborhood). This is the source of truth.
+- `design/directions/`: an earlier page of design directions.
+- `tools/`: the scripts and source copies that make the data files.
+
+To look at the site locally, run `python3 -m http.server` inside `site/` and open the address it prints. Saving rent reports only works on the live page.
+
+## Rebuilding the data
+
+    cd tools/bs
+    mkdir -p out && tar -xzf lots.tgz && gunzip -k ../nat/bs.csv.gz
+    python3 build2.py    # out/sales-*.json
+    python3 maps.py      # out/map-*.json, schools (needs pyproj and ../hey/sch.json)
+
+`tools/hey/sch.json` (Education Ministry list) is left out because many kindergarten names are a person's name. `tools/mm/` matches lots to official Mechir LaMishtaken projects; its map file is the Housing Ministry layer `gis_dira.zip` on data.gov.il. `tools/review/` holds the browser checks; they need a local server for `site/` on port 8773, and `FONT_DIR` set to a `node_modules` folder holding the `@fontsource-variable` fonts.
+
+## Sources
+
+- Sale records: Israel Tax Authority, through the open archive Girsaot LaAm (over.org.il), dataset `fd06f5ae-8a4f-4120-b275-8a514ad23499`, to early September 2026. Lots and addresses are from the same archive.
+- Mechir LaMishtaken projects and prices: Ministry of Construction and Housing, data.gov.il.
+- Schools: Ministry of Education, data.gov.il. Rents: Central Bureau of Statistics; nadlan.gov.il for RBS Alef.
+- RBS Alef map, shuls and stops: © OpenStreetMap contributors (ODbL).
+- Photo credits are shown on the site.
+
+"First sale", "from the kablan" and "Mechir LaMishtaken" are worked out from the records, not stated in them. The site's About page explains how.

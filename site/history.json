@@ -1,0 +1,76 @@
+{
+ "34269-6": {
+  "tenders": [
+   {
+    "id": "137/2001",
+    "src": "https://apps.land.gov.il/MichrazimSite/#/michraz/20010137",
+    "date": "2001-11-21",
+    "units": 65,
+    "shared": 1,
+    "winner": "יסודות צור יוזמות (1995) בע\"מ",
+    "price": 5111111
+   }
+  ],
+  "permit": "2002-09-05",
+  "permitSrc": "https://www.handasabs.org.il/tikbinyan/#building/40800020",
+  "dev": "יסודות צור יוזמה בע\"מ"
+ },
+ "34271-27": {
+  "tenders": [
+   {
+    "id": "315/2004",
+    "src": "https://apps.land.gov.il/MichrazimSite/#/michraz/20040315",
+    "date": "2005-02-23",
+    "units": 20,
+    "winner": "טרקלין יזום ובניה בע\"מ",
+    "price": 4066666
+   }
+  ]
+ },
+ "34269-12": {
+  "tenders": [
+   {
+    "id": "378/2011",
+    "src": "https://apps.land.gov.il/MichrazimSite/#/michraz/20110378",
+    "date": "2012-02-08",
+    "winner": "יסודות צור בע\"מ",
+    "price": 4095000
+   }
+  ]
+ },
+ "34271-75": {
+  "tenders": [
+   {
+    "id": "127/2017",
+    "src": "https://apps.land.gov.il/MichrazimSite/#/michraz/20170127",
+    "date": "2018-12-26",
+    "units": 44,
+    "shared": 1,
+    "winner": "א.י.א. ניהול ברמה בע\"מ",
+    "price": 19350591
+   }
+  ]
+ },
+ "34271-76": {
+  "tenders": [
+   {
+    "id": "127/2017",
+    "src": "https://apps.land.gov.il/MichrazimSite/#/michraz/20170127",
+    "date": "2018-12-26",
+    "units": 44,
+    "shared": 1,
+    "winner": "א.י.א. ניהול ברמה בע\"מ",
+    "price": 19350591
+   }
+  ]
+ },
+ "34270-31": {
+  "permit": "1997-01-26",
+  "permitSrc": "https://www.handasabs.org.il/tikbinyan/#building/40000560",
+  "dev": "חב' קים לוסטיגמן בע\"מ"
+ },
+ "34269-8": {
+  "permit": "1997-03-06",
+  "permitSrc": "https://www.handasabs.org.il/tikbinyan/#building/40600150"
+ }
+}
