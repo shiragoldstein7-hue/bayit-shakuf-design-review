@@ -42,6 +42,8 @@ bs=[];SITE=os.environ.get('SITE',os.path.dirname(os.path.abspath(__file__))+'/..
 for p in sorted(glob.glob(SITE+'/sales-*.json')):
     R=json.load(open(p))['rows'];v=[r[6] for r in R if r[7] in(1,3) and r[4]==4 and r[0]>=20250101];h=os.path.basename(p)[6:-5];bs.append([h,'','',len(R),'',int(st.median(v)) if len(v)>=8 and h!='other' else 0])
 cities.append(['beit-shemesh','Beit Shemesh','בית שמש',sum(x[3] for x in bs),bs]);cities.sort(key=lambda c:-c[3])
+DI=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/dist.json'))  # district (1-6) from tools/rents/build.py, for the rent averages
+for c in cities: c.append(DI.get(c[0],0))
 json.dump({'_about':'Every town in the site. For each: id, English name, Hebrew name, number of sales, and its neighborhoods (id, English, Hebrew, sales, file under il/, typical 4-room second-hand price since January 2025 or 0, 1 = the whole town / 2 = sales with no known neighborhood). Sources: GovMap sales list and the Israel Tax Authority list, both from the open archive over.org.il.','cities':cities},open(OUT+'/places.json','w'),ensure_ascii=False,separators=(',',':'))
 print('towns',len(cities),'neighborhoods',sum(len(c[4]) for c in cities),'sales',sum(c[3] for c in cities),'files',nf,'MB',round(size/1e6,1),'largest KB',max(os.path.getsize(p) for p in glob.glob(OUT+'/il/*'))//1000,'places KB',os.path.getsize(OUT+'/places.json')//1000)
 if __name__=='__main__':

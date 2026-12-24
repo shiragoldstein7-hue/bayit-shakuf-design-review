@@ -34,7 +34,8 @@ To look at the site locally, run `python3 -m http.server` inside `site/` and ope
 - Sale records: Israel Tax Authority, through the open archive Girsaot LaAm (over.org.il), dataset `fd06f5ae-8a4f-4120-b275-8a514ad23499`, to September 2026. Lots and addresses are from the same archive.
 - Addresses, floors and about 2,600 more sales: the GovMap sales list, through the same archive, dataset `4174aac2-c8b2-443e-9425-3773ce47c8da`, copy of 4 December 2026. `tools/govmap/extract.py` cuts it down to Beit Shemesh and `tools/bs/link.py` matches it to the tax file.
 - Mechir LaMishtaken projects and prices: Ministry of Construction and Housing, data.gov.il.
-- Schools: Ministry of Education, data.gov.il. Rents: Central Bureau of Statistics; nadlan.gov.il for RBS Alef.
+- Schools: Ministry of Education, data.gov.il.
+- Rents: Central Bureau of Statistics table 4.9 (17 big cities and 6 districts); nadlan.gov.il for RBS Alef. `tools/rents/build.py` reads the table and the data.gov.il list of localities, which says which district a town is in.
 - RBS Alef map, shuls and stops: © OpenStreetMap contributors (ODbL).
 - Photo credits are shown on the site.
 

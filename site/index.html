@@ -80,7 +80,7 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 #streetDetail{margin-top:22px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
 form.report{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-form.report .full{grid-column:1/-1}.il #s-rent section:not(:has(#rentCheck)),.il #s-rent #rentCheck~*,.il #s-rent .intro,.il #jumpBar[data-k=rent]{display:none}.swp{padding-top:14px}.swp>.wrap{width:100%}.swp[hidden]{display:none}.swB{display:flex;background:light-dark(#e6e0d2,#232f45);padding:4px;gap:4px;border-radius:var(--r);max-width:460px}.swB a{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:4px 10px;border-radius:7px;color:var(--ink);text-decoration:none;font-weight:600;font-size:var(--t1);line-height:1.25}.swB a[aria-current]{background:var(--accbg);color:#fff}.swp .note{margin:8px 0 0}#rHist .hr{display:grid;grid-template-columns:7em minmax(0,1fr) 48px;gap:10px;align-items:end;margin:0 0 10px}#rHist .hr button{min-height:48px;padding:0}.hy{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.hy li{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:10px;align-items:center}.hy i{display:block;height:14px;border-radius:4px;background:var(--acc);width:var(--w)}.hy b{font-variant-numeric:tabular-nums}.hyD{margin-top:12px}
+form.report .full{grid-column:1/-1}.il #s-rent section:not(:has(#rentCheck)),.il #s-rent #rentCheck~*:not(#ilRents),.il #s-rent .intro,.il #jumpBar[data-k=rent]{display:none}.rl{list-style:none;margin:12px 0 0;padding:0}.rl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--line)}.rl b{font-size:var(--t3);font-variant-numeric:tabular-nums}.rl small{grid-column:1/-1;color:var(--mute);font-size:var(--t1)}.rl small:empty{display:none}body:not(.il) .ilO{display:none}.swp{padding-top:14px}.swp>.wrap{width:100%}.swp[hidden]{display:none}.swB{display:flex;background:light-dark(#e6e0d2,#232f45);padding:4px;gap:4px;border-radius:var(--r);max-width:460px}.swB a{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:4px 10px;border-radius:7px;color:var(--ink);text-decoration:none;font-weight:600;font-size:var(--t1);line-height:1.25}.swB a[aria-current]{background:var(--accbg);color:#fff}.swp .note{margin:8px 0 0}#rHist .hr{display:grid;grid-template-columns:7em minmax(0,1fr) 48px;gap:10px;align-items:end;margin:0 0 10px}#rHist .hr button{min-height:48px;padding:0}.hy{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.hy li{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:10px;align-items:center}.hy i{display:block;height:14px;border-radius:4px;background:var(--acc);width:var(--w)}.hy b{font-variant-numeric:tabular-nums}.hyD{margin-top:12px}
 .psG{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:8px 0 24px}.psG .chart{margin:0}.psG .kv{font-size:var(--t2);margin:12px 0}
 .optH{margin:14px 0 2px;font:700 var(--t3)/1.3 var(--fh)}
 .pick{border:0;padding:0;margin:0}.pick legend{padding:0;margin-bottom:6px}.pick>div{display:flex;flex-wrap:wrap;gap:8px}
@@ -503,7 +503,7 @@ button.primary,button.ghost,.ghostA,.go{font-size:var(--t2);font-weight:600;min-
 <section class="whr"><div class="wrap"><h2 data-t="whT"></h2><button type="button" id="hmPick" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span data-t="hmPick"></span></button><p class="whN"><span id="whK"></span> <b id="whP"></b></p></div></section>
 <section class="px"><div class="wrap">
   <div>
-    <div class="pxB"><div class="seg noil" role="group" id="pxM"></div><div class="seg" role="group" id="pxRm"></div></div>
+    <div class="pxB"><div class="seg" role="group" id="pxM"></div><div class="seg" role="group" id="pxRm"></div></div>
     <div aria-live="polite"><h1 id="pxT"></h1><p class="pxN" id="pxN"></p></div>
     <div class="pxR" id="pxR"><i></i><b class="lo"></b><b class="hi"></b><span data-t="pxHalf"></span></div>
     <p class="src" id="pxS"></p>
@@ -658,6 +658,7 @@ button.primary,button.ghost,.ghostA,.go{font-size:var(--t2);font-weight:600;min-
       </form>
       <div id="rcOut" aria-live="polite"></div>
     </div>
+    <div class="chart ilO" id="ilRents"></div>
     <div class="chart">
       <h3 id="jrTyp" data-t="rentChart">4-room median rent, per month</h3>
       <p data-t="rentChartSub">Pick a size. The residents' figure updates as people add what they pay.</p>
@@ -795,6 +796,11 @@ const svURL=a=>{const p=MAP&&MAP.ll&&MAP.ll[a];return p?`https://www.google.com/
 // CBS Table 4.9 (Price Statistics Monthly 10/2026), Beit Shemesh: [average ₪, sampling error ₪] for 2024 (annual), 2025 Q1 .. 2026 Q3
 const CBS={"all":[[4077,60],[4227,65],[4353,65],[4550,79],[4666,87],[4859,100],[4927,100],[5078,99]],"2.5-3":[[3527,43],[3748,52],[3889,53],[4095,97],[4216,104],[4355,106],[4438,111],[4500,87]],"3.5-4":[[4313,73],[4432,89],[4505,91],[4696,94],[4808,101],[4910,109],[4993,108],[5164,116]],"4.5+":[[5499,160],[5836,179],[5972,181],[6262,229],[6581,289],[6796,328],[6810,303],[6956,300]]};
 const CBS_ISR={"all":5132,"2.5-3":4492,"3.5-4":5497,"4.5+":7195};
+const RENTS={"il":{"all":[5132,16],"1-2":[3789,36,3758],"2.5-3":[4492,22,4405],"3.5-4":[5497,27,5401],"4.5+":[7195,51]},"d1":{"all":[5371,43],"1-2":[3801,82,3748],"2.5-3":[4828,52,4665],"3.5-4":[6114,69,5861],"4.5+":[7579,124]},"d2":{"all":[3289,41],"1-2":[2253,62,2275],"2.5-3":[2759,41,2687],"3.5-4":[3548,55,3433],"4.5+":[4856,118]},"d3":{"all":[3743,33],"1-2":[2454,40,2444],"2.5-3":[3207,31,3138],"3.5-4":[4119,45,3981],"4.5+":[5718,111]},"d4":{"all":[5544,30],"1-2":[3385,49,3356],"2.5-3":[4440,30,4286],"3.5-4":[5668,34,5479],"4.5+":[7590,63]},"d5":{"all":[6500,33],"1-2":[4896,53,4774],"2.5-3":[5969,43,5809],"3.5-4":[7296,61,7096],"4.5+":[9497,127]},"d6":{"all":[3732,28],"1-2":[2671,53,2592],"2.5-3":[3181,33,3139],"3.5-4":[4048,37,3928],"4.5+":[5237,85]},"70":{"all":[4468,61],"1-2":[3103,110,3065],"2.5-3":[3917,68,3843],"3.5-4":[4900,67,4827],"4.5+":[6237,170]},"7100":{"all":[3708,48],"1-2":[2776,95,2646],"2.5-3":[3242,50,3203],"3.5-4":[4042,50,3957],"4.5+":[4906,151]},"9000":{"all":[3198,49],"1-2":[2408,112,2300],"2.5-3":[2774,51,2753],"3.5-4":[3520,62,3385],"4.5+":[4936,132]},"beit-shemesh":{"all":[5078,99],"2.5-3":[4500,87,4095],"3.5-4":[5164,116,4696],"4.5+":[6956,300]},"6100":{"all":[4529,58],"1-2":[3442,91,3231],"2.5-3":[4270,62,4055],"3.5-4":[5087,83,5031],"4.5+":[6358,250]},"6200":{"all":[4459,53],"1-2":[3786,86,3535],"2.5-3":[4154,49,4042],"3.5-4":[5279,104,5310],"4.5+":[7245,270]},"6400":{"all":[6834,142],"1-2":[4571,309,4517],"2.5-3":[5708,169,5377],"3.5-4":[7127,144,6886],"4.5+":[9401,295]},"6500":{"all":[4107,94],"1-2":[2736,106,2673],"2.5-3":[3542,95,3379],"3.5-4":[4462,99,4274],"4.5+":[5471,288]},"6600":{"all":[4985,60],"1-2":[3495,99,3598],"2.5-3":[4339,53,4213],"3.5-4":[5488,70,5346],"4.5+":[7056,165]},"4000":{"all":[3438,36],"1-2":[2480,50,2448],"2.5-3":[3138,35,3082],"3.5-4":[4099,57,3938],"4.5+":[5502,146]},"3000":{"all":[5410,49],"1-2":[3848,88,3790],"2.5-3":[4917,61,4748],"3.5-4":[6257,80,6018],"4.5+":[7733,146]},"6900":{"all":[6237,117],"2.5-3":[4815,127,4657],"3.5-4":[6092,113,5939],"4.5+":[7934,199]},"7400":{"all":[4866,79],"1-2":[3078,86,3108],"2.5-3":[4172,75,3996],"3.5-4":[5334,91,5204],"4.5+":[6822,220]},"7900":{"all":[5215,63],"1-2":[3391,80,3365],"2.5-3":[4239,55,4141],"3.5-4":[5402,65,5179],"4.5+":[7190,127]},"8300":{"all":[5331,64],"1-2":[3700,93,3596],"2.5-3":[4744,60,4523],"3.5-4":[5615,74,5446],"4.5+":[7530,230]},"8400":{"all":[4997,71],"1-2":[3336,119,3188],"2.5-3":[4189,71,4017],"3.5-4":[5144,77,4965],"4.5+":[6620,154]},"8600":{"all":[5974,65],"1-2":[4242,73,4102],"2.5-3":[5549,68,5302],"3.5-4":[6864,94,6643],"4.5+":[8426,235]},"5000":{"all":[7488,62],"1-2":[5519,74,5441],"2.5-3":[7160,72,7045],"3.5-4":[8919,122,8739],"4.5+":[11432,234]}};
+// CBS table 4.9, July to September 2026: [average rent, sampling error, a year earlier]. Big cities by their code, districts d1 to d6, il = all of Israel
+// the closest official figure for a town: its own, else its district's, else the country's
+const rentRef=c=>c&&RENTS[c.id]?{lv:'city',d:RENTS[c.id],n:c}:c&&c.di&&RENTS['d'+c.di]?{lv:'dist',d:RENTS['d'+c.di],n:RDIST[c.di]}:{lv:'il',d:RENTS.il,n:{en:'all of Israel',he:'כל הארץ'}};
+const RDIST=[0,{en:'the Jerusalem District',he:'מחוז ירושלים'},{en:'the North District',he:'מחוז הצפון'},{en:'the Haifa District',he:'מחוז חיפה'},{en:'the Center District',he:'מחוז המרכז'},{en:'the Tel Aviv District',he:'מחוז תל אביב'},{en:'the South District',he:'מחוז הדרום'}];
 const CBS_P=[[2024],[2025,1],[2025,2],[2025,3],[2025,4],[2026,1],[2026,2],[2026,3]];
 let cbsRooms='3.5-4';
 const QEN=['Jan–Mar','Apr–Jun','Jul–Sep','Oct–Dec'],QHE=['ינו׳–מרץ','אפר׳–יוני','יולי–ספט׳','אוק׳–דצמ׳'];
@@ -915,7 +921,7 @@ rcInc:(a,b,p)=>`From ${a} to ${b}: ${p>=0?'up':'down'} ${Math.abs(p)}%.`,
 rcNadYr:(a,qa,b,qb,p)=>`Typical 4-room rent in RBS Alef: ${a} in ${qa}, ${b} in ${qb} (${p>=0?'+':''}${p}%).`,
 rcCbsYr:(k,a,qa,b,qb,p)=>`Beit Shemesh average, ${k}: ${a} in ${qa}, ${b} in ${qb} (${p>=0?'+':''}${p}%).`,
 rcCaveat:'These are typical figures (medians and averages), not a price for any one apartment. Size, floor, condition, a balcony, parking or furniture can all make a rent higher or lower.',
-rcAdd:'Add this rent to the resident reports',cbsRoomNames:{'all':'All sizes','2.5-3':'2.5–3 rooms','3.5-4':'3.5–4 rooms','4.5+':'4.5 rooms or more'},
+rcAdd:'Add this rent to the resident reports',cbsRoomNames:{'all':'All sizes','1-2':'1–2 rooms','2.5-3':'2.5–3 rooms','3.5-4':'3.5–4 rooms','4.5+':'4.5 rooms or more'},
 cbsPeriod:([y,q])=>q?`${QEN[q-1]} ${y}`:`${y} (year average)`,cbsErr:(e)=>`± ${e}`,
 cbsIsr:(v)=>`All of Israel, same size, Jul–Sep 2026: ${v} a month. Each figure comes from a survey, so it has a margin of error; tap a bar to see it.`,
 cbsDiff:'This is a city-wide average from a survey of leases, so it differs from the neighborhood\'s typical rent above (a median from nadlan.gov.il). Neither is a figure for a single building.',
@@ -1101,7 +1107,7 @@ rcInc:(a,b,p)=>`מ-${a} ל-${b}: ${p>=0?'עלייה':'ירידה'} של ${Math.a
 rcNadYr:(a,qa,b,qb,p)=>`שכירות אופיינית ל-4 חדרים ברמת בית שמש א: ${a} ב${qa}, ${b} ב${qb} (${p>=0?'+':''}${p}%).`,
 rcCbsYr:(k,a,qa,b,qb,p)=>`ממוצע בית שמש, ${k}: ${a} ב${qa}, ${b} ב${qb} (${p>=0?'+':''}${p}%).`,
 rcCaveat:'אלה נתונים אופייניים (חציונים וממוצעים), לא מחיר של דירה מסוימת. גודל, קומה, מצב הדירה, מרפסת, חניה או ריהוט יכולים להעלות או להוריד את שכר הדירה.',
-rcAdd:'הוסיפו את שכר הדירה הזה לדיווחי התושבים',cbsRoomNames:{'all':'כל הגדלים','2.5-3':'2.5–3 חדרים','3.5-4':'3.5–4 חדרים','4.5+':'4.5 חדרים ומעלה'},
+rcAdd:'הוסיפו את שכר הדירה הזה לדיווחי התושבים',cbsRoomNames:{'all':'כל הגדלים','1-2':'1–2 חדרים','2.5-3':'2.5–3 חדרים','3.5-4':'3.5–4 חדרים','4.5+':'4.5 חדרים ומעלה'},
 cbsPeriod:([y,q])=>q?`${QHE[q-1]} ${y}`:`${y} (ממוצע שנתי)`,cbsErr:(e)=>`± ${e}`,
 cbsIsr:(v)=>`כל הארץ, אותו גודל, יולי–ספט׳ 2026: ${v} לחודש. כל נתון מגיע מסקר, ולכן יש לו טווח טעות: געו בעמודה כדי לראות אותו.`,
 cbsDiff:'זה ממוצע לכל העיר מתוך סקר של חוזי שכירות, ולכן הוא שונה מהשכירות האופיינית בשכונה שלמעלה (חציון מאתר nadlan.gov.il). אף אחד מהם אינו נתון של בניין מסוים.',
@@ -1278,19 +1284,19 @@ Object.assign(TYPES_HE,{'Residential (unspecified)':'מגורים','Cottage (ter
 Object.assign(T.en,{bTag:'Israel open home prices',hmPick:'Choose your city',hmCover:'Sale prices from all over Israel.',plFindC:'City or neighborhood',plPh:'e.g. Ramot, Haifa, גילה',plBig:'Biggest cities',plCities:'Cities and towns',plHoodsQ:'Neighborhoods',plHoodsIn:c=>`Neighborhoods in ${c}`,plNoHit:'Nothing by that name. Try another spelling, or Hebrew.',plNs:n=>`${nf(n)} sales`,plM4:p=>`4 rooms: about ${p}`,
 cmT:c=>`Compare neighborhoods in ${c}`,cmP:'Typical price of a second-hand 4-room apartment since January 2025, from cheapest to priciest. Areas with fewer than 8 such sales are left out.',cmMore:n=>`Show all ${n}`,cmLess:()=>'Show fewer',
 ilRent:'We do not have rents for this city yet. For now, rents cover Beit Shemesh only. Sale prices are here.',ilHood:'We do not have schools and nearby places for this city yet. Sale prices are here.',ilGo:'See sale prices',
-hmF1:'Sale prices are the ones reported to the government, not asking prices. They cover all of Israel from 2015 to 2026, and Beit Shemesh from 1998. Rents come from official figures and cover Beit Shemesh only.',
+hmF1:'Sale prices are the ones reported to the government, not asking prices. They cover all of Israel from 2015 to 2026, and Beit Shemesh from 1998. Rents are official averages from the Central Bureau of Statistics: for 17 big cities, and by district for other towns.',
 k2il:'The first time this apartment was sold, new from the kablan (the builder). The sale record does not say this itself. We work it out from the year it was built and from having no earlier sale. For this city we do not mark Mechir LaMishtaken yet, so this may be one of those sales, at a lower price.',
 about1:'Sale prices come from two government lists: the one reported to the Israel Tax Authority, and the sales list on GovMap, the government map site. We take both from Girsaot LaAm (over.org.il), an open archive of public records, and match them sale by sale. GovMap gives the address, floor and neighborhood. The Tax Authority list gives the year the building was built, and sales GovMap does not have. Beit Shemesh goes back to 1998 and the rest of Israel to 2015. The latest sales are from autumn 2026. Mechir LaMishtaken projects in Beit Shemesh are from the Housing Ministry on data.gov.il.',
 about2:'Each home sale is marked second-hand or first sale from the kablan. The sale record itself does not say this, so we work it out. A first sale is one in the years a building was new, with no earlier sale of that apartment. In Beit Shemesh we also mark Mechir LaMishtaken, when the Housing Ministry lists the lot in the program and the price is close to the price set for it. Elsewhere those sales are not marked yet, so they can pull down the price of new homes. Some labels may be wrong, and "likely" marks the less certain ones. Part-share sales, shops, land and unusual prices are listed but left out of the typical prices.',
-about3:'Sales in the last few weeks, which take time to be reported. An address or floor for some sales. Where the exact house is not known we show a range of numbers, or the nearest street, which can be wrong at a corner. A small number of sales whose town is not recorded. Rents, schools and nearby places outside Beit Shemesh. Neighborhood names and borders are the ones GovMap uses, and the English names of streets and neighborhoods are approximate spellings.'});
+about3:'Sales in the last few weeks, which take time to be reported. An address or floor for some sales. Where the exact house is not known we show a range of numbers, or the nearest street, which can be wrong at a corner. A small number of sales whose town is not recorded. Rents for single neighborhoods and small towns. Schools and nearby places outside Beit Shemesh. Neighborhood names and borders are the ones GovMap uses, and the English names of streets and neighborhoods are approximate spellings.'});
 Object.assign(T.he,{bTag:'מחירי דירות פתוחים בישראל',hmPick:'בחירת עיר',hmCover:'מחירי מכירה מכל הארץ.',plFindC:'עיר או שכונה',plPh:'למשל רמות, חיפה, גילה',plBig:'הערים הגדולות',plCities:'ערים ויישובים',plHoodsQ:'שכונות',plHoodsIn:c=>`שכונות ב${c}`,plNoHit:'לא מצאנו שם כזה. נסו כתיב אחר.',plNs:n=>`${nf(n)} עסקאות`,plM4:p=>`4 חדרים: בערך ${p}`,
 cmT:c=>`השוואת שכונות ב${c}`,cmP:'המחיר האופייני של דירת 4 חדרים יד שנייה מאז ינואר 2025, מהזול ליקר. אזורים עם פחות מ-8 עסקאות כאלה לא מוצגים.',cmMore:n=>`הצגת כל ה-${n}`,cmLess:()=>'הצגת פחות',
 ilRent:'עדיין אין לנו נתוני שכירות לעיר הזאת. כרגע נתוני השכירות הם מבית שמש בלבד. מחירי המכירה נמצאים כאן.',ilHood:'עדיין אין לנו בתי ספר ומקומות קרובים לעיר הזאת. מחירי המכירה נמצאים כאן.',ilGo:'למחירי המכירה',
-hmF1:'מחירי המכירה הם המחירים שדווחו לממשלה, לא מחירים מבוקשים. הם מכסים את כל הארץ מ-2015 עד 2026, ואת בית שמש מ-1998. נתוני השכירות מגיעים ממקורות רשמיים ומכסים את בית שמש בלבד.',
+hmF1:'מחירי המכירה הם המחירים שדווחו לממשלה, לא מחירים מבוקשים. הם מכסים את כל הארץ מ-2015 עד 2026, ואת בית שמש מ-1998. נתוני השכירות הם ממוצעים רשמיים של הלשכה המרכזית לסטטיסטיקה: ל-17 ערים גדולות, ולפי מחוז ליישובים אחרים.',
 k2il:'הפעם הראשונה שהדירה נמכרה, חדשה מהקבלן. הרשומה עצמה לא אומרת זאת. אנחנו מסיקים זאת משנת הבנייה ומכך שאין מכירה קודמת. בעיר הזאת אנחנו עדיין לא מסמנים מחיר למשתכן, ולכן ייתכן שזו עסקה כזאת, במחיר נמוך יותר.',
 about1:'מחירי המכירה מגיעים משתי רשימות ממשלתיות: העסקאות שדווחו לרשות המסים, ורשימת העסקאות באתר המפות הממשלתי GovMap. את שתיהן אנחנו לוקחים מ"גרסאות לעם" (over.org.il), ארכיון פתוח של מידע ציבורי, ומתאימים ביניהן עסקה אחר עסקה. GovMap נותנת את הכתובת, הקומה והשכונה. רשימת רשות המסים נותנת את שנת הבנייה, וגם עסקאות שאין ב-GovMap. בבית שמש הנתונים מתחילים ב-1998 ובשאר הארץ ב-2015. העסקאות האחרונות הן מסתיו 2026. הפרויקטים של מחיר למשתכן בבית שמש מגיעים ממשרד הבינוי והשיכון באתר data.gov.il.',
 about2:'כל מכירה של דירה מסומנת כיד שנייה או כמכירה ראשונה מהקבלן. רשומת המכירה עצמה לא אומרת זאת, ולכן אנחנו מסיקים. מכירה ראשונה היא מכירה בשנים שבהן הבניין היה חדש, בלי מכירה קודמת של אותה דירה. בבית שמש אנחנו מסמנים גם מחיר למשתכן, כשהמגרש מופיע ברשימת משרד הבינוי והשיכון והמחיר קרוב למחיר שנקבע לו. בערים אחרות העסקאות האלה עדיין לא מסומנות, ולכן הן עשויות להוריד את מחיר הדירות החדשות. ייתכנו טעויות, והמילה "כנראה" מסמנת את הפחות ודאיות. עסקאות בחלקים, חנויות, קרקעות ומחירים חריגים מוצגים אך לא נכללים במחירים האופייניים.',
-about3:'עסקאות מהשבועות האחרונים, שלוקח זמן עד שהן מדווחות. כתובת או קומה לחלק מהעסקאות. כשהבית המדויק לא ידוע אנחנו מציגים טווח מספרים או את הרחוב הקרוב, שיכול להיות שגוי בפינות. מעט עסקאות שהיישוב שלהן לא רשום. נתוני שכירות, בתי ספר ומקומות קרובים מחוץ לבית שמש. שמות השכונות והגבולות שלהן הם אלה של GovMap, והשמות באנגלית הם תעתיק משוער.'});
+about3:'עסקאות מהשבועות האחרונים, שלוקח זמן עד שהן מדווחות. כתובת או קומה לחלק מהעסקאות. כשהבית המדויק לא ידוע אנחנו מציגים טווח מספרים או את הרחוב הקרוב, שיכול להיות שגוי בפינות. מעט עסקאות שהיישוב שלהן לא רשום. נתוני שכירות לשכונה אחת או ליישוב קטן. בתי ספר ומקומות קרובים מחוץ לבית שמש. שמות השכונות והגבולות שלהן הם אלה של GovMap, והשמות באנגלית הם תעתיק משוער.'});
 Object.assign(T.en,{rhT:'Earlier years in this apartment',rhS:'Optional. Add what you paid in past years, for this apartment or one you have left. For an old apartment, put the last rent you paid above, and the earlier ones here.',rhAdd:'+ Add an earlier year',rhY:'Year',rhDel:y=>`Delete ${y}`,rhYou:'Your rent over the years',rhMine:'Rent over the years',rhErr:'Each earlier year can appear once, and must be before the lease above.',rhRepl:y=>`You already shared a rent for ${y} with the same month. Sending replaces it.`,
 rhRise:o=>o.d==0?`The same rent in ${o.a} and ${o.b}.`:`${o.d>0?'Up':'Down'} ${o.m} (${o.p}%) from ${o.a} to ${o.b}${o.py?`, about ${o.py}% a year`:''}.`});
 Object.assign(T.he,{rhT:'שנים קודמות בדירה הזאת',rhS:'לא חובה. אפשר להוסיף כמה שילמתם בשנים קודמות, בדירה הזאת או בדירה שכבר עזבתם. בדירה ישנה, כתבו למעלה את שכר הדירה האחרון ששילמתם, וכאן את הקודמים.',rhAdd:'+ הוספת שנה קודמת',rhY:'שנה',rhDel:y=>`מחיקת ${y}`,rhYou:'שכר הדירה שלכם לאורך השנים',rhMine:'שכר הדירה לאורך השנים',rhErr:'כל שנה יכולה להופיע פעם אחת, והיא צריכה להיות לפני החוזה שלמעלה.',rhRepl:y=>`כבר שיתפתם שכר דירה לשנת ${y} באותו חודש. השליחה תחליף אותו.`,
@@ -1307,6 +1313,10 @@ rcIsr:(k,q)=>`ממוצע בכל הארץ, ${k}, ${q}`,rcCiIl:c=>`עדיין אי
 rcStUnk:s=>`לא מצאנו רחוב אחד בבית שמש שמתאים ל"${s}", ולכן אין השוואה לפי רחוב. נסו חלק מהשם, למשל "דולב".`});
 Object.assign(T.en,{whT:'What homes really sell for, anywhere in Israel',hmPick:'Type a city or neighborhood',whNow:'Showing now:',whEx:'Until you choose, here is an example:',plNow:'Showing',plChange:'Change city'});
 Object.assign(T.he,{whT:'בכמה דירות באמת נמכרות, בכל הארץ',hmPick:'הקלידו עיר או שכונה',whNow:'מוצג עכשיו:',whEx:'עד שתבחרו, הנה דוגמה:',plNow:'מוצג:',plChange:'החלפת עיר'});
+Object.assign(T.en,{rcAll:'all of Israel',rcAv:(n,k,q)=>`Average for ${n}, ${k}, ${q}`,rcCiOwn:c=>`This is the average for the whole city of ${c}. Rents can be very different from one neighborhood to another.`,rcCiSz:c=>`There is no official figure for this size in ${c}, so this compares with all of Israel.`,rcCiDi:(c,d)=>`There is no official rent figure for ${c} on its own, so this uses the average for ${d}. Rents in ${c} can be quite different.`,rcCiIl:c=>`There is no official rent figure for ${c} or its area, so this compares with all of Israel. Rents in ${c} can be quite different.`,
+rlT:n=>`Average rent in ${n}`,rlHm:(n,k)=>`Average rent in ${n}, ${k}`,rlNo:c=>`There is no official figure for ${c} on its own.`,rlYr:p=>p==0?'About the same as a year earlier':`${Math.abs(p)}% ${p>0?'more':'less'} than a year earlier`,rlSrc:q=>`Per month. Central Bureau of Statistics, ${q}.`,rlHow:'From a survey of rents people really pay, not asking prices.'});
+Object.assign(T.he,{rcAll:'כל הארץ',rcAv:(n,k,q)=>`ממוצע: ${n}, ${k}, ${q}`,rcCiOwn:c=>`זה הממוצע לכל ${c}. שכר הדירה יכול להיות שונה מאוד משכונה לשכונה.`,rcCiSz:c=>`אין נתון רשמי לגודל הזה ב${c}, ולכן ההשוואה היא לכל הארץ.`,rcCiDi:(c,d)=>`אין נתון שכירות רשמי ל${c} לבדה, ולכן ההשוואה היא לממוצע ב${d}. שכר הדירה ב${c} יכול להיות שונה למדי.`,rcCiIl:c=>`אין נתון שכירות רשמי ל${c} או לאזור שלה, ולכן ההשוואה היא לכל הארץ. שכר הדירה ב${c} יכול להיות שונה למדי.`,
+rlT:n=>`שכר דירה ממוצע: ${n}`,rlHm:(n,k)=>`שכר דירה ממוצע: ${n}, ${k}`,rlNo:c=>`אין נתון רשמי ל${c} לבדה.`,rlYr:p=>p==0?'בערך כמו שנה קודם':`${Math.abs(p)}% ${p>0?'יותר':'פחות'} משנה קודם`,rlSrc:q=>`לחודש. הלשכה המרכזית לסטטיסטיקה, ${q}.`,rlHow:'לפי סקר של שכר דירה שאנשים באמת משלמים, לא מחירים מבוקשים.'});
 const PLACES=[
   {id:'beit-shemesh',en:'Beit Shemesh',he:'בית שמש',hoods:[
     {id:"alef",en:"RBS Alef",he:"רמת בית שמש א",data:true},
@@ -1375,12 +1385,15 @@ function setText(){
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang==lang));
 }
 let pxM=0,pxK='4';
-function homeFigs(){
-  if(isIL())pxM=0;cityCmp();
+function ilRents(){const el=$('ilRents');if(!el||!isIL())return;const c=plCity(),r=rentRef(c),K=['1-2','2.5-3','3.5-4','4.5+'].filter(k=>r.d[k]);
+  el.innerHTML=`<h3>${esc(t('rlT')(r.n[lang]))}</h3>${r.lv=='city'?'':`<p>${esc(t('rlNo')(c[lang]))}</p>`}<ul class="rl">${K.map(k=>{const [v,,a]=r.d[k],p=a?Math.round((v/a-1)*100):null;return `<li><span>${esc(t('cbsRoomNames')[k])}</span><b>${esc(money(v))}</b><small>${esc(p==null?'':t('rlYr')(p))}</small></li>`}).join('')}</ul><p class="note" style="margin:12px 0 0">${esc(t('rlSrc')(t('cbsPeriod')(CBS_P[CBS_P.length-1])))} ${esc(t('rlHow'))} <a href="https://www.cbs.gov.il/he/publications/Madad/DocLib/2026/price11a/a4_9_e.xlsx">${esc(t('cbsLink'))}</a></p>`}
+function homeFigs(){ilRents();
+  cityCmp();
   const seg=(id,l,o,c)=>{$(id).setAttribute('aria-label',l);$(id).innerHTML=o.map(([v,x])=>`<button type="button" data-v="${v}" aria-pressed="${v==c}">${esc(x)}</button>`).join('')};
   seg('pxM',t('pxMl'),t('pxM').map((x,i)=>[i,x]),pxM);seg('pxRm',t('trendRooms'),['3','4','5'].map(k=>[k,t('trSz')(k)]),pxK);
   const go=$('pxGo'),N=$('pxN');go.textContent=t('pxG')[pxM];go.dataset.s=pxM?'rent':'prices';go.setAttribute('href','#'+go.dataset.s);N.classList.toggle('sm',!!pxM||lang=='he');$('pxR').hidden=!!pxM;
-  if(pxM){const q=RENTQ[RENTQ.length-1],c=CBS[pxK=='3'?'2.5-3':pxK=='4'?'3.5-4':'4.5+'],p=CBS_P[CBS_P.length-1],loc=pxK=='4'&&isA();
+  if(pxM&&isIL()){const c=plCity(),r=rentRef(c),k=pxK=='3'?'2.5-3':pxK=='4'?'3.5-4':'4.5+',v=r.d[k]||RENTS.il[k];$('pxT').textContent=t('rlHm')(r.n[lang],t('cbsRoomNames')[k]);N.textContent=money(v[0]);$('pxS').textContent=t('rlSrc')(t('cbsPeriod')(CBS_P[CBS_P.length-1]))+(r.lv=='city'?'':' '+t('rlNo')(c[lang]))}
+  else if(pxM){const q=RENTQ[RENTQ.length-1],c=CBS[pxK=='3'?'2.5-3':pxK=='4'?'3.5-4':'4.5+'],p=CBS_P[CBS_P.length-1],loc=pxK=='4'&&isA();
     $('pxT').textContent=t(loc?'pxRa':'pxRb')(pxK);N.textContent=money(loc?q[1]:c[c.length-1][0]);$('pxS').textContent=loc?t('pxRs')(rcQ(q[0])):t('pxRc')(t('rqQ')(p[0],p[1]))}
   else{const al=S.filter(r=>isK(r,base())&&r[4]==pxK&&r[7]),Y=isIL()?['2026','2025','2024','2023','2022','2021'].find(y=>al.filter(r=>r[0].startsWith(y)).length>=MINN)||'2026':'2026',rows=al.filter(r=>r[0].startsWith(Y)),v=rows.map(r=>r[7]).sort((a,b)=>a-b),n=v.length,ok=n>=MINN,qt=f=>{const i=(n-1)*f,j=Math.floor(i);return v[j]+(v[Math.min(j+1,n-1)]-v[j])*(i-j)};
     $('pxT').textContent=t('pxB')(pxK);N.textContent=ok?money(med(v)):S.length?t('few'):'\u00a0';N.classList.toggle('sm',!ok&&!!S.length||lang=='he');$('pxR').hidden=n<8;$('pxS').textContent=ok?t('basis')(n,Y,rows.reduce((m,r)=>r[0]>m?r[0]:m,'')).replace(/( since| מאז) \d{4}/,(lang=='he'?' ב-':' in ')+Y):'';
@@ -1418,7 +1431,7 @@ function hero(){
 // ---- check your rent: compares one rent with the official figures and residents' reports, as neutral differences ----
 let rcLast=null,rcCs=null;
 // the city box is the visitor's own, not the place chosen at the top; names come from places.json
-const rcCities=()=>rcCs||(rcCs=fetch('places.json').then(r=>r.json()).then(d=>{const L=d.cities.map(c=>({id:String(c[0]),en:c[1],he:c[2]}));rcList(L);return L}).catch(()=>{rcCs=null;return []}));
+const rcCities=()=>rcCs||(rcCs=fetch('places.json').then(r=>r.json()).then(d=>{const L=d.cities.map(c=>({id:String(c[0]),en:c[1],he:c[2],di:c[5]}));rcList(L);return L}).catch(()=>{rcCs=null;return []}));
 const rcList=L=>{$('rcCiList').innerHTML=L.map(c=>`<option value="${esc(c[lang])}">`).join('')};
 $('rcCity').addEventListener('focus',()=>rcCities().then(rcList));
 function rcFind(v,L){const n=x=>String(x||'').toLowerCase().replace(/[\s'"\-–.,()׳״]/g,''),q=n(v);if(q.length<2)return null;
@@ -1439,17 +1452,18 @@ function rcDiff(you,ref){const d=Math.round((you/ref-1)*100),a=money(Math.abs(Ma
 function rcQ(k){const [y,m]=k.split('-');return t('rqQ')(y,Math.ceil(+m/3))}
 function rcDraw(){
   const o=rcLast,out=$('rcOut');if(!out)return;if(!o){if(!out.querySelector('.msg'))out.innerHTML='';return}
-  const rn=parseFloat(o.rooms)||7,bk=rn<2.5?null:rn<=3?'2.5-3':rn<=4?'3.5-4':'4.5+',rows=[],L=[];
+  const rn=parseFloat(o.rooms)||7,bk=rn<2.5?(o.bs?null:'1-2'):rn<=3?'2.5-3':rn<=4?'3.5-4':'4.5+',rows=[],L=[];
   const nq=RENTQ[RENTQ.length-1];
   if(o.rooms=='4'&&o.alef)rows.push({lab:t('rcNad')(rcQ(nq[0])),v:nq[1]});
-  if(bk&&!o.bs)rows.push({lab:t('rcIsr')(t('cbsRoomNames')[bk],t('cbsPeriod')(CBS_P[CBS_P.length-1])),v:CBS_ISR[bk]});
+  const ref=rentRef(o.city),per=t('cbsPeriod')(CBS_P[CBS_P.length-1]),own=ref.d[bk];
+  if(bk&&!o.bs){if(ref.lv!='il'&&own)rows.push({lab:t('rcAv')(ref.n[lang],t('cbsRoomNames')[bk],per),v:own[0],e:own[1]});rows.push({lab:t('rcAv')(t('rcAll'),t('cbsRoomNames')[bk],per),v:RENTS.il[bk][0]})}
   if(bk&&o.bs){const d=CBS[bk],c=d[d.length-1];rows.push({lab:t('rcCbs')(t('cbsRoomNames')[bk],t('cbsPeriod')(CBS_P[CBS_P.length-1])),v:c[0],e:c[1]})}
   const cut=(new Date().getFullYear()-2)+'-01',same=RST.rooms.find(g=>g.k==o.rooms)||{n:0};
   if(o.bs&&same.med)rows.push({lab:t('rcRep')(same.n,o.rooms,cut.slice(0,4)),v:same.med});
   L.push(`<p class="rcYou">${esc(t('rcYou')(money(o.rent),o.rooms))}</p>`);
   if(rows.length)L.push('<div class="rcRows">'+rows.map(r=>`<div><span>${esc(r.lab)}</span><b>${esc(money(r.v))}${r.e?` <small>± ${esc(money(r.e))}</small>`:''}</b><span class="pill">${esc(rcDiff(o.rent,r.v))}</span></div>`).join('')+'</div>');
   else L.push(`<p class="note">${esc(t('rcNoRef'))}</p>`);
-  if(!o.bs)L.push(`<p>${esc(o.city?t('rcCiIl')(o.city[lang]):o.ciTxt?t('rcCiUnk')(o.ciTxt):t('rcCiNo'))}</p>`);
+  if(!o.bs)L.push(`<p>${esc(o.city?ref.lv=='city'?t(own?'rcCiOwn':'rcCiSz')(o.city[lang]):ref.lv=='dist'?t('rcCiDi')(o.city[lang],ref.n[lang]):t('rcCiIl')(o.city[lang]):o.ciTxt?t('rcCiUnk')(o.ciTxt):t('rcCiNo'))}</p>`);
   else if(repState!='ok')L.push(`<p class="note">${esc(t('rcRepWait'))}</p>`);
   else if(!same.med)L.push(`<p class="note">${esc(t('rcFewRep')(same.n,o.rooms))}</p>`);
   if(o.st&&repState=='ok')L.push(RST.st.some(g=>g.s==o.st)?`<p class="note" style="margin-bottom:0">${esc(t('rcStRep')(street(o.st)))}</p>${grpHTML(o.st,1)}`:`<p class="note">${esc(t('rcStNone')(street(o.st)))}</p>`);
@@ -2600,8 +2614,8 @@ $('mkSeg').addEventListener('click',e=>{const b=e.target.closest('[data-mk]');if
 $('dataTry').addEventListener('click',()=>{dataLoad();if(!MAP)mapLoad()});
 // the list of towns; a visitor who last looked at one of them goes straight back to it
 fetch('places.json').then(r=>r.json()).then(d=>{const bs=PLACES[0];
-  d.cities.forEach(([id,en,he,n,hs])=>{if(id=='beit-shemesh'){bs.n=n;hs.forEach(([k,,,c,,m])=>{const x=bs.hoods.find(x=>x.id==k);if(x){x.n=c;x.m4=m}});bs.hoods.forEach(x=>{if(x.nomap)x.last=true});return}
-    PLACES.push({id,en,he,n,il:true,hoods:hs.map(([k,e,h,c,f,m,w])=>({id:k,en:e,he:h,n:c,f,m4:m,data:true,whole:w==1,last:w==2}))})});
+  d.cities.forEach(([id,en,he,n,hs,di])=>{if(id=='beit-shemesh'){bs.n=n;hs.forEach(([k,,,c,,m])=>{const x=bs.hoods.find(x=>x.id==k);if(x){x.n=c;x.m4=m}});bs.hoods.forEach(x=>{if(x.nomap)x.last=true});return}
+    PLACES.push({id,en,he,n,di,il:true,hoods:hs.map(([k,e,h,c,f,m,w])=>({id:k,en:e,he:h,n:c,f,m4:m,data:true,whole:w==1,last:w==2}))})});
   const w=plWant;plWant=null;if(w){const c=PLACES.find(x=>x.id==w[0]);if(c&&c.hoods.some(x=>x.id==w[1])){const y=location.hash;plSet(c.id,w[1]);if(y)route()}else{dataLoad();mapLoad();schLoad()}}else cityCmp();
   if($('plDlg').open)plDraw()}).catch(()=>{if(plWant){plWant=null;dataLoad();mapLoad();schLoad()}});
 if(!plWant)dataLoad();
