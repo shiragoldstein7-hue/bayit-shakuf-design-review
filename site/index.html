@@ -368,6 +368,11 @@ body.nodata #s-prices,body.nodata #s-map,body.nodata #s-street{display:none}#dat
 .lc .tip i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-inline-end:6px}
 .lc .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:var(--t1);margin:0 0 8px}
 .lc .lg:empty{display:none}
+.ntB{height:min(70vh,640px);background:light-dark(#dbe6ee,#101a2b)}#ntSvg{width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none;direction:ltr;outline:none}#ntSvg:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}#ntSvg.drag{cursor:grabbing}
+.ntL{fill:light-dark(#f4f0e6,#1c2940)}.ntW{fill:light-dark(#dbe6ee,#101a2b)}.ntR{fill:none;stroke:light-dark(#dccfb0,#33425f);vector-effect:non-scaling-stroke;stroke-width:1.5}.ntC{fill:light-dark(#d5ccb8,#3a4a69)}
+.ntP{cursor:pointer;outline:none}.ntP rect{stroke:light-dark(#fff,#0f1728);stroke-width:1.5}.ntP text{font-family:var(--fb);font-weight:600}.ntP .pr{font-weight:700}.ntP:focus-visible rect,.ntP.on rect{stroke:#d9780f;stroke-width:3.5}.ntP circle{stroke:light-dark(#fff,#0f1728);stroke-width:1.5}.ntP:focus-visible circle,.ntP.on circle{stroke:#d9780f;stroke-width:3.5}.ntP .hit{fill:transparent;stroke:none!important}
+.ntI:not(:empty){border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:14px 0}.ntI h3{margin:0 0 6px}.ntI ul{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:6px 26px}.ntI li small{display:block;color:var(--mute);font-size:var(--t1)}.ntI li b{font-size:var(--t3)}.ntI .btns{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:380px){#ntRm button{padding-inline:8px}}#ntKey i{width:16px;height:16px;border-radius:4px}#ntKey span{display:inline-flex;gap:6px;align-items:center}[dir=rtl] .ntP text{direction:rtl}.lt{list-style:none;margin:0 0 14px;padding:0}.lt li{display:grid;grid-template-columns:minmax(6.5em,auto) minmax(0,1fr) auto;gap:2px 18px;padding:12px 0;border-bottom:1px solid var(--line)}.lt b{font-size:var(--t2)}.lt time,.lt small{color:var(--mute);font-size:var(--t1)}.lt small{display:block}#sWh{display:block;margin:-6px 0 2px;min-height:44px}#sWh:is(#hmSearch *){display:none}body.natv :is(#plBar,.search,.swp,#swp){display:none!important}#ntAt{inset:auto auto 8px 8px;inset-inline:auto 8px}.ntF{margin:0 0 12px}@media(max-width:600px){.lt li{grid-template-columns:minmax(0,1fr) auto}.lt li>span{grid-column:1/-1}}
 .cht{display:flex;gap:4px;margin:0 0 12px;padding:4px;width:fit-content;max-width:100%;border-radius:var(--r);background:light-dark(#e6e0d2,#232f45)}.cht[hidden]{display:none}.cht button{font:inherit;font-size:var(--t1);display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:6px 9px;border:0;border-radius:7px;background:none;color:var(--ink);cursor:pointer}.cht button[aria-pressed=true]{background:var(--accbg);color:#fff;font-weight:600}.cht span{white-space:nowrap}@media(max-width:400px){.cht{gap:2px}.cht button{min-width:39px;padding:6px 7px}}.cht .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .lc[data-ty=table] summary{display:none}
 .lc .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:6px}
@@ -492,6 +497,7 @@ button.primary,button.ghost,.ghostA,.go{font-size:var(--t2);font-weight:600;min-
   <div class="sbox">
     <label for="q"><span data-t="sLabel">Find a street or building</span></label>
     <button type="button" class="areaB" id="sArea" aria-haspopup="dialog"><small data-t="sAr">Area</small><b id="sArN"></b><span data-t="sArC">Change</span></button>
+    <button type="button" class="lk" data-where data-t="ntWh" id="sWh"></button>
     <input id="q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sResults" aria-autocomplete="list" data-tp="sPh" placeholder="e.g. Dolev 52, Nachal Gila, דולב">
     <ul class="sRes" id="sResults" role="listbox" hidden></ul>
   </div>
@@ -504,7 +510,7 @@ button.primary,button.ghost,.ghostA,.go{font-size:var(--t2);font-weight:600;min-
 <section id="dataMsg" hidden><div class="wrap"><p id="dataTxt" role="status" style="font-size:var(--t2);font-weight:600;margin:0"></p><p id="dataSub" class="note" hidden></p><p><button type="button" class="primary" id="dataTry" data-t="dTry" hidden>Try again</button></p></div></section>
 <section id="plEmpty" hidden><div class="wrap"><h2 id="plEmptyT"></h2><p id="plEmptyP" style="max-width:60ch"></p><p style="display:flex;flex-wrap:wrap;gap:12px"><button type="button" class="primary" id="plGoData"></button><button type="button" class="ghost" id="plOther" data-t="plOther">Choose another place</button></p><p><a href="https://www.over.org.il/projects/deals" target="_blank" rel="noopener" data-t="pkSrc">Look it up on the official site, nadlan.gov.il</a></p></div></section>
 <div class="screen" id="s-home" data-screen="home">
-<section class="whr"><div class="wrap"><h2 data-t="whT"></h2><button type="button" id="hmPick" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span data-t="hmPick"></span></button><p class="whN"><span id="whK"></span> <b id="whP"></b></p></div></section>
+<section class="whr"><div class="wrap"><h2 data-t="whT"></h2><button type="button" id="hmPick" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span data-t="hmPick"></span></button><p class="whN"><span id="whK"></span> <b id="whP"></b> <button type="button" class="lk" data-where data-t="ntWh"></button></p><p class="whN"><button type="button" class="lk" data-natall data-t="ntHm"></button></p></div></section>
 <section class="px"><div class="wrap">
   <div>
     <div class="pxB"><div class="seg" role="group" id="pxM"></div><div class="seg" role="group" id="pxRm"></div></div>
@@ -533,7 +539,20 @@ button.primary,button.ghost,.ghostA,.go{font-size:var(--t2);font-weight:600;min-
 </div>
 
 <div class="screen" id="s-map" data-screen="map" hidden>
+<section id="nat" hidden><div class="wrap">
+  <h2 data-t="ntT"></h2><p class="note" data-t="ntS" style="max-width:65ch"></p>
+  <p class="ntF"><button type="button" class="ghost" id="ntFind" aria-haspopup="dialog" data-t="ntFi"></button></p>
+  <div class="seg" role="group" id="ntRm" style="margin-bottom:12px"></div>
+  <div class="mapbox ntB"><svg id="ntSvg" tabindex="0" role="group" preserveAspectRatio="xMidYMid slice"><g id="ntBg"></g><g id="ntPl"></g></svg>
+    <div class="mapattr" id="ntAt"></div>
+    <div class="mapctl" id="ntCtl"><button type="button" data-nz="in">+</button><button type="button" data-nz="out">−</button><button type="button" data-nz="all">⤢</button></div>
+    <div class="maphint" id="ntHint" data-t="mapHint" hidden></div></div>
+  <div class="mapkey" id="ntKey"></div>
+  <div class="ntI" id="ntI" aria-live="polite"></div>
+  <p class="note" data-t="ntN" style="max-width:65ch"></p>
+</div></section>
 <section id="map"><div class="wrap">
+  <button type="button" class="ghost" id="ntOpen" data-t="ntBack" style="margin-bottom:14px"></button>
   <h2 data-t="mapTitle">Map of sales</h2>
   <p class="note" data-t="mapSub" style="margin-bottom:0">Each shape is a building.</p>
   <div class="seg" role="group" id="mapPer"></div>
@@ -565,6 +584,7 @@ button.primary,button.ghost,.ghostA,.go{font-size:var(--t2);font-weight:600;min-
   <div class="figs" id="figs"></div>
 </div></div>
 
+<section id="lately" hidden><div class="wrap"><h2 data-t="ltT"></h2><p id="ltK" style="max-width:65ch"></p><ul class="lt" id="ltL"></ul><p><button type="button" class="ghost" id="ltAll"></button></p></div></section>
 <section id="trends"><div class="wrap">
   <h2 data-t="trHead">What apartments sold for</h2>
   <div class="trBar">
@@ -808,7 +828,7 @@ button.primary,button.ghost,.ghostA,.go{font-size:var(--t2);font-weight:600;min-
 {
 const STREETS={"נחל דולב":"Nachal Dolev","נחל גילה":"Nachal Gila","נחל מיכה":"Nachal Micha","נחל שורק":"Nachal Sorek","נחל נחשון":"Nachal Nachshon","נחל מאור":"Nachal Maor","נחל שחם":"Nachal Shacham","נחל רפאים":"Nachal Refaim","נחל איילון":"Nachal Ayalon","נחל רביבים":"Nachal Revivim","נחל אורייה":"Nachal Uriya","נחל לכיש":"Nachal Lachish","נהר הירקון":"Nahar HaYarkon","נחל מטע":"Nachal Mata","נחל הבשור":"Nachal HaBesor","נחל קטלב":"Nachal Katlav","נחל תמנע":"Nachal Timna","נחל לוז":"Nachal Luz","נחל הקישון":"Nachal HaKishon","נחל נועם":"Nachal Noam","נחל רמות":"Nachal Ramot","נחל שמשון":"Nachal Shimshon","נחל יעלה":"Nachal Yaalah","הגיחון":"HaGichon","נחל שניר":"Nachal Snir","נהר הירדן":"Nahar HaYarden","נחל אלכסנדר":"Nachal Alexander","נחל אכזיב":"Nachal Achziv","נחל משמר":"Nachal Mishmar","נחל אל-על":"Nachal El Al","נחל זוויתן":"Nachal Zavitan","נחל סנסן":"Nachal Sansan","נחל תמר":"Nachal Tamar","נחל רזיאל":"Nachal Raziel","הרב ישראל גרוסמן":"HaRav Yisrael Grossman","נחל ערוגות":"Nahal Arugot","הרב איידלשטיין":"HaRav Edelstein","הגאון מוילנא":"HaGaon MiVilna","צפת":"Tzfat","הרב אלישיב":"HaRav Elyashiv","הרב קוק":"HaRav Kook","הרב מרדכי צמח אליהו":"HaRav Mordechai Eliyahu","נחל ניצנים":"Nahal Nitzanim","הרב אברהם שפירא":"HaRav Avraham Shapira","נחל צאלים":"Nahal Tze'elim (Blvd)","נחל קדרון":"Nahal Kidron","הרב מנחם פרוש":"HaRav Menachem Porush","קריית ארבע":"Kiryat Arba","נחל עין גדי":"Nahal Ein Gedi","חלקת יהושע":"Helkat Yehoshua","טבריה":"Tveria","החוזה מלובלין":"HaHozeh MiLublin","באר שבע":"Be'er Sheva","המגיד ממעזריטש":"HaMagid MiMezritch","בעל התניא":"Ba'al HaTanya","נחל פולג":"Nahal Poleg","הרש\"ר הירש":"HaRav Shimshon Refael Hirsch","יבנה":"Yavne","חברון":"Hevron","נחל פרת":"Nahal Prat","הנצי\"ב":"HaNetziv","אלישיב הרב":"HaRav Elyashiv"};
 Object.assign(STREETS,{"דרך הקבוץ":"Derech HaKibbutz","הגפן":"HaGefen","הבוסתן":"HaBustan","דרך הראשונים":"Derech HaRishonim","הגת":"HaGat","היקב":"HaYekev","דרך המפעל":"Derech HaMifal","משעול המים":"Mishol HaMayim","דרך המטעים":"Derech HaMata'im","דרך הכרם":"Derech HaKerem","משעול הטיפות":"Mishol HaTipot","משעול הטללים":"Mishol HaTelalim","דרך האלה":"Derech HaElah","המסגר":"HaMasger","אלון יגאל":"Yigal Alon","החרש":"HaCharash","הצבע":"HaTzaba","הבנאי":"HaBanai","האומן":"HaUman","רב כהנא":"Rav Kahana","גרניט":"Granit","בן איש חי":"Ben Ish Chai","חיד\"א":"Chida","בן ציון אבא שאול":"Ben Zion Abba Shaul","החפץ חיים":"HaChafetz Chaim","רבי צדקה יהודה":"Rabbi Yehuda Tzadka","הרב הרצוג":"HaRav Herzog","קארו יוסף":"Yosef Karo","דרך החיים":"Derech HaChaim","אשכול לוי":"Levi Eshkol","סיני":"Sinai","הר המוריה":"Har HaMoriah","הארבל":"HaArbel","מצדה":"Masada","הר גבנונים":"Har Gavnunim","החרמון":"HaChermon","הר מירון":"Har Meron","הר בשן":"Har Bashan","דרך רבין יצחק":"Derech Yitzhak Rabin","הר נבו":"Har Nevo","גלעד":"Gilad","התבור":"HaTavor","הרטוב":"HaRtuv","הגולן":"HaGolan","מורדי הגטאות":"Mordei HaGetaot","החלוצים":"HaChalutzim","רמב\"ם":"Rambam","שביל האשל":"Shvil HaEshel","ז'בוטינסקי":"Jabotinsky","ארלוזורוב":"Arlozorov","שביל התמרים":"Shvil HaTmarim","דם המכבים":"Dam HaMaccabim","שביל הל\"ה":"Shvil HaLamed Heh","השיקמה":"HaShikma","ככר נוימן":"Kikar Neuman","המשלט":"HaMishlat","רביצקי":"Ravitzky","הרצל":"Herzl","העליה":"HaAliyah","ביאליק":"Bialik","האלה":"HaElah","יהודה הלוי":"Yehuda HaLevi","המכתש":"HaMachtesh","בנאי יוסי":"Yossi Banai","אבן גבירול":"Ibn Gabirol","בן גרא":"Ben Gera","נעמי שמר":"Naomi Shemer","האצ\"ל":"HaEtzel","אליכין":"Elyachin","השבעה":"HaShiva","בני דן":"Bnei Dan","מעלה הצופים":"Ma'aleh HaTzofim","הוורד":"HaVered","אלעזרי":"Elazari","עמק הזיתים":"Emek HaZeitim","אלנקוה רפאל":"Rafael Elnekave","בן צבי":"Ben Zvi","הנשיא":"HaNasi","המורה יעקב":"HaMoreh Yaakov","סמדר":"Smadar","דליה":"Dalia","מנוח":"Manoach","שועלי שמשון":"Shualei Shimshon","עלית הנוער":"Aliyat HaNoar","אחד העם":"Ahad HaAm","חיים ויצמן":"Chaim Weizmann","הברושים":"HaBroshim","קוממיות":"Komemiyut","שושנת העמקים":"Shoshanat HaAmakim","וירג'יניה":"Virginia","היצירה":"HaYetzira","החרוצים":"HaCharutzim","התאנה":"HaTe'ena","הארזים":"HaArazim","התפוח":"HaTapuach","הדובדבן":"HaDuvdevan","השיטה":"HaShita","הערבה":"HaArava","החרובים":"HaCharuvim","האורן":"HaOren","ההדר":"HaHadar","האפרסק":"HaAfarsek","האגס":"HaAgas","האתרוג":"HaEtrog","תאשור":"Te'ashur","הדולב":"HaDolev","אמנון ליפקין-שחק":"Amnon Lipkin-Shahak","חיים הרצוג":"Chaim Herzog","הלוויין":"HaLavyan","יצחק נבון":"Yitzhak Navon","הגביש":"HaGavish","שד הדקל":"HaDekel Boulevard","הנרקיס":"HaNarkis","הנורית":"HaNurit","החבצלת":"HaChavatzelet","הכלנית":"HaKalanit","הציפורן":"HaTziporen","היסמין":"HaYasmin","הרקפת":"HaRakefet","האיריס":"HaIris","החרצית":"HaChartzit","בנטל":"Bental","שמעון":"Shimon","ראובן":"Reuven","אשר":"Asher","גד":"Gad","שפת אמת":"Sfat Emet","המהרי\"ל דיסקין":"Maharil Diskin","אור שמח":"Ohr Somayach","רבנו חיים הלוי":"Rabbeinu Chaim HaLevi","חזון איש":"Chazon Ish","קהילת יעקב":"Kehilat Yaakov","מנחת יצחק":"Minchat Yitzchak","ברכת אברהם":"Birkat Avraham","לב שמחה":"Lev Simcha","אור החיים":"Ohr HaChaim","בן עזאי":"Ben Azzai","רבי יוסי בן קיסמא":"Rabbi Yossi ben Kisma","עקביא בן מהללאל":"Akavya ben Mahalalel","רבי ינאי":"Rabbi Yannai","אוהל יהושע":"Ohel Yehoshua","דובר שלום":"Dover Shalom","קדושת אהרון":"Kedushat Aharon","שד נהר הדן":"Nahar HaDan Boulevard","רבי אלעזר":"Rabbi Elazar","מצפה הרש\"פ":"Mitzpeh HaRashap","רבי יהושע":"Rabbi Yehoshua","מעלות הרמ\"א":"Ma'alot HaRama","רבי יהודה הנשיא":"Rabbi Yehuda HaNasi","האדמו\"ר מבעלזא":"HaAdmor MiBelz","תכלת מרדכי":"Techelet Mordechai","מחזיקי הדת":"Machzikei HaDat","רשב\"י":"Rashbi","הלל":"Hillel","רשב\"ג":"Rashbag","רבי עקיבא":"Rabbi Akiva","כביש 38":"Road 38","רבי לויטס":"Rabbi Levitas","רבי טרפון":"Rabbi Tarfon","רבי צדוק":"Rabbi Tzadok","רבי מאיר בעל הנס":"Rabbi Meir Ba'al HaNes","ריב\"ל":"Rival","רבן יוחנן בן זכאי":"Rabban Yochanan ben Zakkai","שבי ציון":"Shavei Tzion","אביטל":"Avital","הצדיק משטפנשט":"HaTzadik MiShtefanesht","נחל חבר":"Nahal Hever","נחל זוהר":"Nahal Zohar","עזר ויצמן":"Ezer Weizman","ירושלים":"Yerushalayim","בעל הסולם":"Ba'al HaSulam","הרב שלמה לורניץ":"HaRav Shlomo Lorincz","הרב יוסף עזרן":"HaRav Yosef Azran","יצחק בן צבי":"Yitzhak Ben Zvi","דרכי איש":"Darchei Ish","יונה בן אמיתי":"Yonah ben Amitai","הנביא צפניה":"HaNavi Tzefania","אלישע הנביא":"Elisha HaNavi","אמרי נועם":"Imrei Noam","יחזקאל הנביא":"Yechezkel HaNavi","תפארת נפתלי":"Tiferet Naftali","אהבת שלום":"Ahavat Shalom","ישעיהו הנביא":"Yeshayahu HaNavi","הסביון":"HaSavyon","הדפנה":"HaDafna","חבקוק הנביא":"Chavakuk HaNavi","יואל הנביא":"Yoel HaNavi","עזרא":"Ezra","רות":"Rut","דניאל":"Daniel","נחמיה":"Nechemia","אחיה השילוני":"Achiya HaShiloni","המלך דוד":"HaMelech David","אסתר":"Esther","מלאכי הנביא":"Malachi HaNavi","שלמה המלך":"Shlomo HaMelech","שאול המלך":"Shaul HaMelech","הנביא עובדיה":"HaNavi Ovadia","נריה הנביא":"Neria HaNavi","ירמיהו הנביא":"Yirmiyahu HaNavi","חגי הנביא":"Chagai HaNavi","משה רבנו":"Moshe Rabbeinu","עידו הנביא":"Ido HaNavi","אליהו הנביא":"Eliyahu HaNavi","זכריה הנביא":"Zechariah HaNavi","האמוראים":"HaAmoraim","תלמוד בבלי":"Talmud Bavli","תלמוד ירושלמי":"Talmud Yerushalmi","נהרדעא":"Nehardea","רבינא":"Ravina","אביי":"Abaye","רב עמרם":"Rav Amram","רב אבדימי":"Rav Avdimi","פומפדיתא":"Pumbedita","בר קפרא":"Bar Kappara","רב פפא":"Rav Papa","רב זירא":"Rav Zeira","רב עולא":"Rav Ulla","רב מרי":"Rav Mari","רבא":"Rava","רב אשי":"Rav Ashi","רב תנחומא":"Rav Tanchuma","רב אמימר":"Rav Ameimar","רב זביד":"Rav Zevid","שלום עליכם":"Shalom Aleichem","רב חנן":"Rav Chanan","ריש לקיש":"Reish Lakish","רב המנונא":"Rav Hamnuna","מר עוקבא":"Mar Ukva","רב שילא":"Rav Shila","רבי חנינא":"Rabbi Chanina","רב חלקיה בר טובי":"Rav Chilkiya bar Tovi","רבי ברכיה":"Rabbi Berechiah","הרב שלמה זלמן":"HaRav Shlomo Zalman","האדמור מרוז'ין":"HaAdmor MiRuzhin","מרים הנביאה":"Miriam HaNeviah","דבורה הנביאה":"Devorah HaNeviah","שמואל הנביא":"Shmuel HaNavi","הנביא עמוס":"HaNavi Amos","חולדה הנביאה":"Chulda HaNeviah","נתן הנביא":"Natan HaNavi","יוכבד":"Yocheved","תמר":"Tamar","פרנק":"Frank","האחים":"HaAchim","העונות":"HaOnot","ניסן":"Nisan","פרנקל":"Frankel","אהרונסון":"Aaronsohn","יונתן":"Yonatan","טרומפלדור":"Trumpeldor","כסליו":"Kislev","האדרת":"HaAderet","בן אליעזר":"Ben Eliezer","המעפילים":"HaMa'apilim","בר אילן":"Bar Ilan","קרן היסוד":"Keren HaYesod","רזיאל דוד":"David Raziel","הגליל":"HaGalil","רב ייבא סבא":"Rav Yeiva Saba","בן גוריון פולה":"Paula Ben Gurion","יהודה המכבי":"Yehuda HaMaccabi","לנר דן":"Dan Laner","נחום הנביא":"Nachum HaNavi","סמ ויצ\"ו":"Simtat WIZO","אהבת ישראל":"Ahavat Yisrael","גור אריה":"Gur Aryeh","לסקוב חיים":"Chaim Laskov","רש\"י":"Rashi","נתיב מאיר":"Netiv Meir","מגן קלמן":"Kalman Magen","מנדלר אלברט":"Albert Mandler","אדם יקותיאל":"Yekutiel Adam","הותיקים":"HaVatikim","לוין אריה":"Aryeh Levin","יצחק שדה":"Yitzhak Sadeh","אילפא":"Ilfa","מיטל":"Meital","הרב מבריסק":"HaRav MiBrisk","הסיגלית":"HaSigalit","אמרי אמת":"Imrei Emet","רויטל":"Revital","מעפילי אגוז":"Ma'apilei Egoz","אורטל":"Ortal","רבי פנחס בן יאיר":"Rabbi Pinchas ben Yair","ידין יגאל":"Yigael Yadin","בית ישראל":"Beit Yisrael","גונן שמואל":"Shmuel Gonen","תפארת משה":"Tiferet Moshe","דורי יעקב":"Yaakov Dori","מקלף מרדכי":"Mordechai Maklef","מעשי חייא":"Ma'aseh Chiya","נפתלי":"Naftali","שער השמיים":"Sha'ar HaShamayim","רימון":"Rimon","הצאלה":"HaTze'ela","ההדס":"HaHadas","הערמון":"HaArmon","השיזף":"HaShizaf","אחיעזר":"Achiezer","זכרון יעקב":"Zichron Yaakov","השושן":"HaShoshan","הארז":"HaErez","הברוש":"HaBrosh","בנימין":"Binyamin","סיתוונית":"Sitvanit","תדהר":"Tidhar","מורי יעקב":"Mori Yaakov","החצב":"HaChatzav","סולם יעקב":"Sulam Yaakov","סמ האלון":"Simtat HaAlon","שקמה":"Shikma","הרב דוד ספקטור":"HaRav David Spektor","בן-עזאי":"Ben Azzai","האשל":"HaEshel","הל\"ה":"HaLamed Heh","הוותיקים":"HaVatikim","פרס ראובן":"Re'uven Peres","יצחק רבין":"Yitzhak Rabin","יגאל אלון":"Yigal Alon","העלייה":"HaAliya","התמרים":"HaTmarim","יעקב מורי":"Mori Yaakov","דוד":"David","ויצ\"ו":"Wizo","נוימן":"Neumann","מאיר":"Meir","יוסי בנאי":"Yossi Banai","רבי יהודה צדקה":"Rabbi Yehuda Tzadka","יוסף קארו":"Yosef Karo","זיכרון יעקב":"Zikhron Ya'akov","עליית הנוער":"Aliyat HaNo'ar","שער השמים":"Sha'ar HaShamayim","דן לנר":"Dan Laner","יקותיאל אדם":"Yekutiel Adam","קלמן מגן":"Kalman Magen","לוי אשכול":"Levi Eshkol","רועי קליין":"Roi Klein","חגואל":"Haguel","השלושה":"HaShlosha","אהרון שמי":"Aharon Shemi","רפאל אלנקווה":"Rafael Elnekave","אריה לוין":"Aryeh Levin","אלברט מנדלר":"Albert Mandler","שמואל גונן":"Shmuel Gonen","חיים לסקוב":"Chaim Laskov","האלון":"HaAlon","דוד רזיאל":"David Raziel","מרדכי מקלף":"Mordechai Maklef","יגאל ידין":"Yigael Yadin","יעקב דורי":"Yaakov Dori","פולה בן גוריון":"Paula Ben Gurion","סתוונית":"Sitvanit","הדקל":"HaDekel","המלאכה":"HaMelakha","המפעל":"HaMif'al","המנונא רב":"Rav Hamnuna","מרי רב":"Rav Mari","חנן רב":"Rav Chanan","רב יצחק נפחא":"Rav Yitzchak Nafcha","ההכשרה":"HaHakhshara"});
-const TYPES_HE={"Apartment":"דירה","Garden apartment":"דירת גן","Cottage (single-family)":"קוטג' חד משפחתי","Cottage (semi-detached)":"קוטג' דו משפחתי","Residential land":"קרקע למגורים","Shop":"חנות","Unknown":"לא ידוע","No zoning":"ללא תכנון","Detached house":"בית בודד"};
+const TYPES_HE={"Apartment":"דירה","Garden apartment":"דירת גן","Cottage (single-family)":"קוטג' חד משפחתי","Cottage (semi-detached)":"קוטג' דו משפחתי","Residential land":"קרקע למגורים","Shop":"חנות","Unknown":"לא ידוע","No zoning":"ללא תכנון","Detached house":"בית בודד","Moshav farm":"נחלה במושב","Farmland":"קרקע חקלאית","Vacation apartment":"דירת נופש","Hotel":"מלון"};
 const RENT=[["RBS Alef",5500],["Beit Shemesh",5700],["Israel",4825]];
 // nadlan.gov.il rent tab, RBS Alef, 4-room median by quarter end (data/rbs_alef_rent_medians.csv)
 const RENTQ=[["2021-03",4745],["2022-03",4500],["2022-06",5000],["2022-09",4900],["2022-12",4600],["2023-03",5000],["2023-06",5000],["2023-09",5300],["2023-12",5500],["2024-03",5500],["2024-06",5500],["2024-09",5500],["2024-12",5500],["2025-03",5500],["2025-06",5500],["2025-09",5950],["2025-12",5500],["2026-03",5500],["2026-06",5500]];
@@ -1361,6 +1381,16 @@ c2Like:(v,n)=>`דירה כמו שלכם עשויה לעלות בערך ${v} לח
 rcShr:(n,k,c)=>`שיתפו תושבים: ${n}, ${k} (${c} דיווחים)`,rcShNo:n=>`עוד לא מספיק אנשים ב${n} שיתפו את שכר הדירה. מציגים נתון אחרי 3 אנשים.`,rlSh:c=>`שיתפו תושבים ב${c}`,
 rStOpt:'רחוב (לא חובה)',rStNo:'לא ברשימה, או לדלג',rvS1c:(r,s)=>`אף פעם לא את הדיווח שלכם לבדו. אחרי שלפחות 3 אנשים ישתפו שכר דירה של דירה בגודל הזה באותו אזור, כולם יראו שורה אחת לכל הקבוצה, כמו בדוגמה הזאת:`,rvExC:(r,s)=>`${s}: שכר דירה אופייני 5,600 ₪, לפי 4 דיווחים`,
 rcAdd:'להוסיף את שכר הדירה הזה, כדי שאחרים יראו'});
+Object.assign(T.en,{ntT:'Prices all over Israel',ntS:'A rough idea of what homes cost in each place. Zoom in or tap a city to see its neighborhoods, then the buildings and the real sales.',ntN:'These are middle prices of second-hand homes, so half sold for more and half for less. They are a rough guide: every home is different.',
+ntK:['3 rooms','4 rooms','5 rooms','Any size'],ntAb:p=>`about ${p}`,ntLo:p=>`Under ${p}`,ntHi:p=>`Over ${p}`,ntAllB:'Show all of Israel',ntOld:y=>`Few homes sold here lately, so some of these figures use sales since ${y}.`,ntFew:'Too few homes sold here to give a typical price. You can still see each sale.',
+ntBm:'Open the map of sales',ntBp:n=>`See all ${nf(n)} sale${n==1?'':'s'}`,ntBz:'See its neighborhoods',ntBack:'← See all of Israel',ntWh:'Where is this?',ntHm:'See prices on a map of Israel',ntFi:'Find a city or neighborhood',ntSrc:'Map: Natural Earth',ntErr:'The map did not load. Check your connection and try again.',
+ltT:'What was sold here lately',ltK:(n,y,k,o)=>`${nf(n)} sale${n==1?'':'s'} on record since ${y}${k.length?': '+k.map(([a,c])=>`${a} (${nf(c)})`).join(', ')+(o?`, other (${nf(o)})`:''):''}.`,ltNo:'Exact address not recorded',ltAll:n=>n>6?`See all ${nf(n)} sales`:'See the full list',
+plNs:(n,o)=>`${nf(n)} sale${n==1?'':'s'} since ${o?1998:2015}`});
+Object.assign(T.he,{ntT:'מחירים בכל הארץ',ntS:'מושג כללי כמה עולות דירות בכל מקום. התקרבו או לחצו על עיר כדי לראות את השכונות, ואחר כך את הבניינים והעסקאות עצמן.',ntN:'אלה מחירי האמצע של דירות יד שנייה: חצי נמכרו ביותר וחצי בפחות. זה מושג כללי בלבד, כל דירה שונה.',
+ntK:['3 חדרים','4 חדרים','5 חדרים','כל גודל'],ntAb:p=>`בערך ${p}`,ntLo:p=>`פחות מ-${p}`,ntHi:p=>`יותר מ-${p}`,ntAllB:'להראות את כל הארץ',ntOld:y=>`לא נמכרו כאן הרבה דירות לאחרונה, ולכן חלק מהמחירים מבוססים על עסקאות מאז ${y}.`,ntFew:'נמכרו כאן מעט מדי דירות כדי לתת מחיר אופייני. עדיין אפשר לראות כל עסקה.',
+ntBm:'פתיחת מפת העסקאות',ntBp:n=>n==1?'לראות את העסקה':`לראות את כל ${nf(n)} העסקאות`,ntBz:'לראות את השכונות',ntBack:'→ לראות את כל הארץ',ntWh:'איפה זה?',ntHm:'לראות מחירים על מפת ישראל',ntFi:'חיפוש עיר או שכונה',ntSrc:'מפה: Natural Earth',ntErr:'המפה לא נטענה. בדקו את החיבור ונסו שוב.',
+ltT:'מה נמכר כאן לאחרונה',ltK:(n,y,k,o)=>`${n==1?'עסקה אחת':nf(n)+' עסקאות'} ברשומות מאז ${y}${k.length?': '+k.map(([a,c])=>`${a} (${nf(c)})`).join(', ')+(o?`, אחר (${nf(o)})`:''):''}.`,ltNo:'הכתובת המדויקת לא נרשמה',ltAll:n=>n>6?`לראות את כל ${nf(n)} העסקאות`:'לרשימה המלאה',
+plNs:(n,o)=>`${n==1?'עסקה אחת':nf(n)+' עסקאות'} מאז ${o?1998:2015}`});
 const PLACES=[
   {id:'beit-shemesh',en:'Beit Shemesh',he:'בית שמש',hoods:[
     {id:"alef",en:"RBS Alef",he:"רמת בית שמש א",data:true},
@@ -1433,7 +1463,7 @@ function setText(){
 let pxM=0,pxK='4';
 function ilRents(){const el=$('ilRents');if(!el||!isIL())return;const c=plCity(),r=rentRef(c),K=['1-2','2.5-3','3.5-4','4.5+'].filter(k=>r.d[k]);
   el.innerHTML=`<h3>${esc(t('rlT')(r.n[lang]))}</h3>${r.lv=='city'?'':`<p>${esc(t('rlNo')(c[lang]))}</p>`}<ul class="rl">${K.map(k=>{const [v,,a]=r.d[k],p=a?Math.round((v/a-1)*100):null;return `<li><span>${esc(t('cbsRoomNames')[k])}</span><b>${esc(money(v))}</b><small>${esc(p==null?'':t('rlYr')(p))}</small></li>`}).join('')}</ul><p class="note" style="margin:12px 0 0">${esc(t('rlSrc')(t('cbsPeriod')(CBS_P[CBS_P.length-1])))} ${esc(t('rlHow'))} <a href="https://www.cbs.gov.il/he/publications/Madad/DocLib/2026/price11a/a4_9_e.xlsx">${esc(t('cbsLink'))}</a></p>${(X=>X.length?`<h4 style="margin:16px 0 0">${esc(t('rlSh')(c[lang]))}</h4><ul class="rl">${X.map(g=>`<li><span>${esc(t('cbsRoomNames')[g.k])}</span><b>${esc(money(g.med))}</b><small>${esc(t('resN')(g.n))}</small></li>`).join('')}</ul>`:'')(RST.ci.filter(g=>g.c==c.id&&!g.h))}<div class="askR">${askHTML()}</div>`}
-function homeFigs(){ilRents();$('askB').innerHTML=askHTML();$('rStL').textContent=t(isIL()?'rStOpt':'rStreet');
+function homeFigs(){lately();ilRents();$('askB').innerHTML=askHTML();$('rStL').textContent=t(isIL()?'rStOpt':'rStreet');
   cityCmp();
   const seg=(id,l,o,c)=>{$(id).setAttribute('aria-label',l);$(id).innerHTML=o.map(([v,x])=>`<button type="button" data-v="${v}" aria-pressed="${v==c}">${esc(x)}</button>`).join('')};
   seg('pxM',t('pxMl'),t('pxM').map((x,i)=>[i,x]),pxM);seg('pxRm',t('trendRooms'),['3','4','5'].map(k=>[k,t('trSz')(k)]),pxK);
@@ -1682,6 +1712,7 @@ function plApply(){document.body.classList.toggle('il',isIL());
   document.querySelector('.search').hidden=lock||['home','street','plans','rent','hood','about'].includes(curScreen);if(lock)$('jumpBar').hidden=true;
   if(lock){$('plEmptyT').textContent=plHood()[lang];document.querySelector('#plEmpty [data-t=pkSrc]').hidden=il;$('plEmptyP').textContent=t(il?curScreen=='rent'?'ilRent':'ilHood':'plOld');$('plGoData').textContent=t(il?'ilGo':'plOldGo');$('plGoData').onclick=()=>go('prices')}
   else if(curScreen=='map')requestAnimationFrame(mapView);
+  natShow();
   if(!lock)jumpDraw();
   dataShow();
 }
@@ -1692,7 +1723,7 @@ function plDraw(c){
   if(c)plPick=c;const q=plN($('plQ').value),city=PLACES.find(x=>x.id==plPick)||PLACES[0],hit=x=>[x.en,x.he].some(v=>(' '+plN(v)).includes(' '+q)),
     cs=q?PLACES.filter(hit).sort((x,y)=>(y.n||0)-(x.n||0)).slice(0,24):[...PLACES].sort((x,y)=>(y.n||0)-(x.n||0)).slice(0,12);
   $('plCityT').textContent=t(q?'plCities':'plBig');
-  $('plCities').innerHTML=cs.map(x=>`<button type="button" data-plcity="${esc(x.id)}" aria-pressed="${x.id==city.id&&!q}">${esc(x[lang])}<small>${esc(t('plNs')(x.n||0))}</small></button>`).join('')||`<p class="note">${esc(t('plNoHit'))}</p>`;
+  $('plCities').innerHTML=cs.map(x=>`<button type="button" data-plcity="${esc(x.id)}" aria-pressed="${x.id==city.id&&!q}">${esc(x[lang])}<small>${esc(t('plNs')(x.n||0,x.old))}</small></button>`).join('')||`<p class="note">${esc(t('plNoHit'))}</p>`;
   const hs=q?PLACES.flatMap(p=>p.hoods.filter(x=>!x.whole&&!x.last&&hit(x)).map(x=>[p,x])).sort((x,y)=>(y[1].n||0)-(x[1].n||0)).slice(0,30):plSort(city.hoods).map(x=>[city,x]);
   $('plHoodS').hidden=!hs.length;$('plHoodT').textContent=q?t('plHoodsQ'):t('plHoodsIn')(city[lang]);
   $('plHoods').innerHTML=hs.map(([p,x])=>plBtnH(p,x,!!q)).join('');
@@ -1877,6 +1908,7 @@ function renderResults(){
 function closeResults(){$('sResults').hidden=true;$('q').setAttribute('aria-expanded','false');$('q').removeAttribute('aria-activedescendant');sActive=-1}
 function choose(it){
   if(!it)return;closeResults();
+  if(curScreen=='map'&&MAP&&mapTo(it)){$('q').value=it.k=='s'?street(it.s):bName(it.b);return}
   if(it.k=='s'){$('q').value=street(it.s);openStreet(it.s)}else{$('q').value=bName(it.b);openBuilding(it.b.id)}
 }
 function openStreet(s){curStreet=s;streetGrid();streetDetail();go('street');$('streetGrid').scrollIntoView({block:'start'})}
@@ -2623,6 +2655,97 @@ function mapClOpen(i){const c=mCl[i];if(!c)return;const xs=c.m.map(q=>q.x),ys=c.
   const x0=Math.min(...xs)-pad,x1=Math.max(...xs)+pad,y0=Math.min(...ys)-pad,y1=Math.max(...ys)+pad,svg=$('mapSvg'),asp=(svg.clientHeight||1)/(svg.clientWidth||1);
   let w=Math.max(x1-x0,(y1-y0)/asp,150);if(w>mvb.w*.6)w=mvb.w*.45;const h=w*asp;
   mvb={x:(x0+x1)/2-w/2,y:(y0+y1)/2-h/2,w,h};mapView()}
+// move the sales map to one street or one building
+function mapTo(it){const P=(it.k=='s'?Object.values(B).filter(b=>b.st==it.s):[it.b]).map(b=>MAP.pos[b.st+' '+b.num]).filter(Boolean);if(!P.length)return false;
+  if(natOn){natOn=false;natShow()}
+  const svg=$('mapSvg'),asp=(svg.clientHeight||1)/(svg.clientWidth||1),xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),w=Math.max(x1-x0+120,(y1-y0+120)/asp,it.k=='s'?260:200),h=w*asp;
+  mvb={x:(x0+x1)/2-w/2,y:(y0+y1)/2-h/2,w,h};mSel=it.k=='b'?it.b.id:null;
+  if(it.k=='b'&&!it.b.rows.some(r=>mInPer()(r[0])))mPer='all';mapDraw();if(mSel)slShow(mSel);
+  $('mapSvg').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return true}
+// ==== the all-of-Israel price map: towns first, then neighborhoods, then the map of buildings ====
+// prices.json: town id -> [lat, lon, [3 rooms, 4 rooms, 5 rooms, any size] each [middle price, since year] or 0, {neighborhood id: [lat, lon, same four]}]
+// natmap.json: coast, lakes, main roads (Natural Earth) and squares where addresses are
+let natOn=null,NT=null,nv=null,ntK=1,ntSel=null,ntT=0;
+const NTC=['#a9c6ea','#6f9fd8','#3f74b8','#24508c','#142c54'],NTX=['#142c54','#0f1f3d','#fff','#fff','#fff'];
+const nX=lo=>(lo-35)*94500,nY=la=>(31.8-la)*111320;
+function natLoad(){if(NT)return NT;return NT=Promise.all(['prices.json','natmap.json'].map(f=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([p,g])=>{
+  const D=a=>'M'+a.map(([x,y])=>Math.round(nX(x/1e4))+' '+Math.round(nY(y/1e4))).join('L');let c='';
+  g.c.forEach(([a,...d])=>{let o=0;const y=Math.round(nY(a*.0014));d.forEach(v=>{o+=v;c+=`M${Math.round(nX(o*.0016))-78} ${y-80}h156v160h-156z`})});
+  $('ntBg').innerHTML=`<path class="ntL" d="${g.land.map(a=>D(a)+'Z').join('')}"/><path class="ntW" d="${g.lake.map(a=>D(a)+'Z').join('')}"/><path class="ntR" d="${g.road.map(D).join('')}"/><path class="ntC" d="${c}"/>`;
+  NT.p=p;return p}).catch(()=>{NT=null;$('ntI').innerHTML=`<p>${esc(t('ntErr'))}</p>`;throw 0})}
+const ntHome=()=>({x:nX(34.95),y:nY(31.75),w:0,all:1});
+function ntSize(){const s=$('ntSvg');return [s.clientWidth||1,s.clientHeight||1]}
+// view: centre and metres per pixel
+function ntAll(){const [w,h]=ntSize();nv={x:nX(34.97),y:nY(31.9),s:Math.max(245000/h,150000/w)}}
+function natItems(){const p=NT.p,s=nv.s,[w,h]=ntSize(),x0=nv.x-w/2*s,x1=nv.x+w/2*s,y0=nv.y-h/2*s,y1=nv.y+h/2*s,out=[],vis=(x,y)=>x>x0&&x<x1&&y>y0&&y<y1;
+  PLACES.forEach(c=>{const q=p[c.id];if(!q)return;const x=nX(q[1]),y=nY(q[0]),H=Object.entries(q[3]).map(([k,v])=>({c,h:c.hoods.find(z=>z.id==k),x:nX(v[1]),y:nY(v[0]),m:v[2][ntK]})).filter(o=>o.h);
+    if(H.length>2){const xs=H.map(o=>o.x),ys=H.map(o=>o.y);if(Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys))/s>(ntSel&&ntSel.c==c&&ntSel.h?120:260)){H.forEach(o=>vis(o.x,o.y)&&out.push({...o,n:o.h.n||0}));return}}
+    if(vis(x,y))out.push({c,h:null,x,y,m:q[2][ntK],n:c.n||0})});
+  return out}
+function natQ(){const v=Object.values(NT.p).flatMap(q=>[q[2][ntK]&&q[2][ntK][0],...Object.values(q[3]).map(h=>h[2][ntK]&&h[2][ntK][0])]).filter(Boolean).sort((a,b)=>a-b);return [.15,.4,.7,.92].map(f=>Math.round(v[Math.floor(f*v.length)]/1e5)*1e5)}
+function natDraw(){if(!natOn||!NT?.p||curScreen!='map')return;const [w,h]=ntSize();if(w<2)return;if(!nv)ntAll();const s=nv.s,svg=$('ntSvg');
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('aria-label',t('ntT'));$('ntBg').setAttribute('transform',`translate(${w/2-nv.x/s} ${h/2-nv.y/s}) scale(${1/s})`);
+  const q=natQ();
+  $('ntRm').setAttribute('aria-label',t('trendRooms'));$('ntRm').innerHTML=[0,1,2,3].map(k=>`<button type="button" data-k="${k}" aria-pressed="${k==ntK}">${esc(t('ntK')[k])}</button>`).join('');
+  $('ntKey').innerHTML=NTC.map((c,i)=>`<span><i style="background:${c}"></i>${esc(i==0?t('ntLo')(natM(q[0])):i==4?t('ntHi')(natM(q[3])):natM(q[i-1])+' – '+natM(q[i]))}</span>`).join('')+`<span><i style="background:#9a958e"></i>${esc(t('few'))}</span>`;
+  $('ntAt').textContent=t('ntSrc');
+  const cl=v=>q.filter(x=>v>=x).length,same=o=>ntSel&&o.c==ntSel.c&&(o.h||null)==(ntSel.h||null),it=natItems().sort((a,b)=>same(b)-same(a)||!!b.m-!!a.m||b.n-a.n),sv=svg.getBoundingClientRect(),box=['ntCtl','ntAt'].map(i=>{const r=$(i).getBoundingClientRect();return [r.left-sv.left,r.top-sv.top,r.right-sv.left,r.bottom-sv.top]}),P=[],Q=[];
+  chCx.font='600 14px Assistant,system-ui,sans-serif';
+  it.forEach((o,i)=>{const X=w/2+(o.x-nv.x)/s,Y=h/2+(o.y-nv.y)/s,nm=(o.h||o.c)[lang].replace(/ \([^)]*\)$/,''),name=trunc(nm,22),pr=o.m?natM(o.m[0]):'',W=Math.max(chCx.measureText(name).width,chCx.measureText(pr).width*1.08)+18,H=pr?40:24,k=o.m?cl(o.m[0]):-1,sel=same(o);
+    const id=`data-nc="${esc(o.c.id)}" data-nh="${esc(o.h?.id||'')}"`,lab=esc(nm+(pr?', '+t('ntAb')(pr):', '+t('few'))),bx=[X-W/2-3,Y-H/2-3,X+W/2+3,Y+H/2+3];
+    if((pr||sel||s<25)&&P.length<60&&bx[0]>0&&bx[2]<w&&bx[1]>0&&bx[3]<h&&!box.some(b=>b[0]<bx[2]&&b[2]>bx[0]&&b[1]<bx[3]&&b[3]>bx[1])){box.push(bx);
+      P.push(`<g class="ntP${sel?' on':''}" ${id} tabindex="0" role="button" aria-label="${lab}"><rect x="${X-W/2}" y="${Y-H/2}" width="${W}" height="${H}" rx="8" fill="${k<0?'#e9e4d8':NTC[k]}"/><text x="${X}" y="${Y+(pr?-4:5)}" text-anchor="middle" font-size="14" fill="${k<0?'#3a4256':NTX[k]}">${esc(name)}</text>${pr?`<text class="pr" x="${X}" y="${Y+13}" text-anchor="middle" font-size="15" fill="${NTX[k]}">${esc(pr)}</text>`:''}</g>`)}
+    else Q.push([X,Y,k,id,lab])});
+  // the rest are small dots, and only where they do not sit under a label
+  const dots=Q.filter(([X,Y,k])=>(k>=0||s<120)&&!box.some(b=>b[0]<X+4&&b[2]>X-4&&b[1]<Y+4&&b[3]>Y-4)).map(([X,Y,k,id,lab])=>`<g class="ntP" ${id} role="button" aria-label="${lab}"><circle class="hit" cx="${X}" cy="${Y}" r="14"/><circle cx="${X}" cy="${Y}" r="${s>200?4:6}" fill="${k<0?'#9a958e':NTC[k]}"/></g>`).join('');
+  $('ntPl').innerHTML=dots+P.join('');
+  document.querySelectorAll('#ntCtl button').forEach(b=>{b.title=b.ariaLabel=t({in:'mapIn',out:'mapOut',all:'ntAllB'}[b.dataset.nz])})}
+const natM=v=>lang=='he'?(v>=1e6?(v/1e6).toFixed(1).replace('.0','')+" מ' ₪":nf(Math.round(v/1e3))+' אלף ₪'):v>=1e6?'₪'+(v/1e6).toFixed(1).replace('.0','')+'M':'₪'+Math.round(v/1e3)+'K';
+function natInfo(){const el=$('ntI');if(!ntSel||!NT?.p){el.innerHTML='';return}const {c,h}=ntSel,q=h?NT.p[c.id]?.[3][h.id]:NT.p[c.id],m=q?.[2]||[0,0,0,0],one=h||c.hoods.length==1,yr=m.filter(Boolean).map(x=>x[1]);
+  el.innerHTML=`<h3>${esc(h?h[lang]+' · '+c[lang]:c[lang])}</h3>${m.some(Boolean)?`<ul>${m.map((x,i)=>x?`<li><small>${esc(t('ntK')[i])}</small><b>${esc(t('ntAb')(natM(x[0])))}</b></li>`:'').join('')}</ul>${Math.min(...yr)<2025?`<p class="note">${esc(t('ntOld')(Math.min(...yr)))}</p>`:''}`:`<p>${esc(t('ntFew'))}</p>`}<div class="btns">${one?`<button type="button" class="primary" data-ntb="map">${esc(t('ntBm'))}</button><button type="button" class="ghost" data-ntb="prices">${esc(t('ntBp')(h?h.n||0:c.n||0))}</button>`:`<button type="button" class="primary" data-ntb="zoom">${esc(t('ntBz'))}</button>`}</div>`}
+// centre the country map on a town, or on a neighborhood with its neighbors around it
+function natFocus(cid,hid){const c=PLACES.find(x=>x.id==cid),q=c&&NT.p[cid];if(!q){ntAll();ntSel=null;return}const [w,h]=ntSize(),hd=hid&&q[3][hid],H=Object.values(q[3]);ntSel={c,h:hd?c.hoods.find(x=>x.id==hid):null};
+  if(hd){nv={x:nX(hd[1]),y:nY(hd[0]),s:Math.max(9000/w,9000/h)};return}
+  if(H.length>2){const xs=H.map(v=>nX(v[1])),ys=H.map(v=>nY(v[0])),a=Math.min(...xs),b=Math.max(...xs),d=Math.min(...ys),e=Math.max(...ys);nv={x:(a+b)/2,y:(d+e)/2,s:Math.max((b-a+1500)/w,(e-d+1500)/h,Math.max(b-a,e-d)>1500?.1:12)};nv.s=Math.min(nv.s,Math.max(b-a,e-d)/265)}
+  else nv={x:nX(q[1]),y:nY(q[0]),s:Math.max(24000/w,24000/h)}}
+function natGo(c,h){natOn=true;if(curScreen!='map')go('map');natShow();natLoad().then(()=>{if(c)natFocus(c,h);else{ntSel=null;ntAll()}natDraw();natInfo();$('nat').scrollIntoView({block:'start'})}).catch(()=>{})}
+// nobody chose a place yet, or the place has no addresses to draw: start from the country
+function natShow(){if(natOn==null){let ch=0;try{ch=!!localStorage.getItem('place')}catch(e){}natOn=!ch}
+  $('nat').hidden=!natOn;$('map').hidden=natOn;document.body.classList.toggle('natv',curScreen=='map'&&natOn);if(curScreen!='map')return;
+  if(natOn){$('jumpBar').hidden=true;natLoad().then(()=>{natDraw();natInfo()}).catch(()=>{})}else requestAnimationFrame(mapView)}
+function natPick(cid,hid){const c=PLACES.find(x=>x.id==cid);if(!c)return;if(hid&&ntSel&&ntSel.c==c&&ntSel.h?.id==hid){natInto(cid,hid);return}
+  if(hid){ntSel={c,h:c.hoods.find(x=>x.id==hid)}}else natFocus(cid);natDraw();natInfo()}
+function natInto(cid,hid,scr){const c=PLACES.find(x=>x.id==cid);natOn=false;if(plC!=cid||plH!=(hid||c.hoods[0].id))plSet(cid,hid||c.hoods[0].id);else{try{localStorage.setItem('place',plC+'/'+plH)}catch(e){}}if(scr&&scr!='map')go(scr);else{natShow();$('map').scrollIntoView({block:'start'})}}
+function natZoom(f,px,py){if(!nv||!NT?.p)return;const [w,h]=ntSize(),s0=nv.s;if(px==null){px=w/2;py=h/2}
+  const s=Math.min(Math.max(s0*f,3),Math.max(330000/h,230000/w)),X=nv.x+(px-w/2)*s0,Y=nv.y+(py-h/2)*s0;nv={x:X-(px-w/2)*s,y:Y-(py-h/2)*s,s};natDraw();
+  // close enough: open the map of buildings for the neighborhood in the middle
+  if(f<1&&s<=3.6&&s0>s){clearTimeout(ntT);ntT=setTimeout(()=>{let b=null,bd=2500;PLACES.forEach(c=>{const q=NT.p[c.id];if(!q)return;const H=Object.entries(q[3]);(H.length?H:[['',q]]).forEach(([k,v])=>{const d=Math.hypot(nX(v[1])-nv.x,nY(v[0])-nv.y);if(d<bd){bd=d;b=[c.id,k]}})});if(b&&natOn)natInto(b[0],b[1])},250)}}
+{const svg=$('ntSvg'),pt=new Map();let dr=null,hT=0;const loc=e=>{const r=svg.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+$('ntCtl').addEventListener('click',e=>{const z=e.target.closest('button')?.dataset.nz;if(z=='in')natZoom(1/1.6);else if(z=='out')natZoom(1.6);else if(z){ntSel=null;ntAll();natDraw();natInfo()}});
+$('ntRm').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;ntK=+b.dataset.k;natDraw();$('ntRm').querySelector(`[data-k="${ntK}"]`).focus({preventScroll:true})});
+svg.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey){const h=$('ntHint');h.hidden=false;clearTimeout(hT);hT=setTimeout(()=>h.hidden=true,1600);return}e.preventDefault();natZoom(Math.min(1.2,Math.max(.83,Math.exp(e.deltaY*.003))),...loc(e))},{passive:false});
+svg.addEventListener('pointerdown',e=>{pt.set(e.pointerId,loc(e));if(pt.size==1)dr={x:e.clientX,y:e.clientY,m:false};else if(dr)dr.m=true});
+svg.addEventListener('pointermove',e=>{if(!pt.has(e.pointerId)||!nv)return;const o=pt.get(e.pointerId),n=loc(e);
+  if(pt.size==2){const [a,b]=[...pt.values()],d0=Math.hypot(a[0]-b[0],a[1]-b[1]);pt.set(e.pointerId,n);const [c,d]=[...pt.values()],d1=Math.hypot(c[0]-d[0],c[1]-d[1]);if(d0&&d1)natZoom(d0/d1,(c[0]+d[0])/2,(c[1]+d[1])/2);return}
+  if(dr&&!dr.m&&Math.hypot(e.clientX-dr.x,e.clientY-dr.y)>8){dr.m=true;svg.setPointerCapture(e.pointerId);svg.classList.add('drag')}
+  if(dr?.m){pt.set(e.pointerId,n);nv.x-=(n[0]-o[0])*nv.s;nv.y-=(n[1]-o[1])*nv.s;natDraw()}});
+const up=e=>{pt.delete(e.pointerId);svg.classList.remove('drag');if(!pt.size)setTimeout(()=>dr=null,0)};svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+const hit=e=>{const g=e.target.closest?.('.ntP');if(!g)return false;natPick(g.dataset.nc,g.dataset.nh);const n=$('ntPl').querySelector('.on');if(n&&e.type=='keydown')n.focus({preventScroll:true});return true};
+svg.addEventListener('click',e=>{if(!dr?.m)hit(e)});
+svg.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&hit(e)){e.preventDefault();return}const k={ArrowLeft:[-60,0],ArrowRight:[60,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[e.key];if(!nv)return;
+  if(k){e.preventDefault();nv.x+=k[0]*nv.s;nv.y+=k[1]*nv.s;natDraw()}else if(e.key=='+'||e.key=='='){e.preventDefault();natZoom(1/1.6)}else if(e.key=='-'){e.preventDefault();natZoom(1.6)}});
+$('ntI').addEventListener('click',e=>{const b=e.target.closest('[data-ntb]');if(!b||!ntSel)return;if(b.dataset.ntb=='zoom'){natFocus(ntSel.c.id);nv.s/=1.3;natDraw();svg.scrollIntoView({block:'center'});return}natInto(ntSel.c.id,ntSel.h?.id,b.dataset.ntb)});
+$('ntOpen').addEventListener('click',()=>natGo());$('ntFind').addEventListener('click',plOpen);
+document.addEventListener('click',e=>{if(e.target.closest('[data-where]'))natGo(plC,plH);else if(e.target.closest('[data-natall]'))natGo()});
+addEventListener('resize',natDraw)}
+// what was sold here lately, even where there are too few sales for a typical price
+function lately(){const el=$('lately');if(!el)return;const R=S.filter(r=>r[7]).slice().sort((a,b)=>b[0].localeCompare(a[0]));el.hidden=!R.length;if(!R.length)return;
+  const n={};R.forEach(r=>{const k=r[3]||'';if(k)n[k]=(n[k]||0)+1});const K=Object.entries(n).sort((a,b)=>b[1]-a[1]),y0=R[R.length-1][0].slice(0,4);
+  $('ltK').textContent=t('ltK')(R.length,y0,K.slice(0,4).map(([k,c])=>[ltTy(k),c]),K.slice(4).reduce((a,[,c])=>a+c,0));
+  $('ltL').innerHTML=R.slice(0,6).map(r=>`<li><b>${esc(money2(r[7]))}</b><span>${esc([ltTy(r[3]),r[4]&&r[4]!='0'?t('trSz')(r[4]):'',r[6]?t('scSqm')(nf(Math.round(r[6]))):''].filter(Boolean).join(' · '))}<small>${r[1]&&B[bidOf(r[1])]?`<button type="button" class="alink" data-b="${esc(bidOf(r[1]))}">${esc(addr(r[1]))}</button>`:r[2]?esc(street(r[2])):esc(t('ltNo'))}</small></span><time>${esc(fmtDate(r[0]))}</time></li>`).join('');
+  $('ltAll').textContent=t('ltAll')(R.length)}
+const money2=v=>lang=='he'?nf(v)+' ₪':'₪'+nf(v),ltTy=k=>lang=='he'?(typeof TYPES_HE=='object'&&TYPES_HE[k]||k):k;
+$('ltAll').addEventListener('click',()=>{unfold($('sales'));$('sales').scrollIntoView({block:'start'})});
 // ---- list of sales beside the map: only buildings inside the part of the map on screen, newest first. Pointing at a card lights up its building; tapping one picks the building; tapping a building scrolls to its cards ----
 let slN=40,slT=0,slKey='';
 function slSched(){clearTimeout(slT);slT=setTimeout(slDraw,120)}
@@ -2678,7 +2801,7 @@ function heatImg(bs){
   return {lo,hi,yr:Object.keys(YM).filter(y=>YM[y]).sort().pop(),svg:`<image class="heat" href="${cv.toDataURL()}" x="${x0}" y="${y0}" width="${W*PX}" height="${H*PX}" preserveAspectRatio="none" opacity=".7"/>`};
 }
 function mapZoom(f,cx,cy){
-  if(!mvb)return;const w=Math.min(Math.max(mvb.w*f,150),mHome.w*3),k=w/mvb.w;
+  if(!mvb)return;if(f>1&&mvb.w>=mHome.w*1.9){natGo(plC,plH);return}const w=Math.min(Math.max(mvb.w*f,150),mHome.w*3),k=w/mvb.w;
   if(cx==null){cx=mvb.x+mvb.w/2;cy=mvb.y+mvb.h/2}
   mvb={x:cx-(cx-mvb.x)*k,y:cy-(cy-mvb.y)*k,w,h:mvb.h*k};mapView();
 }
@@ -2731,10 +2854,10 @@ $('mkSeg').addEventListener('click',e=>{const b=e.target.closest('[data-mk]');if
 $('dataTry').addEventListener('click',()=>{dataLoad();if(!MAP)mapLoad()});
 // the list of towns; a visitor who last looked at one of them goes straight back to it
 fetch('places.json').then(r=>r.json()).then(d=>{const bs=PLACES[0];
-  d.cities.forEach(([id,en,he,n,hs,di])=>{if(id=='beit-shemesh'){bs.n=n;hs.forEach(([k,,,c,,m])=>{const x=bs.hoods.find(x=>x.id==k);if(x){x.n=c;x.m4=m}});bs.hoods.forEach(x=>{if(x.nomap)x.last=true});return}
-    PLACES.push({id,en,he,n,di,il:true,hoods:hs.map(([k,e,h,c,f,m,w])=>({id:k,en:e,he:h,n:c,f,m4:m,data:true,whole:w==1,last:w==2}))})});
+  d.cities.forEach(([id,en,he,n,hs,di,old])=>{if(id=='beit-shemesh'){bs.n=n;hs.forEach(([k,,,c,,m])=>{const x=bs.hoods.find(x=>x.id==k);if(x){x.n=c;x.m4=m}});bs.hoods.forEach(x=>{if(x.nomap)x.last=true});return}
+    PLACES.push({id,en,he,n,di,old,il:true,hoods:hs.map(([k,e,h,c,f,m,w])=>({id:k,en:e,he:h,n:c,f,m4:m,data:true,whole:w==1,last:w==2}))})});
   const w=plWant;plWant=null;if(w){const c=PLACES.find(x=>x.id==w[0]);if(c&&c.hoods.some(x=>x.id==w[1])){const y=location.hash;plSet(c.id,w[1]);if(y)route()}else{dataLoad();mapLoad();schLoad()}}else cityCmp();
-  if($('plDlg').open)plDraw()}).catch(()=>{if(plWant){plWant=null;dataLoad();mapLoad();schLoad()}});
+  if($('plDlg').open)plDraw();natDraw()}).catch(()=>{if(plWant){plWant=null;dataLoad();mapLoad();schLoad()}});
 if(!plWant)dataLoad();
 fetch('neighborhood.json').then(r=>r.json()).then(d=>{NBA=d;hood();mapDraw();refreshCard()}).catch(()=>{});
 fetch('history.json').then(r=>r.json()).then(d=>{HIST=d||{};refreshCard()}).catch(()=>{});
@@ -2747,7 +2870,7 @@ $('plBtn').addEventListener('click',plOpen);let plFrom=null;['sArea','sArea2','s
 $('plDlg').addEventListener('click',e=>{if(e.target===$('plDlg'))$('plDlg').close()});
 $('plQ').addEventListener('input',()=>plDraw());$('hmPick').addEventListener('click',()=>{plOpen();$('plQ').focus()});
 $('plCities').addEventListener('click',e=>{const b=e.target.closest('[data-plcity]');if(!b)return;const c=PLACES.find(x=>x.id==b.dataset.plcity);$('plQ').value='';if(c.hoods.length==1){plGo(c.id,c.hoods[0].id);return}plDraw(c.id);$('plHoodT').tabIndex=-1;$('plHoodT').focus({preventScroll:true});$('plHoodT').scrollIntoView({block:'start'})});
-function plGo(c,h){$('plDlg').close();cmAll=false;plSet(c,h);(plFrom||$('plBtn')).focus({preventScroll:true})}
+function plGo(c,h){$('plDlg').close();cmAll=false;plSet(c,h);if(natOn&&curScreen=='map')natGo(c,h);(plFrom||$('plBtn')).focus({preventScroll:true})}
 $('plHoods').addEventListener('click',e=>{const b=e.target.closest('[data-plh]');if(b)plGo(b.dataset.plc,b.dataset.plh)});
 $('cmL').addEventListener('click',e=>{const b=e.target.closest('[data-cm]');if(b)plGo(plC,b.dataset.cm)});
 $('cmMore').addEventListener('click',()=>{cmAll=!cmAll;cityCmp()});

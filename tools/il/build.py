@@ -3,9 +3,9 @@ import duckdb,csv,collections,json,re,os,math,sys,datetime as dt,statistics as s
 from multiprocessing import Pool
 from names import *
 HERE=os.path.dirname(os.path.abspath(__file__));TAX=os.environ.get('TAX',HERE+'/../tax');GMF=os.environ.get('GM',HERE+'/../cmp/gm.parquet');OUT=os.environ.get('OUT',HERE+'/out')
-FROM='2015-01-01';TO='2026-12-04'
+FROM0='1998-01-01';FEW=400;FROM='2015-01-01';TO='2026-12-04'
 TY={'דירה בבית קומות':'Apartment','דירה':'Apartment','ד. מגורים':'Residential (unspecified)','מגורים':'Residential (unspecified)','דירת גן':'Garden apartment',"קוטג' דו משפחתי":'Cottage (semi-detached)',"קוטג' חד משפחתי":'Cottage (single-family)',"קוטג' טורי":'Cottage (terraced)','דירת גג':'Penthouse','דירת גג (פנטהאוז)':'Penthouse','בית בודד':'Detached house'}
-T2={'מחסנים':'Storage','חנות':'Shop','משרד':'Office','ללא תיכנון':'No zoning','תעשיה':'Industrial','תעשייה':'Industrial','קרקע':'Land','קרקע למגורים':'Land','בניין':'Whole building','חניה':'Parking','מסחרי + משרדים':'Shops and offices','בניני ציבור':'Public building','מלאכה':'Workshop','מסחרי + מגורים':'Shops and homes','קומבינציה':'Land swap with builder','דיור מוגן':'Assisted living','אופציה':'Option'}
+T2={'מחסנים':'Storage','חנות':'Shop','משרד':'Office','ללא תיכנון':'No zoning','תעשיה':'Industrial','תעשייה':'Industrial','קרקע':'Land','קרקע למגורים':'Land','בניין':'Whole building','חניה':'Parking','מסחרי + משרדים':'Shops and offices','בניני ציבור':'Public building','מלאכה':'Workshop','מסחרי + מגורים':'Shops and homes','קומבינציה':'Land swap with builder','דיור מוגן':'Assisted living','אופציה':'Option','במשק חקלאי-נחלה':'Moshav farm','במשק חקלאי-חוות':'Moshav farm','משק חקלאי':'Moshav farm','לא מעובדת':'Farmland','שלחין':'Farmland','פרדס':'Farmland','בעל + זכויות מים':'Farmland','דירת נופש':'Vacation apartment','מלונאות':'Hotel','מלונאות ונופש':'Hotel','משרדים + מגורים':'Shops and homes'}
 f=lambda x:float(x or 0)
 FL={'קרקע':0,'ראשונה':1,'ראשנה':1,'שניה':2,'שנייה':2,'שלישית':3,'רביעית':4,'חמישית':5,'שישית':6,'ששית':6,'שביעית':7,'שמינית':8,'תשיעית':9,'עשירית':10}
 TEEN={'אחת':11,'אחד':11,'שתים':12,'שתיים':12,'שלוש':13,'ארבע':14,'חמש':15,'שש':16,'שבע':17,'שמונה':18,'תשע':19}
@@ -128,7 +128,11 @@ def city(a):
             r['kd']=kd
             if r['sh']>=.97: prev=(d,r['p'])
             fd=fd or d
-            if FROM<=d<=TO and r['p']>0: out.append(r)
+            if FROM0<=d<=TO and r['p']>0: out.append(r)
+    # a town with few sales goes back to 1998, the others to 2015
+    late=[r for r in out if r['d']>=FROM]
+    if len(late)<FEW: C['from 1998']=1
+    else: out=late
     # --- prices far from the city's usual level for that year are shown but not counted
     g=collections.defaultdict(list);gh=collections.defaultdict(list)
     for r in out:
@@ -173,25 +177,59 @@ def pack(items):
             q.append(e)
         o['h'][i['key']]={'rows':q,'pts':[[si[p[0]],p[1],p[2],p[3]] for p in i['pts']]}
     return o
+# --- which town a sale is in
+# gush.pkl: the official list of land blocks (Survey of Israel, data.gov.il "sub_gush_all"), made by blocks.py. mid.json: town centers. loc.json: towns.
+AUX=os.environ.get('AUX',HERE+'/aux');_aux=None
+def aux():
+    global _aux
+    if _aux is None:
+        import pickle
+        g=lambda x,*k:next(str(x[i]).strip() for i in k if i in x)
+        L={int(g(x,'סמל_ישוב')):g(x,'שם_ישוב') for x in json.load(open(AUX+'/loc.json'))['result']['records']}
+        M={int(x['סמל ישוב']):(float(x['אורדינטה מזרחית']),float(x['אורדינטה צפונית'])) for x in json.load(open(AUX+'/mid.json'))['result']['records'] if x['אורדינטה מזרחית'][:1].isdigit()}
+        _aux=(L,M,pickle.load(open(AUX+'/gush.pkl','rb')))
+    return _aux
+def near_town(t,blk,km=5):
+    M=aux()[1]
+    return t in M and any(math.hypot(b[0]-M[t][0],b[1]-M[t][1])<km*1000+b[2]/2 for b in blk)
+WHY=collections.Counter()
+def place(g,c,code,bg,pc):
+    """town of a sale: by its parcel, then by its block when nearly all of the block is one town, then by the town the tax file names, then by the official block list"""
+    L,M,B=aux();code=code if code in L else 0
+    def w(k,t): WHY[k]+=1;return t
+    q=pc.get((g,c))
+    if q:
+        t,n=q.most_common(1)[0]
+        if n>=.9*sum(q.values()): return w('parcel',t)
+    b=bg.get(g);n=sum(b.values()) if b else 0
+    if b and b.most_common(1)[0][1]>=.9*n and n>=5: return w('block',b.most_common(1)[0][0])
+    blk=B.get(g,());cad={x[3] for x in blk if x[3] in L}
+    if b and code in b: return w('named, seen in block',code)
+    if code in cad: return w('named, same as official block',code)
+    if code and near_town(code,blk): return w('named, block is near',code)
+    if len(cad)==1 and near_town(next(iter(cad)),blk): return w('official block',next(iter(cad)))
+    if b and b.most_common(1)[0][1]>=.9*n: return w('block, few sales',b.most_common(1)[0][0])
+    if code and not blk: return w('named, block not on the official list',code)
+    return w('not placed',None)
 def load_gm():
     c=duckdb.connect();c.execute("SET threads=3;SET TimeZone='UTC'")
     q=c.execute(f"select settlementId,settlementNameHeb,settlementNameEng,gushNum,parcelNum,subParcelNum,strftime(dealDate,'%Y-%m-%d'),dealAmount,streetNameHeb,streetNameEng,houseNum,floorNo,assetArea,assetRoomNum,propertyTypeDescription,dealNatureDescription,neighborhood,hex(geometry::BLOB) from '{GMF}' where dealDate>='1998-01-01' and dealDate<='{TO}' and dealAmount>0")
     import struct
-    G=collections.defaultdict(list);NM=collections.defaultdict(collections.Counter);EG={};none=[];bg=collections.defaultdict(collections.Counter)
+    G=collections.defaultdict(list);NM=collections.defaultdict(collections.Counter);EG={};none=[];pc=collections.defaultdict(collections.Counter);bg=collections.defaultdict(collections.Counter)
     while True:
         rows=q.fetchmany(100000)
         if not rows: break
         for r in rows:
             sid=r[0];x,y=struct.unpack_from('<dd',bytes.fromhex(r[17]),14);t=(r[3],r[4],r[5],r[6],r[7],r[8],r[9],r[10],r[11],r[12],r[13],r[14],r[15],r[16],x,y)
             if not sid: none.append(t);continue
-            G[sid].append(t);NM[sid][r[1]]+=1;bg[r[3]][sid]+=1
+            G[sid].append(t);NM[sid][r[1]]+=1;bg[r[3]][sid]+=1;pc[(r[3],r[4])][sid]+=1
             if r[2]: EG.setdefault((sid,r[1]),r[2])
     lost=0
     for t in none:
-        c2=bg.get(t[0])
-        if c2 and c2.most_common(1)[0][1]>=.95*sum(c2.values()): G[c2.most_common(1)[0][0]].append(t)
+        k=place(t[0],t[1],0,bg,pc)
+        if k: G[k].append(t)
         else: lost+=1
-    return G,NM,EG,bg,lost,len(none)
+    return G,NM,EG,bg,lost,len(none),pc
 def load_tax(code):
     p=f'{TAX}/{code}.csv';o=[]
     if not os.path.exists(p): return None
@@ -201,20 +239,23 @@ def load_tax(code):
     return o
 if __name__=='__main__':
     import pickle,time;t0=time.time();only=[int(x) for x in sys.argv[1:]]
-    if os.path.exists(HERE+'/gm.pkl'): G,NM,EG,bg,lost,nn=pickle.load(open(HERE+'/gm.pkl','rb'))
-    else: G,NM,EG,bg,lost,nn=load_gm();pickle.dump((dict(G),dict(NM),EG,dict(bg),lost,nn),open(HERE+'/gm.pkl','wb'),-1)
-    print('govmap loaded',round(time.time()-t0),'s; without a town',nn,'could not be placed',lost)
+    if os.path.exists(HERE+'/gm.pkl'): G,NM,EG,bg,lost,nn,pc=pickle.load(open(HERE+'/gm.pkl','rb'))
+    else: G,NM,EG,bg,lost,nn,pc=load_gm();pickle.dump((dict(G),dict(NM),EG,dict(bg),lost,nn,dict(pc)),open(HERE+'/gm.pkl','wb'),-1)
+    print(dict(WHY));WHY.clear();print('govmap loaded',round(time.time()-t0),'s; without a town',nn,'could not be placed',lost)
     byc=collections.defaultdict(list);tl=0
     if not only or os.path.exists(f'{TAX}/0.csv') and not only:
         for code,nm,t in load_tax(0) or ():
-            c2=bg.get(t[0])
-            if c2 and c2.most_common(1)[0][1]>=.9*sum(c2.values()): byc[c2.most_common(1)[0][0]].append(t)
+            k=place(t[0],t[1],code,bg,pc)
+            if k: byc[k].append(t)
             else: tl+=1
+        print(dict(WHY));L=aux()[0]
+        for k in byc:
+            if k not in NM: NM.setdefault(k,collections.Counter())[L.get(k,str(k)).replace(')','\0').replace('(',')').replace('\0','(') if L.get(k,'').find(')')<L.get(k,'').find('(') else L.get(k,str(k))]+=1
         print('small-town tax rows placed',sum(map(len,byc.values())),'not placed',tl)
     def jobs():
-        for sid in sorted(only or G,key=lambda s:-len(G[s])):
+        for sid in sorted(only or set(G)|set(byc),key=lambda s:-len(G.get(s,()))):
             if sid==2610 and not only: continue
-            t=load_tax(sid);yield sid,G[sid],[x[2] for x in t] if t else byc.get(sid,[])
+            t=load_tax(sid);yield sid,G.get(sid,[]),[x[2] for x in t]+(byc.get(sid,[]) if sid in byc else []) if t else byc.get(sid,[])
     RES={};SEN={};tot=collections.Counter()
     with Pool(3) as p:
         for sid,C,SE,res in p.imap_unordered(city,jobs()):

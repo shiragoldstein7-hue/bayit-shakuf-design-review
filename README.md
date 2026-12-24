@@ -19,11 +19,13 @@ To look at the site locally, run `python3 -m http.server` inside `site/` and ope
 
 ### The rest of Israel
 
-`tools/il/` makes `site/places.json` (801 towns, 2,093 neighborhoods) and `site/il/*.json` (1.59 million sales since 2015, about 103 MB). `site/il/` is build output and is not kept here, so a fresh copy shows only Beit Shemesh until you build it:
+`tools/il/` makes `site/places.json` (1,143 towns with small towns, moshavim and kibbutzim; 2,440 neighborhoods), `site/prices.json` (rough prices and position of each place, for the map of Israel) and `site/il/*.json` (1.76 million sales since 2015, or since 1998 in towns with fewer than 400 sales, about 106 MB). `site/il/` is build output and is not kept here, so a fresh copy shows only Beit Shemesh until you build it:
 
     cd tools/il
     TAX=<folder with the tax files, one CSV per city> GM=<GovMap file, .parquet> python3 build.py
-    python3 assemble.py    # out/places.json and out/il/, copy both into site/
+    python3 blocks.py <zip of the data.gov.il land blocks "sub_gush_all">    # aux/gush.pkl: which town a land block is in
+    SITE=../../site python3 assemble.py    # out/places.json, out/prices.json and out/il/, copy them into site/
+    python3 natmap.py <Natural Earth geojson folder> out/il ../../site ../../site/natmap.json    # coast, lakes and roads behind the map of Israel
 
 `names.py` and `lex.json` make the English names. Where the sources have no building year, new and second-hand sales cannot be told apart, and the site shows them together as "All sales".
 
