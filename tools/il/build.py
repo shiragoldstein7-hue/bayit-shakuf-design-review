@@ -2,6 +2,7 @@
 import duckdb,csv,collections,json,re,os,math,sys,datetime as dt,statistics as st
 from multiprocessing import Pool
 from names import *
+from runs import builder_runs
 HERE=os.path.dirname(os.path.abspath(__file__));TAX=os.environ.get('TAX',HERE+'/../tax');GMF=os.environ.get('GM',HERE+'/../cmp/gm.parquet');OUT=os.environ.get('OUT',HERE+'/out')
 FROM0='1998-01-01';FEW=400;FROM='2015-01-01';TO='2026-12-04'
 TY={'דירה בבית קומות':'Apartment','דירה':'Apartment','ד. מגורים':'Residential (unspecified)','מגורים':'Residential (unspecified)','דירת גן':'Garden apartment',"קוטג' דו משפחתי":'Cottage (semi-detached)',"קוטג' חד משפחתי":'Cottage (single-family)',"קוטג' טורי":'Cottage (terraced)','דירת גג':'Penthouse','דירת גג (פנטהאוז)':'Penthouse','בית בודד':'Detached house'}
@@ -136,7 +137,7 @@ def city(a):
     # --- each unit's history
     H=collections.defaultdict(list)
     for i,r in enumerate(A): H[(r['k'],r['s']) if r['s'] else (r['k'],0,i)].append(r)
-    out=[]
+    out=[];LT=collections.defaultdict(list);o=lambda d:dt.date.fromisoformat(d).toordinal()
     for v in H.values():
         v.sort(key=lambda r:r['d']);prev=fd=None
         for r in v:
@@ -151,10 +152,16 @@ def city(a):
                 if again: kd=1
                 elif yb>1850: kd=2 if y<=yb+1 else 3 if yb>=1998 and y<=yb+5 else 1
                 else: r['fg']='Sale kind not known'
-            r['kd']=kd
+            r['kd']=kd;r['ag']=again
+            LT[r['k']].append(r)
             if r['sh']>=.97: prev=(d,r['p'])
             fd=fd or d
             if FROM0<=d<=TO and r['p']>0: out.append(r)
+    # --- the builder often sells for years after the listed year of building: those are new homes too
+    for v in LT.values():
+        e=builder_runs([(o(r['d']),(r['s'] or id(r),r['m']),r['kd']==2) for r in v if r['kd']])
+        for r in v if e else ():
+            if r['kd'] in(1,3) and not r['ag'] and any(a<=o(r["d"])<=b for a,b in e) and int(r['d'][:4])<=r['yb']+8: C['new, by the builder\'s run']+=1;r['kd']=2
     # a town with few sales goes back to 1998, the others to 2015
     late=[r for r in out if r['d']>=FROM]
     if len(late)<FEW: C['from 1998']=1
