@@ -675,6 +675,7 @@ button.primary,button.ghost,.ghostA,.go{font-size:var(--t2);font-weight:600;min-
     </div>
   </div>
 </div></section>
+<section id="pdHere" class="band" hidden><div class="wrap"></div></section>
 </div>
 
 <div class="screen" id="s-street" data-screen="street" hidden>
@@ -772,6 +773,32 @@ button.primary,button.ghost,.ghostA,.go{font-size:var(--t2);font-weight:600;min-
   <div class="needRep"><h3 id="jrRep" style="margin:26px 0 6px" data-t="repTitle"></h3>
     <p class="note" id="repStatus"></p>
     <div id="repList"></div></div>
+</div></section>
+</div>
+
+<div class="screen" id="s-paid" data-screen="paid" hidden>
+<section><div class="wrap">
+  <h2 data-t="pdT"></h2><p class="intro" data-t="pdL"></p>
+  <div class="why soon"><h3 data-t="pdSoonT"></h3><p data-t="pdSoonP"></p></div>
+  <div id="pdSafe" class="chart"></div>
+  <div class="needAdd">
+    <form class="report" id="pdForm" novalidate style="margin-top:26px">
+      <div class="full" id="pdPlB" style="position:relative"><label for="pdPl"><span data-t="pdPl"></span></label><input id="pdPl" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="pdPlR" aria-autocomplete="list" data-tp="pdPlP" style="width:100%"><ul class="sRes" id="pdPlR" role="listbox" hidden></ul></div>
+      <label class="full" id="pdHL" hidden><span data-t="rcHood"></span><select id="pdH"></select></label>
+      <fieldset class="full pick"><legend data-t="pdW"></legend><div id="pdW"></div></fieldset>
+      <label><span data-t="rRooms"></span><select id="pdR" required></select></label>
+      <label><span data-t="pdPr"></span><input id="pdPr" inputmode="numeric" autocomplete="off" maxlength="12" required><small class="note" data-t="pdPrH"></small></label>
+      <label><span data-t="pdM"></span><input id="pdM" type="month" required><small class="note" data-t="pdMH"></small></label>
+      <label><span data-t="rSqm"></span><input id="pdS" inputmode="numeric" autocomplete="off" maxlength="4"></label>
+      <p class="msg full" id="pdErr" role="alert" hidden></p>
+      <div class="full"><button class="primary" type="submit" data-t="rNext"></button></div>
+    </form>
+    <div id="pdRv" class="chart" style="margin-top:20px" hidden></div>
+    <p class="msg" id="pdMsg" role="status" hidden></p>
+    <div id="pdMine" hidden style="margin-top:28px"></div>
+    <div id="pdAdm" hidden style="margin-top:28px"></div>
+  </div>
+  <div id="pdAll"></div>
 </div></section>
 </div>
 
@@ -1423,6 +1450,22 @@ Object.assign(T.en,{addTitle:'Add what you pay, or used to pay',rwNow:'I live he
 Object.assign(T.he,{addTitle:'הוסיפו כמה אתם משלמים, או שילמתם בעבר',rwNow:'אני גר/ה כאן עכשיו',rwOld:'גרתי כאן בעבר',rwH:'כל שכר דירה מהעבר עוזר להראות איך המחירים השתנו. בחרו את האזור שבו נמצאת הדירה, ואז מלאו את שכר הדירה האחרון ששילמתם שם.',rRentO:'שכר הדירה החודשי האחרון ששילמתם, ב-₪',rSinceO:'החודש שבו עזבתם',errSinceO:'הזינו את החודש שבו עזבתם. הוא לא יכול להיות בעתיד.',rhErr:'כל שנה יכולה להופיע פעם אחת, והיא צריכה להיות לפני התאריך שלמעלה.'});
 T.en.about1+=' The streets, parks and buildings on the maps are from Overture Maps and OpenStreetMap. The address search uses the government list of streets, and house numbers from the sales lists and the city of Beer Sheva.';
 T.he.about1+=' הרחובות, הפארקים והבניינים במפות הם מ-Overture Maps ומ-OpenStreetMap. חיפוש הכתובות משתמש ברשימת הרחובות הממשלתית, ובמספרי בתים מרשימות העסקאות ומעיריית באר שבע.';
+Object.assign(T.en,{pdT:'What did you pay for your home?',pdL:'Some towns have no published sale prices at all. If you bought a home, sharing the price helps the next family know what is normal.',pdSoonT:'Not open to everyone yet',pdSoonP:'The form is ready, but this is still a preview, so for now only people we have invited can use it. Here is how it will protect your privacy.',
+pdSafeT:'How your price stays private',pdSafe:['We do not ask for your name, street, building or phone number.','Visitors never see your price on its own. They see a typical price, rounded, once 3 different people have shared one for the same kind of home.','Only the people who run this site can see your report, to check it before it counts. It has no name on it, but it is linked to your Claude sign-in.','You can delete yours at any time.'],
+pdPl:'City, town or yishuv',pdPlP:'Start typing, English or Hebrew',pdPlNo:'We could not find that. Try another spelling, or Hebrew.',pdAny:'Skip',pdW:'Who did you buy from?',pdWs:{o:'The previous owner',n:'The builder (a new home)'},pdPr:'Price you paid, in ₪',pdPrH:'Without purchase tax, lawyer or agent fees.',pdM:'Month you signed',pdMH:'The month is enough. We do not need the day.',
+pdE:{pl:'Choose the town from the list.',w:'Choose who you bought from.',r:'Choose the number of rooms.',p:'Enter the full price in shekels, between ₪100,000 and ₪50,000,000.',m:'Enter the month you signed. It cannot be in the future.',s:'Enter the size in m², between 15 and 1,000, or leave it empty.'},
+pdKw:'Bought from',pdKp:'Price',pdKm:'Signed',pdKs:'Size',pdSee:'Never your price on its own. Once at least 3 people have shared, everyone sees one line for the group, like this made-up example:',pdEx:w=>`${w}: typical price about ₪2,150,000, from 4 people`,
+pdO1:'Only you and the people who run this site.',pdO2:'Your name is not written on it. It is linked to your Claude sign-in, so that you can delete it.',pdSend:'Send my price',pdSaved:'Thank you. Your price was sent. It will count once we have checked it.',pdGone:'Deleted. If it was already counted, the group price is corrected the next time we check reports.',pdMax:'You have shared 10 homes, which is the most we take from one person. Delete one to add another.',
+pdAT:'Prices to check',pdFar:'Very different from the typical price here. Check it before counting.',pdGT:'Shared by buyers',pdGS:'These come from people who bought, not from the government. We keep them apart from the official prices.',pdG:(m,n,y)=>`about ${m}, from ${n} people who bought since ${y}`,pdGw:{o:'Second-hand',n:'New, from the builder'},pdNone:'No prices to show yet. A place appears here once 3 people have shared.',
+pdHT:'Did you buy a home here?',pdHP:'Share what you paid, without your name. It helps the next family know what is normal.',pdB:'Share what I paid'});
+Object.assign(T.he,{pdT:'כמה שילמתם על הבית?',pdL:'יש יישובים שאין בהם בכלל מחירי מכירה שפורסמו. אם קניתם בית, שיתוף המחיר יעזור למשפחה הבאה לדעת מה מקובל.',pdSoonT:'עוד לא פתוח לכולם',pdSoonP:'הטופס מוכן, אבל זו עדיין גרסה מקדימה, ולכן בינתיים רק מי שהזמנו יכול להשתמש בו. כך הוא ישמור על הפרטיות שלכם.',
+pdSafeT:'איך המחיר שלכם נשאר פרטי',pdSafe:['לא נבקש שם, רחוב, בניין או מספר טלפון.','מבקרים באתר אף פעם לא רואים את המחיר שלכם לבדו. הם רואים מחיר אופייני, מעוגל, אחרי ש-3 אנשים שונים שיתפו מחיר של בית מאותו סוג.','רק מי שמנהל את האתר רואה את הדיווח שלכם, כדי לבדוק אותו לפני שהוא נספר. אין בו שם, אבל הוא מקושר לחשבון Claude שלכם.','אפשר למחוק את הדיווח בכל זמן.'],
+pdPl:'עיר, יישוב או מושב',pdPlP:'התחילו להקליד, בעברית או באנגלית',pdPlNo:'לא מצאנו. נסו איות אחר.',pdAny:'לדלג',pdW:'ממי קניתם?',pdWs:{o:'מהבעלים הקודמים',n:'מהקבלן (בית חדש)'},pdPr:'המחיר ששילמתם, ב-₪',pdPrH:'בלי מס רכישה, עורך דין או תיווך.',pdM:'חודש החתימה',pdMH:'החודש מספיק. אין צורך ביום.',
+pdE:{pl:'בחרו את היישוב מהרשימה.',w:'בחרו ממי קניתם.',r:'בחרו מספר חדרים.',p:'הזינו את המחיר המלא בשקלים, בין 100,000 ל-50,000,000 ₪.',m:'הזינו את חודש החתימה. הוא לא יכול להיות בעתיד.',s:'הזינו שטח במ"ר, בין 15 ל-1,000, או השאירו ריק.'},
+pdKw:'קניתם',pdKp:'מחיר',pdKm:'נחתם',pdKs:'שטח',pdSee:'אף פעם לא את המחיר שלכם לבדו. אחרי שלפחות 3 אנשים ישתפו, כולם יראו שורה אחת לכל הקבוצה, כמו בדוגמה המומצאת הזאת:',pdEx:w=>`${w}: מחיר אופייני בערך 2,150,000 ₪, לפי 4 אנשים`,
+pdO1:'רק אתם ומי שמנהל את האתר.',pdO2:'השם שלכם לא כתוב בו. הוא מקושר לחשבון Claude שלכם, כדי שתוכלו למחוק אותו.',pdSend:'לשלוח את המחיר',pdSaved:'תודה. המחיר נשלח. הוא ייספר אחרי שנבדוק אותו.',pdGone:'נמחק. אם הוא כבר נספר, המחיר הקבוצתי יתוקן בפעם הבאה שנבדוק דיווחים.',pdMax:'שיתפתם 10 בתים, וזה המספר הגדול ביותר לאדם אחד. מחקו אחד כדי להוסיף אחר.',
+pdAT:'מחירים לבדיקה',pdFar:'שונה מאוד מהמחיר האופייני כאן. כדאי לבדוק לפני שסופרים.',pdGT:'שיתפו קונים',pdGS:'המחירים האלה הגיעו מאנשים שקנו, לא מהממשלה. אנחנו מציגים אותם בנפרד מהמחירים הרשמיים.',pdG:(m,n,y)=>`בערך ${m}, לפי ${n} אנשים שקנו מאז ${y}`,pdGw:{o:'יד שנייה',n:'חדש, מהקבלן'},pdNone:'עוד אין מחירים להצגה. מקום מופיע כאן אחרי ש-3 אנשים שיתפו.',
+pdHT:'קניתם כאן בית?',pdHP:'שתפו כמה שילמתם, בלי השם שלכם. זה עוזר למשפחה הבאה לדעת מה מקובל.',pdB:'לשתף כמה שילמתי'});
 const PLACES=[
   {id:'beit-shemesh',en:'Beit Shemesh',he:'בית שמש',hoods:[
     {id:"alef",en:"RBS Alef",he:"רמת בית שמש א",data:true},
@@ -1495,7 +1538,7 @@ function setText(){
 let pxM=0,pxK='4';
 function ilRents(){const el=$('ilRents');if(!el||!isIL())return;const c=plCity(),r=rentRef(c),K=['1-2','2.5-3','3.5-4','4.5+'].filter(k=>r.d[k]);
   el.innerHTML=`<h3>${esc(t('rlT')(r.n[lang]))}</h3>${r.lv=='city'?'':`<p>${esc(t('rlNo')(c[lang]))}</p>`}<ul class="rl">${K.map(k=>{const [v,,a]=r.d[k],p=a?Math.round((v/a-1)*100):null;return `<li><span>${esc(t('cbsRoomNames')[k])}</span><b>${esc(money(v))}</b><small>${esc(p==null?'':t('rlYr')(p))}</small></li>`}).join('')}</ul><p class="note" style="margin:12px 0 0">${esc(t('rlSrc')(t('cbsPeriod')(CBS_P[CBS_P.length-1])))} ${esc(t('rlHow'))} <a href="https://www.cbs.gov.il/he/publications/Madad/DocLib/2026/price11a/a4_9_e.xlsx">${esc(t('cbsLink'))}</a></p>${(X=>X.length?`<h4 style="margin:16px 0 0">${esc(t('rlSh')(c[lang]))}</h4><ul class="rl">${X.map(g=>`<li><span>${esc(t('cbsRoomNames')[g.k])}</span><b>${esc(money(g.med))}</b><small>${esc(t('resN')(g.n))}</small></li>`).join('')}</ul>`:'')(RST.ci.filter(g=>g.c==c.id&&!g.h))}<div class="askR">${askHTML()}</div>`}
-function homeFigs(){lately();ilRents();$('askB').innerHTML=askHTML();$('rStL').textContent=t(isIL()?'rStOpt':'rStreet');
+function homeFigs(){lately();pdDraw();ilRents();$('askB').innerHTML=askHTML();$('rStL').textContent=t(isIL()?'rStOpt':'rStreet');
   cityCmp();
   const seg=(id,l,o,c)=>{$(id).setAttribute('aria-label',l);$(id).innerHTML=o.map(([v,x])=>`<button type="button" data-v="${v}" aria-pressed="${v==c}">${esc(x)}</button>`).join('')};
   seg('pxM',t('pxMl'),t('pxM').map((x,i)=>[i,x]),pxM);seg('pxRm',t('trendRooms'),['3','4','5'].map(k=>[k,t('trSz')(k)]),pxK);
@@ -1741,7 +1784,7 @@ function plSet(c,x){if(PIN&&(PIN.c!=c||PIN.h!=x))PIN=null;plC=c;plH=x;try{localS
 function plApply(){document.body.classList.toggle('il',isIL());
   const on=PL_SCR.includes(curScreen),il=isIL(),lock=on&&(!plHood().data||!!plHood().nomap&&['map','street','hood'].includes(curScreen)||il&&curScreen=='hood'),scr=document.querySelector(`[data-screen="${curScreen}"]`);
   $('plBar').hidden=!on||curScreen=='home';$('plName').textContent=$('whP').textContent=$('sArN').textContent=$('sArN2').textContent=$('sArN3').textContent=plFull();$('q').placeholder=$('q2').placeholder=t(isIL()?'sPhI':'sPh');{let ch=0;try{ch=!!localStorage.getItem('place')}catch(e){}$('whK').textContent=t(ch?'whNow':'whEx')}$('plEmpty').hidden=!lock;if(scr)scr.hidden=lock;
-  document.querySelector('.search').hidden=lock||['map','home','street','plans','rent','hood','about'].includes(curScreen);if(lock)$('jumpBar').hidden=true;
+  document.querySelector('.search').hidden=lock||['map','home','street','plans','rent','hood','about','paid'].includes(curScreen);if(lock)$('jumpBar').hidden=true;
   if(lock){$('plEmptyT').textContent=plHood()[lang];document.querySelector('#plEmpty [data-t=pkSrc]').hidden=il;$('plEmptyP').textContent=t(il?curScreen=='rent'?'ilRent':'ilHood':'plOld');$('plGoData').textContent=t(il?'ilGo':'plOldGo');$('plGoData').onclick=()=>go('prices')}
   else if(curScreen=='map')requestAnimationFrame(mapView);
   natShow();if(curScreen=='about'){aboutDraw();if(!NT?.p)natLoad().then(aboutDraw).catch(()=>{})}
@@ -2106,7 +2149,7 @@ function showCard(id){
 }
 function openBuilding(id){if(!B[id])return;if(location.hash=='#b-'+id)showCard(id);else location.hash='b-'+id}
 // ---- screens: one per tab; #prices is home (opens first, and the logo goes there); #map, #prices, #street, #rent, #hood, #about. Older anchors still land on the right screen ----
-const SCREENS=['home','plans','map','prices','street','rent','hood','about'],SALIAS={sales:'prices',mortgage:'prices',trends:'prices',streets:'street',schools:'hood'};
+const SCREENS=['home','plans','map','prices','street','rent','hood','about','paid'],SALIAS={sales:'prices',mortgage:'prices',trends:'prices',streets:'street',schools:'hood'};
 let curScreen='',scrPos={};
 // jump buttons at the top of each screen, each open street and each building card: element id -> label, in T[lang].j
 function jumpBtns(k){return Object.entries(t('j')[k]||{}).map(([id,l])=>id[0]=='@'?`<a href="#${id.slice(1)}" data-s="${id.slice(1)}">${esc(l)}</a>`:`<button type="button" data-j="${id}">${esc(l)}</button>`).join('')}
@@ -2508,7 +2551,7 @@ const homeKey=r=>[r.city||'',r.hood||'',r.street,r.rooms,r.num||''].join('|');
 const rPl=r=>{const c=r.city&&PLACES.find(x=>x.id==r.city),h=c&&c.hoods.find(x=>x.id==r.hood);return c?(h&&c.hoods.length>1?h[lang]+' · ':'')+c[lang]:r.city?'?':''};
 const PPL=3,okRent=n=>typeof n=='number'&&n>=1000&&n<=30000,r50=n=>Math.round(n/50)*50;
 const clean1=r=>r&&typeof r.street=='string'&&(r.street||r.city)&&(r.city==null||typeof r.city=='string'&&typeof r.hood=='string')&&okRent(r.rent)&&/^\d{4}-\d{2}$/.test(r.since||'')&&rBucket(r.rooms);
-function saveUI(){document.body.classList.toggle('canadd',canW===true);pickDraw();mineDraw();admDraw();repList();refreshCard()}
+function saveUI(){pdDraw();document.body.classList.toggle('canadd',canW===true);pickDraw();mineDraw();admDraw();repList();refreshCard()}
 function pickDraw(){const g=(id,o,type)=>{const el=$(id),on=[...el.querySelectorAll('input:checked')].map(x=>x.value);el.innerHTML=Object.entries(o).map(([k,l])=>`<label><input type="${type}" name="${id}" value="${k}"${on.includes(k)?' checked':''}>${esc(l)}</label>`).join('')};g('rSize',t('rSizes'),'checkbox');g('rFloor',t('rFloors'),'checkbox');g('rExtra',t('rExtras'),'checkbox')}
 // size and floor take one answer, but tapping it again clears it
 $('reportForm').addEventListener('change',e=>{if((e.target.name=='rSize'||e.target.name=='rFloor')&&e.target.checked)document.querySelectorAll(`input[name=${e.target.name}]`).forEach(x=>{if(x!=e.target)x.checked=false})});
@@ -2778,7 +2821,7 @@ function pinGo(){const p=PIN;if(!p||!p.go||p.nat||p.c!=plC||p.h!=plH||natOn)retu
   if(p.kind=='at'){const b=Object.values(B).find(b=>{const q=parseInt(b.num)==p.num&&MAP.pos[b.st+' '+b.num];return q&&Math.hypot(q[0]-x,q[1]-y)<20});if(b){p.b=mSel=b.id;if(!b.rows.some(r=>mInPer()(r[0]))&&mPer!='all'){mPer='all';mapDraw();slShow(mSel);return}setTimeout(()=>{if(mSel==b.id)slShow(b.id)},0)}else mSel=null}else mSel=null}
 function pinCard(){const p=PIN,y=PLACES.find(c=>c.id==p.c),since=S.length?S.reduce((m,r)=>r[0]<m?r[0]:m,'9').slice(0,4):2015;
   const L=p.none?[p.kind=='town'?p.r.k=='s'?t('aqTownOnly'):'':p.kind=='guess'?t('aqGuess')(p.num,p.a,p.b2):t('aqMid')(p.kind=='mid'&&p.num),t('aqNoSales')]:p.kind=='town'?[t('aqTownOnly')]:p.kind=='guess'?[t('aqGuess')(p.num,p.a,p.b2),t('aqNone')(since)]:p.kind=='mid'?[p.num?t('aqMid')(1):t('aqStreet')]:p.kind=='st'?[t('aqStreet')]:[t('aqNone')(since)];
-  return `<button type="button" class="x" id="miClose" aria-label="${esc(t('aqClose'))}">×</button><h3>${esc(p.nm())}</h3>`+L.filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('')}
+  return `<button type="button" class="x" id="miClose" aria-label="${esc(t('aqClose'))}">×</button><h3>${esc(p.nm())}</h3>`+L.filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('')+(p.none?pdPin(p.c):'')}
 {const q=$('aq'),ul=$('aqR');let T0=0;q.addEventListener('focus',()=>{adLoad().catch(()=>{});if(q.value)q.select()});q.addEventListener('input',()=>{aqOn=-1;clearTimeout(T0);T0=setTimeout(aqDraw,90)});
 q.addEventListener('keydown',async e=>{if(e.key=='Escape'){aqShut();return}if(e.key=='Enter'){e.preventDefault();clearTimeout(T0);const k=aqOn;await aqDraw();if(aqI.length)adGo(aqI[k<0?0:k]);return}const d={ArrowDown:1,ArrowUp:-1}[e.key];if(!d||!aqI.length)return;e.preventDefault();aqOn=(aqOn+d+aqI.length)%aqI.length;aqDraw()});
 q.addEventListener('blur',()=>setTimeout(aqShut,150));ul.addEventListener('mousedown',e=>e.preventDefault());ul.addEventListener('click',e=>{const l=e.target.closest('[data-i]');if(l)adGo(aqI[+l.dataset.i])})}
@@ -3044,13 +3087,80 @@ $('mapLayers').addEventListener('change',e=>{const k=e.target.dataset.lay;if(!k)
 $('streetDetail').addEventListener('input',e=>{if(e.target.id=='stAskP'||e.target.id=='stAskS')stAskCalc()});
 $('streetDetail').addEventListener('change',e=>{if(e.target.id=='stCmp'){stCmp=e.target.value;streetDetail()}});
 $('streetDetail').addEventListener('submit',e=>{if(e.target.id=='stAskForm'){e.preventDefault();stAskCalc()}});
+// ==== what people paid for their home ====
+// Enforced by the database rules, as with rents:
+//   paid/<viewer id>        {items:{id: report}}. Read: that person, the owner, editors
+//   paidreview/<viewer id>  the owner's decision per report. Owner and editors only
+//   paidstats/now           rounded group prices of 3 or more people. The only part everyone can read
+// No street, building or day is asked for: what is not collected cannot leak.
+var pdMy={},pdDr=null,pdDel='',pdR0=null,pdV0=null,pdG=[],pdOk=false,pdBusy=false,pdOn=false,pdSel=null,pdI=[],pdX=-1;
+const PDY=()=>new Date().getFullYear()-5,pdGood=r=>r&&typeof r.c=='string'&&/^[\w-]{1,20}$/.test(r.c)&&typeof r.h=='string'&&(r.w=='o'||r.w=='n')&&!!rBucket(r.rooms)&&Number.isInteger(r.price)&&r.price>=1e5&&r.price<=5e7&&/^\d{4}-(0[1-9]|1[0-2])$/.test(r.when||'');
+const pdTown=c=>{const p=PLACES.find(x=>x.id==c);if(p)return p[lang];const i=AD?.v?.tix?.[c]??AD?.v?.t.findIndex(x=>x[0]==c);return i>=0?adT(AD.v,i):''};
+const pdName=(c,h)=>{const p=PLACES.find(x=>x.id==c),q=h&&p&&p.hoods.find(x=>x.id==h);return (q?q[lang]+' · ':'')+(pdTown(c)||'…')};
+const pdNames=L=>{if(!AD?.v&&L.some(r=>!pdTown(r.c)))adLoad().then(pdDraw).catch(()=>{})};
+function pdLive(){if(pdOn||!db||!uid)return;pdOn=true;db.doc('paid/'+uid).onSnapshot(x=>{pdMy=(x.exists&&x.data().items)||{};pdDraw()},()=>{});
+  if(!isAdm)return;const all=f=>s=>{if(s.metadata?.fromCache)return;f(Object.fromEntries(s.docs.map(d=>[d.id,d.data().items||{}])));pdDraw();pdSync()};
+  db.collection('paid').onSnapshot(all(v=>pdR0=v),()=>{});db.collection('paidreview').onSnapshot(all(v=>pdV0=v),()=>{})}
+function pdStats(){db.doc('paidstats/now').onSnapshot(x=>{pdOk=!x.metadata?.fromCache;const g=x.exists?x.data().g:[];pdG=(Array.isArray(g)?g:[]).filter(q=>q&&typeof q.c=='string'&&typeof q.h=='string'&&(q.w=='o'||q.w=='n')&&T.en.cbsRoomNames[q.k]&&q.n>=PPL&&q.med>=1e5&&+q.y);pdDraw();pdSync()},()=>{})}
+const pdList=()=>pdR0?Object.entries(pdR0).flatMap(([u,it])=>Object.entries(it||{}).filter(([,r])=>pdGood(r)).map(([k,r])=>{const v=pdV0?.[u]?.[k];return {u,k,r,v:v&&v.rev===r.created?(v.ok?1:-1):0}})).sort((a,b)=>(b.r.created||0)-(a.r.created||0)):[];
+// Group prices. Groups never overlap (sizes or all sizes, neighborhoods or whole town, not both), so one person's price cannot be worked out by comparing two of them
+function pdCalc(L){const cut=PDY(),out=[],ok=L.filter(x=>+x.r.when.slice(0,4)>=cut),by=(a,f)=>{const m={};a.forEach(x=>(m[f(x)]=m[f(x)]||[]).push(x));return m},
+  one=(a,o)=>{const l={};a.forEach(x=>{if(!l[x.u]||x.r.when>l[x.u].r.when)l[x.u]=x});const v=Object.values(l);return v.length>=PPL?{...o,n:v.length,med:Math.round(med(v.map(x=>x.r.price))/5e4)*5e4,y:cut}:null},
+  sizes=(a,o)=>{const z=Object.entries(by(a,x=>rBucket(x.r.rooms))).map(([k,b])=>one(b,{...o,k})).filter(Boolean),q=z.length?z:[one(a,{...o,k:'all'})].filter(Boolean);return q};
+  Object.entries(by(ok,x=>x.r.c+'|'+x.r.w)).sort(([a],[b])=>a<b?-1:1).forEach(([q,a])=>{const [c,w]=q.split('|'),H=Object.entries(by(a.filter(x=>x.r.h),x=>x.r.h)).sort(([x],[y])=>x<y?-1:1).flatMap(([h,b])=>sizes(b,{c,h,w}));out.push(...(H.length?H:sizes(a,{c,h:'',w})))});return out}
+const pdStr=g=>JSON.stringify(g.map(x=>[x.c,x.h,x.w,x.k,x.n,x.med,x.y]));
+async function pdSync(){if(!isAdm||!db||!pdR0||!pdV0||!pdOk||pdBusy)return;const g=pdCalc(pdList().filter(x=>x.v>0));if(pdStr(g)==pdStr(pdG))return;pdBusy=true;let ok=true;try{await db.doc('paidstats/now').set({g,updated:Date.now()});pdG=g}catch(x){ok=false;const m=$('pdAdmM');if(m)m.textContent=t('saveFail')}pdBusy=false;if(ok){pdDraw();pdSync()}}
+const pdLine=g=>`<div class="grp"><b>${esc(t('pdGw')[g.w])} · ${esc(t('cbsRoomNames')[g.k])}</b><br>${esc(t('pdG')(money(g.med),g.n,g.y))}</div>`;
+const pdKV=r=>`<dl class="kv">${[[t('sAr'),pdName(r.c,r.h)],[t('pdKw'),t('pdWs')[r.w]],[t('kRooms'),r.rooms],[t('pdKp'),lang=='he'?nf(r.price)+' ₪':'₪'+nf(r.price)],[t('pdKm'),mon(r.when)],...(r.sqm?[[t('pdKs'),t('scSqm')(nf(r.sqm))]]:[])].map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
+const pdBtn=c=>`<button type="button" class="primary" data-pd="${esc(c)}" style="margin-top:12px">${esc(t('pdB'))}</button>`;
+function pdPin(c){const g=pdG.filter(x=>x.c==c);return (g.length?`<h4 style="margin:14px 0 0">${esc(t('pdGT'))}</h4>${g.map(pdLine).join('')}`:'')+(canW===true?`<p>${esc(t('pdHP'))}</p>`+pdBtn(c):'')}
+function pdDraw(){if(!$('pdSafe'))return;
+  $('pdSafe').innerHTML=`<h3>${esc(t('pdSafeT'))}</h3><ul style="margin:8px 0 0">${t('pdSafe').map(x=>`<li style="margin:6px 0">${esc(x)}</li>`).join('')}</ul>`;
+  const g=(id,o)=>{const on=$(id).querySelector('input:checked')?.value;$(id).innerHTML=Object.entries(o).map(([k,l])=>`<label><input type="radio" name="${id}" value="${k}"${on==k?' checked':''}>${esc(l)}</label>`).join('')};g('pdW',t('pdWs'));
+  const R=$('pdR'),v=R.value;R.innerHTML=[['',t('choose')],...['1','2','2.5','3','3.5','4','4.5','5','5.5','6','7+'].map(x=>[x,x])].map(([a,b])=>`<option value="${a}">${esc(b)}</option>`).join('');R.value=v;
+  if(pdSel){$('pdPl').value=pdTown(pdSel);pdHood()}if(pdDr)pdShow(pdDr);
+  const M=Object.entries(pdMy).filter(([,r])=>pdGood(r)).sort((a,b)=>b[1].when.localeCompare(a[1].when));$('pdMine').hidden=!M.length;
+  $('pdMine').innerHTML=M.length?`<h3>${esc(t('mineT'))}</h3>`+M.map(([k,r])=>`<div class="one-rep">${pdKV(r)}<div class="btns"><button type="button" class="ghost" data-pdx="${esc(k)}">${esc(t(pdDel==k?'mineSure':'mineDel'))}</button></div></div>`).join(''):'';
+  const A=$('pdAdm');A.hidden=!(isAdm&&pdR0&&pdV0);const L=A.hidden?[]:pdList();if(!A.hidden){const w=L.filter(x=>!x.v),d=L.filter(x=>x.v),op=A.querySelector('details')?.open,b=(x,n,l,c)=>`<button type="button" class="${c}" data-pda="${n}" data-u="${esc(x.u)}" data-k="${esc(x.k)}">${esc(t(l))}</button>`,
+    far=r=>{const p=PLACES.find(x=>x.id==r.c),m=p&&(p.hoods.find(x=>x.id==r.h)||p.hoods.find(x=>x.m4))?.m4,n=parseFloat(r.rooms);return m&&n>=3&&n<=5&&Math.abs(r.price/m-1)>.6},
+    one=x=>`<div class="one-rep">${pdKV(x.r)}${!x.v&&far(x.r)?`<p class="msg">${esc(t('pdFar'))}</p>`:''}<div class="btns">${x.v?b(x,0,'admUndo','ghost'):b(x,1,'admOk','primary')+b(x,-1,'admNo','ghost')}</div></div>`;
+    A.innerHTML=`<div class="chart"><h3>${esc(t('pdAT'))}${w.length?` (${w.length})`:''}</h3><p>${esc(t('admS'))}</p>${w.length?w.map(one).join(''):`<p>${esc(t('admNone'))}</p>`}${d.length?`<details class="how"${op?' open':''}><summary>${esc(t('admDone')(d.filter(x=>x.v>0).length,d.filter(x=>x.v<0).length))}</summary>${d.map(one).join('')}</details>`:''}<p class="msg" id="pdAdmM" role="alert"></p></div>`}
+  pdNames([...pdG,...M.map(x=>x[1]),...L.map(x=>x.r),...(pdDr?[pdDr]:[])]);
+  const P={};pdG.forEach(x=>(P[x.c+'|'+x.h]=P[x.c+'|'+x.h]||[]).push(x));
+  $('pdAll').innerHTML=`<h3 style="margin:32px 0 6px">${esc(t('pdGT'))}</h3>`+(pdG.length?`<p class="note">${esc(t('pdGS'))}</p>`+Object.values(P).map(a=>`<h4 style="margin:18px 0 0">${esc(pdName(a[0].c,a[0].h))}</h4>${a.map(pdLine).join('')}`).join(''):`<p class="note">${esc(t('pdNone'))}</p>`);
+  const h=pdG.filter(x=>x.c==plC&&(!x.h||x.h==plH)),E=$('pdHere');E.hidden=!h.length&&canW!==true;
+  E.firstElementChild.innerHTML=(h.length?`<h2>${esc(t('pdGT'))}</h2><p class="note">${esc(t('pdGS'))}</p><h4 style="margin:12px 0 0">${esc(pdName(h[0].c,h[0].h))}</h4>${h.map(pdLine).join('')}`:'')+(canW===true?`<h2${h.length?' style="margin-top:24px"':''}>${esc(t('pdHT'))}</h2><p style="max-width:60ch">${esc(t('pdHP'))}</p>${pdBtn(plC)}`:'')}
+// the hood list is only for towns split into neighborhoods; it may be skipped
+function pdHood(){const p=PLACES.find(x=>x.id==pdSel),H=p&&p.hoods.length>1?p.hoods.filter(x=>!x.nomap&&!x.whole&&!x.last):[],e=$('pdH'),v=e.value;$('pdHL').hidden=!H.length;e.innerHTML=`<option value="">${esc(t('pdAny'))}</option>`+H.map(x=>[x.id,x[lang]]).sort((a,b)=>a[1].localeCompare(b[1],lang)).map(([a,b])=>`<option value="${esc(a)}">${esc(b)}</option>`).join('');e.value=v;if(e.selectedIndex<0)e.value=''}
+function pdPick(c,h){pdSel=c;$('pdPl').value=pdTown(c);$('pdH').value='';pdHood();if(h)$('pdH').value=h;if($('pdH').selectedIndex<0)$('pdH').value='';pdShut()}
+const pdShut=()=>{$('pdPlR').hidden=true;$('pdPl').setAttribute('aria-expanded','false');$('pdPl').removeAttribute('aria-activedescendant');pdX=-1};
+async function pdFind(){const q=$('pdPl').value,ul=$('pdPlR'),no=k=>{pdI=[];ul.innerHTML=`<li class="none" aria-disabled="true">${esc(t(k))}</li>`;ul.hidden=false};if(q.trim().length<2){pdShut();return}
+  let o;try{if(!AD?.v)no('aqLoad');o=await adLoad()}catch(e){no('aqErr');return}if($('pdPl').value!=q||pdSel)return;
+  pdI=adFind(o,q).filter(r=>r.k!='s').slice(0,8).map(r=>r.k=='t'?{c:o.t[r.t][0],h:'',a:adT(o,r.t),he:o.t[r.t][1]}:{c:o.hs[r.i][0].id,h:o.hs[r.i][1].id,a:o.hs[r.i][1][lang],b:o.hs[r.i][0][lang],he:o.hs[r.i][1].he});if(!pdI.length){no('pdPlNo');return}if(pdX>=pdI.length)pdX=-1;
+  ul.innerHTML=pdI.map((r,i)=>`<li role="option" id="pdo${i}" data-i="${i}" aria-selected="${i==pdX}"><span><b>${esc(r.a)}</b>${heL(r.he,r.a)}</span><small>${esc(r.b||'')}</small></li>`).join('');ul.hidden=false;$('pdPl').setAttribute('aria-expanded','true');if(pdX>=0)$('pdPl').setAttribute('aria-activedescendant','pdo'+pdX)}
+$('pdPl').addEventListener('input',()=>{pdSel=null;pdX=-1;$('pdHL').hidden=true;$('pdH').value='';pdFind()});
+$('pdPl').addEventListener('keydown',e=>{const op=!$('pdPlR').hidden&&pdI.length;if(e.key=='Escape'){pdShut();return}if(!op)return;if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();pdX=(pdX+(e.key=='ArrowDown'?1:pdX<0?0:-1)+pdI.length)%pdI.length;pdFind()}else if(e.key=='Enter'){e.preventDefault();const r=pdI[Math.max(0,pdX)];pdPick(r.c,r.h)}});
+$('pdPlR').addEventListener('mousedown',e=>e.preventDefault());$('pdPlR').addEventListener('click',e=>{const l=e.target.closest('[data-i]');if(l){const r=pdI[+l.dataset.i];pdPick(r.c,r.h)}});$('pdPl').addEventListener('blur',()=>setTimeout(pdShut,150));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pd]');if(!b)return;const c=b.dataset.pd,h=c==plC?plH:'';go('paid');scrollTo(0,0);if(pdTown(c))pdPick(c,h);else adLoad().then(()=>pdPick(c,h)).catch(()=>{})});
+$('pdForm').addEventListener('submit',e=>{e.preventDefault();const d=new Date(),now=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),n=i=>parseInt($(i).value.replace(/[\s,₪]/g,''),10),clean=/^[\d\s,₪]+$/.test($('pdPr').value),r={c:pdSel||'',h:$('pdHL').hidden?'':$('pdH').value,w:$('pdW').querySelector('input:checked')?.value||'',rooms:$('pdR').value,price:clean?n('pdPr'):0,when:$('pdM').value};
+  const q=$('pdS').value.trim(),z=n('pdS');if(q)r.sqm=z;
+  const er=!r.c?['pl','pdPl']:!r.w?['w','pdW']:!r.rooms?['r','pdR']:!(r.price>=1e5&&r.price<=5e7)?['p','pdPr']:!/^\d{4}-\d{2}$/.test(r.when)||r.when>now||r.when<'1990-01'?['m','pdM']:q&&!(z>=15&&z<=1000)?['s','pdS']:null,m=$('pdErr');m.hidden=!er;$('pdMsg').hidden=true;
+  if(er){m.textContent=t('pdE')[er[0]];(er[1]=='pdW'?$('pdW').querySelector('input'):$(er[1])).focus();return}
+  if(Object.keys(pdMy).length>=10){m.hidden=false;m.textContent=t('pdMax');return}pdShow(r);$('pdRvH').focus();$('pdRv').scrollIntoView({block:'start'})});
+function pdShow(r){pdDr=r;$('pdForm').hidden=!!r;$('pdRv').hidden=!r;if(r)$('pdRv').innerHTML=`<h3 id="pdRvH" tabindex="-1">${esc(t('rvT'))}</h3><h4>${esc(t('rvYou'))}</h4>${pdKV(r)}<h4>${esc(t('rvSee'))}</h4><p>${esc(t('pdSee'))}</p><div class="one-rep">${esc(t('pdEx')(pdName(r.c,r.h)+', '+t('cbsRoomNames')[rBucket(r.rooms)]))}</div><h4>${esc(t('rvOwn'))}</h4><ul><li>${esc(t('pdO1'))}</li><li>${esc(t('pdO2'))}</li></ul><div class="btns"><button type="button" class="primary" id="pdGo">${esc(t('pdSend'))}</button><button type="button" class="ghost" id="pdEd">${esc(t('rvEdit'))}</button></div><p class="msg" id="pdRvE" role="alert" hidden></p>`}
+// always works from what is stored now, so a second open tab cannot wipe a report
+async function pdSave(f){const d=db.doc('paid/'+uid),o=await d.get();if(o.metadata?.fromCache)throw 0;const items={...((o.exists&&o.data().items)||{})};f(items);await d.set({items})}
+$('pdRv').addEventListener('click',async e=>{if(e.target.id=='pdEd'){pdShow(null);$('pdPl').focus();return}if(e.target.id!='pdGo'||!pdDr)return;const b=e.target,r=pdDr,er=()=>{const m=$('pdRvE');if(m){m.hidden=false;m.textContent=t('saveFail')}};if(!db||!uid){er();return}b.disabled=true;
+  try{await pdSave(i=>{i[Date.now().toString(36)+Math.random().toString(36).slice(2,6)]={...r,created:Date.now()}});pdSel=null;$('pdForm').reset();$('pdHL').hidden=true;pdShow(null);const m=$('pdMsg');m.hidden=false;m.textContent=t('pdSaved');m.scrollIntoView({block:'center'})}catch(x){const g=$('pdGo');if(g)g.disabled=false;er()}});
+$('pdMine').addEventListener('click',async e=>{const b=e.target.closest('[data-pdx]');if(!b||!db||!uid)return;const k=b.dataset.pdx;if(pdDel!=k){pdDel=k;pdDraw();document.querySelector(`[data-pdx="${k}"]`)?.focus();return}b.disabled=true;const m=$('pdMsg');try{await pdSave(i=>{delete i[k]});pdDel='';m.textContent=t('pdGone')}catch(x){b.disabled=false;m.textContent=t('saveFail')}m.hidden=false});
+$('pdAdm').addEventListener('click',async e=>{const b=e.target.closest('[data-pda]');if(!b||!db)return;const {u,k,pda}=b.dataset,r=pdR0[u]?.[k];if(!r)return;$('pdAdm').querySelectorAll('[data-pda]').forEach(x=>x.disabled=true);const it={...(pdV0[u]||{})};if(pda=='0')delete it[k];else it[k]={ok:pda=='1',rev:r.created};try{await db.doc('paidreview/'+u).set({items:it})}catch(x){pdDraw();$('pdAdmM').textContent=t('saveFail')}});
 setText();homeFigs();
 route();
 // a direct link such as #rent makes the browser jump to the section inside the screen: start at the top instead
 addEventListener('load',()=>setTimeout(()=>{if(SCREENS.includes(location.hash.slice(1))&&scrollY<160)scrollTo(0,0)},0));
 
 // who may save: only the owner and people the owner invited can write on this host; the public sees the closed notice instead of the form
-Promise.resolve(window.claude?.use?.('user')).then(async u=>{uid=u?await u.id():null;canW=uid?(await u.can('data.write'))!==false:false;isAdm=!!(u&&await u.canEdit());rentLive();saveUI()}).catch(()=>{canW=false;saveUI()});
+Promise.resolve(window.claude?.use?.('user')).then(async u=>{uid=u?await u.id():null;canW=uid?(await u.can('data.write'))!==false:false;isAdm=!!(u&&await u.canEdit());rentLive();pdLive();saveUI()}).catch(()=>{canW=false;saveUI()});
 const timer=setTimeout(()=>{if(repState=='loading'){repState='slow';repList()}},10000);
 window.claude?.use?.('db').then(d=>{
   if(!d){clearTimeout(timer);repState='off';factState='off';repList();refreshCard();return}
@@ -3060,7 +3170,7 @@ window.claude?.use?.('db').then(d=>{
     RST={n:+d.n||0,by:ar('by'),rooms:ar('rooms'),st:ar('st').filter(g=>typeof g.s=='string'&&g.med&&okRent(g.lo)&&okRent(g.hi)),y:ar('y'),det:ar('det').filter(g=>typeof g.d=='string'&&g.med),ci:ar('ci').filter(g=>typeof g.c=='string'&&typeof g.h=='string'&&g.med)};
     ilRents();repList();streetDetail();refreshCard();rcDraw();admSync();
   },()=>{clearTimeout(timer);repState='slow';repList();refreshCard();rcDraw()});
-  rentLive();
+  rentLive();pdLive();pdStats();
   const ft=setTimeout(()=>{if(factState=='loading'){factState='slow';refreshCard()}},10000);
   db.collection('facts').orderBy('created','desc').limit(1000).onSnapshot(snap=>{
     clearTimeout(ft);factState='ok';

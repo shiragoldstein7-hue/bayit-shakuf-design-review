@@ -51,6 +51,10 @@ To look at the site locally, run `python3 -m http.server` inside `site/` and ope
 
 `tiles.py` (needs `scipy`, `shapely`) makes `site/tl/` (25 MB): roads, streets, parks, sea and town shapes for the map of Israel at every zoom.
 
+## Prices shared by buyers
+
+The `#paid` page asks buyers what they paid. It never asks for a name, street, building or day. Reports go in `paid/<viewer id>`, the owner's decisions in `paidreview/<viewer id>`, and only rounded group prices of 3 or more people in `paidstats/now`. The database rules must hold: `paid` and `paidreview` read and write `admin`; `paid/{self}` read `view`, write `interact`; `paidstats` read `view`, write `admin`. On claude.ai only the owner and invited people can save, so the public sees a "not open yet" note. `tools/review/paid.js` checks all of this.
+
 ## Finding any address
 
 `tools/ad/build.py` makes `site/ad/` (7 MB): every town and street in Israel with other spellings, and 274,000 house numbers with their place. Its inputs are listed at the top of the file. `ds.py <resource id> <file>` downloads the data.gov.il lists: streets `9ad3862c-8391-4b2f-84a4-2d4c68625f4b`, other spellings `bf185c7f-1a4e-4662-88c5-fa118a244bda`, Beer Sheva house numbers `66755b06-bf71-4e4e-989b-e6ee98cffb68`. A number that is not listed is placed between its neighbors, usually within 6 metres and 9 times out of 10 within 28 (tested by hiding each known number).
