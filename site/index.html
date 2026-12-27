@@ -411,7 +411,7 @@ body.nodata #s-prices,body.nodata #s-map,body.nodata #s-street{display:none}#dat
 .intro{font-size:var(--t2);max-width:60ch;margin:0 0 20px}
 .rentTop{align-items:start;gap:20px}
 body:not(.canadd) .needAdd,body:not(.canadd) #rcAdd,body:not(.hasrep) .needRep,body:not(.hasfact) .needFact,body.canadd .soon{display:none}
-.soon p{margin-bottom:0;max-width:70ch}
+.soon p{margin-bottom:0;max-width:70ch}.twN{margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);color:var(--ink)}.twN ul{margin:8px 0 0;padding-inline-start:20px}.twN li{margin:4px 0}
 .ans{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin:18px 0 0}
 .an{background:var(--panel);border-radius:var(--r);padding:16px 18px}.an small{display:block;font-size:var(--t1)}.an b{display:block;font:600 var(--t4)/1.2 var(--fh);margin:4px 0}.an p{margin:4px 0 0;font-size:var(--t1)}
 .an.main{background:var(--deep);color:#fff}.an.main b{font-size:var(--t4)}.an.main p{color:rgba(255,255,255,.86)}
@@ -1501,6 +1501,10 @@ pdKw:'קניתם',pdKp:'מחיר',pdKm:'נחתם',pdKs:'שטח',pdSee:'אף פע
 pdO1:'רק אתם ומי שמנהל את האתר.',pdO2:'השם שלכם לא כתוב בו. הוא מקושר לחשבון Claude שלכם, כדי שתוכלו למחוק אותו.',pdSend:'לשלוח את המחיר',pdSaved:'תודה. המחיר נשלח. הוא ייספר אחרי שנבדוק אותו.',pdGone:'נמחק. אם הוא כבר נספר, המחיר הקבוצתי יתוקן בפעם הבאה שנבדוק דיווחים.',pdMax:'שיתפתם 10 בתים, וזה המספר הגדול ביותר לאדם אחד. מחקו אחד כדי להוסיף אחר.',
 pdAT:'מחירים לבדיקה',pdFar:'שונה מאוד מהמחיר האופייני כאן. כדאי לבדוק לפני שסופרים.',pdGT:'שיתפו קונים',pdGS:'המחירים האלה הגיעו מאנשים שקנו, לא מהממשלה. אנחנו מציגים אותם בנפרד מהמחירים הרשמיים.',pdG:(m,n,y)=>`בערך ${m}, לפי ${n} אנשים שקנו מאז ${y}`,pdGw:{o:'יד שנייה',n:'חדש, מהקבלן'},pdNone:'עוד אין מחירים להצגה. מקום מופיע כאן אחרי ש-3 אנשים שיתפו.',
 pdHT:'קניתם כאן בית?',pdHP:'שתפו כמה שילמתם, בלי השם שלכם. זה עוזר למשפחה הבאה לדעת מה מקובל.',pdB:'לשתף כמה שילמתי'});
+Object.assign(T.en,{twT:'This may be two buildings.',twP:(a,b)=>`The records for this plot of land list two building years, ${a} and ${b}, but only one address. Sales from both could be mixed together here, so the typical price may not fit either one.`,twT2:'This looks like two buildings.',twP2:()=>'The government lists put them on the same plot of land, under one address, so their sales are mixed together here. Going by the size of each home, they seem to split like this:',
+twO:(y,n,a,b,f,l,m)=>`Older building (${y}): ${n} sales, ${a} to ${b} m², sold ${f} to ${l}. Middle price ${money(m)}.`,twN:(y,n,a,b,f,l,m)=>`Newer building (about ${y}): ${n} sales, other sizes from ${a} to ${b} m², sold ${f} to ${l}. Middle price ${money(m)}.`});
+Object.assign(T.he,{twT:'ייתכן שאלה שני בניינים.',twP:(a,b)=>`ברשומות של המגרש הזה מופיעות שתי שנות בנייה, ${a} ו-${b}, אבל רק כתובת אחת. ייתכן שהמכירות של שניהם מעורבבות כאן, ולכן המחיר האופייני אולי לא מתאים לאף אחד מהם.`,twT2:'נראה שאלה שני בניינים.',twP2:()=>'ברשימות הממשלתיות הם רשומים על אותו מגרש, בכתובת אחת, ולכן המכירות שלהם מעורבבות כאן. לפי גודל הדירות, נראה שהם מתחלקים כך:',
+twO:(y,n,a,b,f,l,m)=>`הבניין הישן יותר (${y}): ${n} מכירות, ${a} עד ${b} מ"ר, נמכרו בין ${f} ל-${l}. מחיר אמצע ${money(m)}.`,twN:(y,n,a,b,f,l,m)=>`הבניין החדש יותר (בערך ${y}): ${n} מכירות, גדלים אחרים בין ${a} ל-${b} מ"ר, נמכרו בין ${f} ל-${l}. מחיר אמצע ${money(m)}.`});
 const PLACES=[
   {id:'beit-shemesh',en:'Beit Shemesh',he:'בית שמש',hoods:[
     {id:"alef",en:"RBS Alef",he:"רמת בית שמש א",data:true},
@@ -2124,6 +2128,12 @@ function askCalc(){
 }
 let curC='';
 const fmtLong=d=>new Date(d+'T12:00').toLocaleDateString(t('scLoc'),{day:'numeric',month:'short',year:'numeric'});
+// plots where one address may hold two buildings (tools/bs/twins.py). TWX: plots checked by hand, with the homes of each building told apart by their size
+let TW={};fetch('twins.json').then(r=>r.ok?r.json():{}).then(d=>{TW=d||{};mapInfo();if($('card').open&&curB)renderCard(curB)}).catch(()=>{});
+const TWX={'9042-58':{y:[2022,2027],m:[160,167]}};
+function twNote(b){const k=b.rows.map(r=>r[13]&&r[13].split('-').slice(0,2).join('-')).find(k=>k&&(TWX[k]||TW[k]));if(!k)return '';const x=TWX[k],y=x?x.y:TW[k];let d='';
+  if(x){const H=b.rows.filter(r=>r[12]>0&&+r[6]>0),f=(o)=>{const a=H.filter(r=>(+r[6]>=x.m[0]&&+r[6]<=x.m[1])==o),q=a.map(r=>r[0]).sort(),z=a.map(r=>+r[6]);return [a.length,Math.min(...z),Math.max(...z),q[0].slice(0,4),q[q.length-1].slice(0,4),med(a.map(r=>r[7]))]},o=f(true),n=f(false);if(o[0]&&n[0])d=[t('twO')(y[0],...o),t('twN')(y[1],...n)].map(l=>`<li>${esc(l)}</li>`).join('')}
+  return `<div class="twN note"><b>${esc(t(d?'twT2':'twT'))}</b> ${esc(t(d?'twP2':'twP')(...y))}${d?`<ul>${d}</ul>`:''}</div>`}
 function renderCard(id){
   const b=B[id];if(!b)return;
   const keep={};['fField','fValue','fSource','askP','askS'].forEach(k=>{const e=$(k);if(e&&curB==id)keep[k]=e.value});
@@ -2135,7 +2145,7 @@ function renderCard(id){
   const fold=(k,ti,sub,html)=>`<details class="cf" id="${k}"${open.has(k)?' open':''}><summary><h3>${esc(ti)}</h3>${sub?`<span>${esc(sub)}</span>`:''}</summary><div class="cfB">${html}</div></details>`;
   $('cardInner').innerHTML=`<div class="cardTop"><div><h2 id="cardTitle" style="margin:0">${esc(bName(b))}</h2><small>${esc(t('bSub')(b.rows.length))}${lang=='en'?` · <span lang="he" dir="rtl">${esc(b.st+' '+b.num)}</span>`:''}</small></div>
     <button type="button" class="x" id="bcClose" aria-label="${esc(t('bClose'))}">×</button></div>
-  <div class="cardBody">${mlI?`<p class="note" style="margin:14px 0 0">${esc(t('mlP')(mlI[1],mlI[0]?money(mlI[0]):''))}</p>`:''}${unc?`<p class="note" style="margin:14px 0 0">${esc(t('bUnc'))}</p>`:''}
+  <div class="cardBody">${mlI?`<p class="note" style="margin:14px 0 0">${esc(t('mlP')(mlI[1],mlI[0]?money(mlI[0]):''))}</p>`:''}${unc?`<p class="note" style="margin:14px 0 0">${esc(t('bUnc'))}</p>`:''}${twNote(b)}
     <div class="ans">
       <div class="an main"><small>${esc(t('bEst'))}</small>${e?`<b>≈ ${esc(money(e.val))}</b><p>${esc(t('ansBase')(e.n,street(b.st)))}</p>`:`<p>${esc(t('bEstNo'))}</p>`}</div>
       <div class="an"><small>${esc(t('ansLast'))}</small><b>${esc(last[7]?money(last[7]):'–')}</b><p>${esc([lr,fmtLong(last[0]),kindOf(last)].filter(Boolean).join(' · '))}</p>${c.length?'':`<p>${esc(t('slUnusual'))}</p>`}</div>
@@ -2743,6 +2753,7 @@ function mapInfo(){
     {const pr=priorOf(last);if(pr)L.push(`<p class="note">${esc(t('miBefore')(money(pr.p),pr.yr))}</p>`)}
     if(x.rel!=null)L.push(`<p>${esc(t('miPsm')(money(x.psm)))} <span class="vs">${esc(t('miVs')(Math.round(x.rel)))}</span></p><p class="note cause">${esc(t('miCause'))}</p>`);
     else L.push(`<p class="note">${esc(t('miFlag'))}</p>`)}
+  L.push(twNote(x.b));
   if(MAP.approx[x.a])L.push(`<p class="note">${esc(t('mapApprox'))}</p>`);
   {const u=svURL(x.a);if(u)L.push(`<p><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t('svLink'))}</a></p>`)}
   L.push(`<button type="button" class="primary" data-b="${esc(x.b.id)}">${esc(t('miOpen'))}</button>`);

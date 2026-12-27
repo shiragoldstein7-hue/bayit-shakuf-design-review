@@ -28,6 +28,7 @@ To look at the site locally, run `python3 -m http.server` inside `site/` and ope
     TAX=<same folder> python3 ../bs/dayoff.py    # before assemble.py: drops Beit Shemesh copies of a sale dated a day early (build.py does it for the rest)
     python3 ../bs/kablan.py                # after dayoff.py, before assemble.py: marks Beit Shemesh homes sold while the builder was still selling as new (rule in runs.py; build.py does it for the rest)
     python3 eden.py                        # last, on site/: gives Givot Eden its own page (the lists file its sales under other towns)
+    TAX=<same folder> python3 ../bs/twins.py    # after eden.py: site/twins.json, plots where one address may hold two buildings
     python3 natmap.py <Natural Earth geojson folder> out/il ../../site ../../site/natmap.json    # coast, lakes and roads behind the map of Israel
 
 `names.py` and `lex.json` make the English names. Where the sources have no building year, new and second-hand sales cannot be told apart, and the site shows them together as "All sales".
